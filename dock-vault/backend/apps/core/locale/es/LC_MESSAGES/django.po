@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DocVault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 12:46-0500\n"
+"POT-Creation-Date: 2026-12-11 13:25-0500\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
 "Last-Translator: DocVault\n"
 "Language-Team: es\n"
@@ -38,12 +38,10 @@ msgstr[0] "Vence en %(count)s día (%(date)s)"
 msgstr[1] "Vence en %(count)s días (%(date)s)"
 
 #: expiry_emails.py
-#| msgid "Notes"
 msgid "Note"
 msgstr "Nota"
 
 #: expiry_emails.py
-#| msgid "Documents"
 msgid "Document"
 msgstr "Documento"
 
@@ -68,7 +66,6 @@ msgid "And %(count)s more. You will see all of them in DocVault."
 msgstr "Y %(count)s más. Los verás todos en DocVault."
 
 #: expiry_emails.py
-#| msgid "Expiring soon"
 msgid "Expiration notice"
 msgstr "Aviso de vencimientos"
 
@@ -145,6 +142,14 @@ msgstr ""
 #: templates/offline.html
 msgid "Try again"
 msgstr "Reintentar"
+
+#: templatetags/js_translation_tags.py
+#| msgid "Your important documents and notes, safe and at hand."
+msgid ""
+"Keep your important documents, notes and expiry dates in one private place."
+msgstr ""
+"Guarda tus documentos importantes, notas y fechas de vencimiento en un lugar"
+" privado."
 
 #: trash.py
 msgid "Document restored."

@@ -15,9 +15,11 @@ installFormGuard();
 installErrorReporting();
 
 createInertiaApp({
-  resolve: (name) => {
-    const pages = import.meta.glob<DefineComponent>("./Pages/**/*.vue", { eager: true });
-    return pages[`./Pages/${name}.vue`];
+  // Cada página es su propio archivo: se descarga al entrar en ella, así la primera carga no trae el panel de
+  // administración, los textos legales ni lo que esa persona quizá nunca abra.
+  resolve: async (name) => {
+    const pages = import.meta.glob<{ default: DefineComponent }>("./Pages/**/*.vue");
+    return (await pages[`./Pages/${name}.vue`]()).default;
   },
   setup({ el, App, props, plugin }) {
     const app = createApp({ render: () => h(App, props) }).use(plugin);

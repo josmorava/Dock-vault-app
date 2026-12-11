@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DocVault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 12:46-0500\n"
+"POT-Creation-Date: 2026-12-11 13:24-0500\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
 "Last-Translator: DocVault\n"
 "Language-Team: es\n"
@@ -44,11 +44,10 @@ msgid "Upload your first document"
 msgstr "Sube tu primer documento"
 
 #: frontend/src/Components/Home/IntroSteps.vue
-msgid ""
-"A photo or PDF of your ID, passport or any paper you want to keep safe."
+msgid "A photo or PDF of your ID, passport or any paper you want to keep safe."
 msgstr ""
-"Una foto o PDF de tu cédula, pasaporte o cualquier papel que quieras tener a"
-" salvo."
+"Una foto o PDF de tu cédula, pasaporte o cualquier papel que quieras tener a "
+"salvo."
 
 #: frontend/src/Components/Home/IntroSteps.vue
 #: frontend/src/Components/Ui/CommandPalette.vue
@@ -117,8 +116,7 @@ msgstr "Dispositivos conectados"
 msgid ""
 "Browsers where your account is open. Sign out the ones you do not recognize."
 msgstr ""
-"Navegadores con tu cuenta abierta. Cierra la sesión en los que no "
-"reconozcas."
+"Navegadores con tu cuenta abierta. Cierra la sesión en los que no reconozcas."
 
 #: frontend/src/Components/Settings/ActivityTab.vue
 msgid "This device"
@@ -146,8 +144,7 @@ msgid ""
 "The latest 100 actions on your account. Older entries are removed after 180 "
 "days."
 msgstr ""
-"Las últimas 100 acciones de tu cuenta. Las de hace más de 180 días se "
-"borran."
+"Las últimas 100 acciones de tu cuenta. Las de hace más de 180 días se borran."
 
 #: frontend/src/Components/Settings/ActivityTab.vue
 #: frontend/src/Pages/Admin/Index.vue
@@ -170,8 +167,7 @@ msgstr "¿Cerrar la sesión en los demás dispositivos?"
 msgid ""
 "%(count)s device will go back to the sign-in page. This one stays signed in."
 msgid_plural ""
-"%(count)s devices will go back to the sign-in page. This one stays signed "
-"in."
+"%(count)s devices will go back to the sign-in page. This one stays signed in."
 msgstr[0] ""
 "%(count)s dispositivo volverá a la página de inicio de sesión. Este sigue "
 "con la sesión abierta."
@@ -190,8 +186,8 @@ msgstr "Descarga tus datos"
 #: frontend/src/Components/Settings/DataTab.vue
 msgid ""
 "A .zip with your documents (in one folder per category), your notes, and a "
-"data file with everything else. Items in the trash are not included. You can"
-" download one copy per hour."
+"data file with everything else. Items in the trash are not included. You can "
+"download one copy per hour."
 msgstr ""
 "Un .zip con tus documentos (en una carpeta por categoría), tus notas y un "
 "archivo de datos con todo lo demás. Lo que está en la papelera no se "
@@ -207,13 +203,13 @@ msgstr "Eliminar cuenta"
 
 #: frontend/src/Components/Settings/DataTab.vue
 msgid ""
-"Your account and everything in it will be deleted for good in %(days)s days."
-" During that time your account is paused; if you sign in again, the deletion"
-" is cancelled."
+"Your account and everything in it will be deleted for good in %(days)s days. "
+"During that time your account is paused; if you sign in again, the deletion "
+"is cancelled."
 msgstr ""
-"Tu cuenta y todo lo que contiene se eliminarán para siempre dentro de "
-"%(days)s días. Mientras tanto la cuenta queda en pausa; si inicias sesión de"
-" nuevo, la eliminación se cancela."
+"Tu cuenta y todo lo que contiene se eliminarán para siempre dentro de %"
+"(days)s días. Mientras tanto la cuenta queda en pausa; si inicias sesión de "
+"nuevo, la eliminación se cancela."
 
 #: frontend/src/Components/Settings/DataTab.vue
 msgid "Download your data first if you want to keep a copy."
@@ -229,8 +225,8 @@ msgstr "¿Eliminar tu cuenta?"
 
 #: frontend/src/Components/Settings/DataTab.vue
 msgid ""
-"We will sign you out everywhere and delete everything in %(days)s days. Type"
-" your password to confirm."
+"We will sign you out everywhere and delete everything in %(days)s days. Type "
+"your password to confirm."
 msgstr ""
 "Cerraremos tu sesión en todas partes y borraremos todo dentro de %(days)s "
 "días. Escribe tu contraseña para confirmar."
@@ -359,14 +355,13 @@ msgid "Notifications could not be turned on."
 msgstr "No se pudieron activar las notificaciones."
 
 #: frontend/src/Components/Settings/NotificationsTab.vue
-#| msgid "Expiring soon"
 msgid "Expiration emails"
 msgstr "Correos de vencimientos"
 
 #: frontend/src/Components/Settings/NotificationsTab.vue
 msgid ""
-"Get one email a day when a document or note is 30 days from expiring, a week"
-" from expiring, or has expired. The same notice is always in the bell."
+"Get one email a day when a document or note is 30 days from expiring, a week "
+"from expiring, or has expired. The same notice is always in the bell."
 msgstr ""
 "Recibe un correo al día cuando un documento o una nota esté a 30 días de "
 "vencer, a una semana de vencer o ya haya vencido. El mismo aviso siempre "
@@ -378,8 +373,8 @@ msgstr "Confirma tu nuevo correo"
 
 #: frontend/src/Components/Settings/SecurityExtras.vue
 msgid ""
-"We sent a link to %(email)s. Until you open it you keep signing in with your"
-" current email."
+"We sent a link to %(email)s. Until you open it you keep signing in with your "
+"current email."
 msgstr ""
 "Enviamos un enlace a %(email)s. Hasta que lo abras sigues entrando con tu "
 "correo actual."
@@ -414,8 +409,8 @@ msgid ""
 "Google Authenticator, Authy or 1Password. If someone learns your password, "
 "they still cannot get in."
 msgstr ""
-"Además de la contraseña, al entrar se pide un código de 6 dígitos de una app"
-" como Google Authenticator, Authy o 1Password. Si alguien descubre tu "
+"Además de la contraseña, al entrar se pide un código de 6 dígitos de una app "
+"como Google Authenticator, Authy o 1Password. Si alguien descubre tu "
 "contraseña, aun así no puede entrar."
 
 #: frontend/src/Components/Settings/TwoFactorCard.vue
@@ -1045,8 +1040,8 @@ msgid ""
 "Accounts, space and activity. You can see how much each account has, never "
 "what it contains."
 msgstr ""
-"Cuentas, espacio y actividad. Puedes ver cuánto tiene cada cuenta, nunca qué"
-" contiene."
+"Cuentas, espacio y actividad. Puedes ver cuánto tiene cada cuenta, nunca qué "
+"contiene."
 
 #: frontend/src/Pages/Admin/Index.vue frontend/src/Pages/Home/Index.vue
 msgid "Space used"
@@ -1080,8 +1075,7 @@ msgstr "En pausa: nadie puede crear una cuenta ahora mismo."
 
 #: frontend/src/Pages/Admin/Index.vue
 msgid "Open: anyone can create an account from the sign-in page."
-msgstr ""
-"Abierto: cualquiera puede crear una cuenta desde la página de entrada."
+msgstr "Abierto: cualquiera puede crear una cuenta desde la página de entrada."
 
 #: frontend/src/Pages/Admin/Index.vue
 msgid "Allow new sign-ups"
@@ -1139,8 +1133,8 @@ msgstr "Demasiados intentos"
 msgid "Too many failed sign-in attempts. Try again in 1 hour."
 msgstr ""
 "Demasiados intentos fallidos de inicio de sesión. Vuelve a intentarlo en 1 "
-"hora.Demasiados intentos fallidos de inicio de sesión. Inténtalo de nuevo en"
-" 1 hora."
+"hora.Demasiados intentos fallidos de inicio de sesión. Inténtalo de nuevo en "
+"1 hora."
 
 #: frontend/src/Pages/Errors/Locked.vue frontend/src/Pages/Legal/Page.vue
 msgid "Back to sign in"
@@ -1246,8 +1240,8 @@ msgstr "Estás al día."
 
 #: frontend/src/Pages/Reminders/Index.vue
 msgid ""
-"Add a due date or a reminder to a note, or an expiration date to a document,"
-" and it will show up here."
+"Add a due date or a reminder to a note, or an expiration date to a document, "
+"and it will show up here."
 msgstr ""
 "Ponle a una nota una fecha de vencimiento o un recordatorio, o a un "
 "documento una fecha de vencimiento, y aparecerá aquí."
@@ -1270,11 +1264,11 @@ msgstr "Este enlace no está disponible"
 
 #: frontend/src/Pages/Share/Show.vue
 msgid ""
-"It may have expired, been used up or been revoked. Ask the person who shared"
-" it for a new one."
+"It may have expired, been used up or been revoked. Ask the person who shared "
+"it for a new one."
 msgstr ""
-"Puede que haya caducado, se haya agotado o lo hayan revocado. Pide uno nuevo"
-" a quien te lo compartió."
+"Puede que haya caducado, se haya agotado o lo hayan revocado. Pide uno nuevo "
+"a quien te lo compartió."
 
 #: frontend/src/Pages/Share/Show.vue
 msgid "Someone shared a document with you:"
@@ -1316,8 +1310,8 @@ msgstr[1] "Se elimina para siempre en %(days)s días"
 
 #: frontend/src/Pages/Trash/Index.vue
 msgid ""
-"Deleted documents and notes stay here for %(days)s days. After that they are"
-" deleted for good."
+"Deleted documents and notes stay here for %(days)s days. After that they are "
+"deleted for good."
 msgstr ""
 "Los documentos y notas que borras se quedan aquí %(days)s días. Después se "
 "eliminan para siempre."
@@ -1332,8 +1326,7 @@ msgstr "La papelera está vacía."
 
 #: frontend/src/Pages/Trash/Index.vue
 msgid "What you delete comes here first, so you can still get it back."
-msgstr ""
-"Lo que borras llega primero aquí, para que todavía puedas recuperarlo."
+msgstr "Lo que borras llega primero aquí, para que todavía puedas recuperarlo."
 
 #: frontend/src/Pages/Trash/Index.vue
 msgid "Select “%(name)s”"
@@ -1380,8 +1373,7 @@ msgstr[1] ""
 msgid ""
 "“%(name)s” will be deleted for good, with its files. This cannot be undone."
 msgstr ""
-"«%(name)s» se eliminará para siempre, con sus archivos. No se puede "
-"deshacer."
+"«%(name)s» se eliminará para siempre, con sus archivos. No se puede deshacer."
 
 #: frontend/src/Pages/Trash/Index.vue
 msgid "Empty the trash?"
@@ -1389,10 +1381,8 @@ msgstr "¿Vaciar la papelera?"
 
 #: frontend/src/Pages/Trash/Index.vue
 msgid "%(count)s item will be deleted for good. This cannot be undone."
-msgid_plural ""
-"%(count)s items will be deleted for good. This cannot be undone."
-msgstr[0] ""
-"%(count)s elemento se eliminará para siempre. No se puede deshacer."
+msgid_plural "%(count)s items will be deleted for good. This cannot be undone."
+msgstr[0] "%(count)s elemento se eliminará para siempre. No se puede deshacer."
 msgstr[1] ""
 "%(count)s elementos se eliminarán para siempre. No se puede deshacer."
 

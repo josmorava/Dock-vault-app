@@ -5,6 +5,7 @@ import logging
 
 from django import template
 from django.conf import settings
+from django.utils.translation import gettext as _
 
 register = template.Library()
 logger = logging.getLogger(__name__)
@@ -22,3 +23,9 @@ def js_translation():
         return {"path": None}
     public_path = str(stats["publicPath"]).strip("/")
     return {"path": f"{public_path}/{stats['file']}"}
+
+
+@register.simple_tag
+def meta_description():
+    """El texto de `<meta name="description">`, en el idioma de la persona (los textos de las plantillas no se extraen)."""
+    return _("Keep your important documents, notes and expiry dates in one private place.")
