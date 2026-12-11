@@ -172,9 +172,11 @@ STORAGES = {
     "staticfiles": {
         "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"
         if DEBUG
-        else "whitenoise.storage.CompressedManifestStaticFilesStorage"
+        else "utils.static_storage.ViteFriendlyStorage"
     },
 }
+# Caché de un año para lo que lleva huella en el nombre (Vite y collectstatic); ver utils/static_storage.py
+WHITENOISE_IMMUTABLE_FILE_TEST = r"/vite/assets/|\.[0-9a-f]{12}\."
 if USE_S3_STORAGE:
     STORAGES["default"] = {"BACKEND": "storages.backends.s3.S3Storage"}
     AWS_ACCESS_KEY_ID = env("AWS_ACCESS_KEY_ID", default="")
