@@ -4,11 +4,13 @@ import "./main.css";
 import { initAppearance } from "./composables/useAppearance";
 import { initTheme } from "./composables/useTheme";
 import { installGettext } from "./gettext";
+import { installFormGuard } from "./utils/formGuard";
 import { initPwa } from "./utils/pwa";
 
 initTheme();
 initAppearance();
 initPwa();
+installFormGuard();
 
 createInertiaApp({
   resolve: (name) => {

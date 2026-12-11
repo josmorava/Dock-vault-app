@@ -13,7 +13,7 @@ const label = computed(() => (mode.value === "dark" ? _("Theme: dark") : _("Them
 <template>
   <button
     type="button"
-    class="flex h-10 w-10 items-center justify-center rounded-lg border-2 border-edge bg-surface text-ink shadow-hard-sm"
+    class="flex h-11 w-11 items-center justify-center md:h-10 md:w-10 rounded-lg border-2 border-edge bg-surface text-ink shadow-hard-sm"
     :title="label"
     :aria-label="label"
     data-testid="theme-toggle"

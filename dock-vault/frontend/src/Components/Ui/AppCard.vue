@@ -5,7 +5,7 @@ defineProps<{ interactive?: boolean }>();
 
 <template>
   <div
-    class="rounded-xl border border-line bg-surface p-4"
+    class="dv-card rounded-xl border border-line bg-surface p-4"
     :class="interactive ? 'transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-edge hover:shadow-hard-lg hover:ring-1 hover:ring-edge motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0' : ''"
   >
     <slot />

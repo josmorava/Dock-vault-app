@@ -110,9 +110,9 @@ onBeforeUnmount(close);
       <Transition enter-active-class="transition duration-150 ease-out motion-reduce:transition-none" enter-from-class="scale-95 opacity-0" leave-active-class="transition duration-100 motion-reduce:transition-none" leave-to-class="opacity-0">
         <div v-if="open" ref="panel" role="dialog" :aria-label="label" class="fixed z-[80] origin-top rounded-xl border-2 border-edge bg-surface p-3 shadow-hard-lg" :style="style" data-testid="date-panel">
           <div class="mb-2 flex items-center justify-between gap-2">
-            <button type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-lg border-2 border-transparent hover:border-edge md:h-9 md:w-9" :aria-label="_('Previous month')" data-testid="date-prev" @click="go(-1)"><Icon name="chevron-left" /></button>
+            <button type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-lg border-2 border-transparent hover:border-edge md:h-9 md:w-9" :aria-label="_('Previous month')" :title="_('Previous month')" data-testid="date-prev" @click="go(-1)"><Icon name="chevron-left" /></button>
             <p class="font-display text-sm font-bold capitalize" aria-live="polite">{{ title }}</p>
-            <button type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-lg border-2 border-transparent hover:border-edge md:h-9 md:w-9" :aria-label="_('Next month')" data-testid="date-next" @click="go(1)"><Icon name="chevron-right" /></button>
+            <button type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-lg border-2 border-transparent hover:border-edge md:h-9 md:w-9" :aria-label="_('Next month')" :title="_('Next month')" data-testid="date-next" @click="go(1)"><Icon name="chevron-right" /></button>
           </div>
           <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold uppercase text-ink-3" aria-hidden="true">
             <span v-for="day in weekdays" :key="day">{{ day.slice(0, 2) }}</span>

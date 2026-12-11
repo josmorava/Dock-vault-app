@@ -13,7 +13,7 @@ defineProps<{ dirty: boolean; saved?: boolean }>();
       <span class="h-2.5 w-2.5 rounded-full border border-edge bg-fav" aria-hidden="true"></span>{{ _("Unsaved changes") }}
     </template>
     <template v-else-if="saved">
-      <Icon name="check" class="!h-3.5 !w-3.5 text-ok" />{{ _("Saved") }}
+      <Icon name="check" class="!h-3.5 !w-3.5" />{{ _("Saved") }}
     </template>
   </p>
 </template>

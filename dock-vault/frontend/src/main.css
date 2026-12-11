@@ -17,7 +17,7 @@
   --ink: 24 26 27;
   --ink-2: 94 100 106;
   --ink-3: 102 108 114;
-  --ctrl: 140 146 152;
+  --ctrl: 130 136 142;
   --edge: 24 26 27;
   --shadow: 24 26 27;
   --brand: 255 230 0;
@@ -84,6 +84,48 @@ body {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+/* ── Campo que falta o no cumple las reglas: tiembla una vez (con «reducir movimiento» no se mueve) ── */
+@keyframes dv-shake {
+  10%,
+  90% {
+    transform: translateX(-1px);
+  }
+  20%,
+  80% {
+    transform: translateX(2px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-4px);
+  }
+  40%,
+  60% {
+    transform: translateX(4px);
+  }
+}
+.dv-shake {
+  animation: dv-shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* ── Giro de la tarjeta de inicio de sesión / registro ── */
+.dv-flip {
+  perspective: 1800px;
+}
+.dv-flip-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.95s cubic-bezier(0.34, 1.35, 0.5, 1);
+}
+.dv-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.dv-face-back {
+  transform: rotateY(180deg);
 }
 
 /* ── Carga del documento: destello suave + anillo mientras llega el archivo ── */
@@ -185,6 +227,19 @@ html[data-font="large"] {
 }
 html[data-font="xlarge"] {
   font-size: 125%;
+}
+/* Densidad compacta: tarjetas, filas y separaciones más ajustadas (los objetivos táctiles no bajan de 44 px) */
+html[data-density="compact"] .dv-card {
+  padding: 0.75rem;
+}
+html[data-density="compact"] .dv-row {
+  padding: 0.375rem;
+}
+html[data-density="compact"] .dv-grid {
+  gap: 0.625rem;
+}
+html[data-density="compact"] .dv-list > * + * {
+  margin-top: 0.375rem !important;
 }
 /* Alto contraste: bordes y textos secundarios más marcados, sombras más duras */
 .hc {

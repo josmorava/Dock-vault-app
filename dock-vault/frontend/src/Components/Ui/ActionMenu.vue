@@ -89,6 +89,7 @@ onBeforeUnmount(close);
     aria-haspopup="menu"
     :aria-expanded="open"
     :aria-label="label"
+    :title="label"
     data-testid="action-menu"
     @click="toggle"
   >

@@ -18,7 +18,7 @@ const id = useId();
       :maxlength="maxlength"
       :aria-invalid="!!shownError"
       :aria-describedby="shownError ? `${id}-error` : undefined"
-      class="w-full resize-y rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-3 focus:border-2 focus:border-edge focus:px-[11px] focus:py-[7px] focus:shadow-hard-pop focus:outline-none"
+      class="w-full resize-y rounded-lg border border-ctrl bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-3 focus:border-2 focus:border-edge focus:px-[11px] focus:py-[7px] focus:shadow-hard-pop focus:outline-none"
       :class="shownError ? 'border-danger' : ''"
       @input="touched(); emit('update:modelValue', ($event.target as HTMLTextAreaElement).value)"
     />

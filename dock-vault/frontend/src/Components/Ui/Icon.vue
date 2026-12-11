@@ -1,5 +1,5 @@
 <script setup lang="ts">
-type IconName = "documents" | "notes" | "settings" | "search" | "sun" | "moon" | "plus" | "logout" | "star" | "lock" | "alert" | "close" | "upload" | "file" | "calendar" | "chevron-down" | "download" | "arrow-left" | "external" | "edit" | "trash" | "replace" | "check" | "grid" | "list" | "tag" | "eye" | "eye-off" | "lock-open" | "chevron-left" | "chevron-right" | "bell" | "expand" | "flip" | "restore" | "history" | "device" | "key" | "install" | "more" | "rotate" | "zoom-in" | "zoom-out" | "share" | "undo" | "minus" | "sliders";
+type IconName = "documents" | "notes" | "settings" | "search" | "sun" | "moon" | "plus" | "logout" | "star" | "lock" | "alert" | "close" | "upload" | "file" | "calendar" | "chevron-down" | "download" | "arrow-left" | "external" | "edit" | "trash" | "replace" | "check" | "grid" | "list" | "tag" | "eye" | "eye-off" | "lock-open" | "chevron-left" | "chevron-right" | "bell" | "expand" | "flip" | "restore" | "history" | "device" | "key" | "install" | "more" | "rotate" | "zoom-in" | "zoom-out" | "share" | "undo" | "minus" | "sliders" | "shield" | "users" | "link" | "copy" | "mail" | "chart" | "command" | "home" | "pin";
 defineProps<{ name: IconName }>();
 
 // Iconos de trazo (24×24) incluidos en el código para no depender de un paquete ni de un CDN
@@ -50,6 +50,15 @@ const paths: Record<IconName, string> = {
   list: "M4 6h16M4 12h16M4 18h16",
   tag: "M3 12V4h8l10 10-8 8zM7.5 8.5h.01",
   eye: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
+  shield: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4",
+  users: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14a6.5 6.5 0 0 1 3.5 6",
+  link: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1",
+  copy: "M9 9h11v11H9zM5 15V4h11",
+  mail: "M3 6h18v12H3zM3 7l9 7 9-7",
+  chart: "M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6",
+  command: "M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z",
+  home: "M4 11l8-7 8 7M6 10v10h12V10",
+  pin: "M9 4h6M10 4v6l-3 4h10l-3-4V4M12 14v6",
   "eye-off": "M3 3l18 18M10.6 5.1A9.7 9.7 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3.2 3.9M6.6 6.6A17 17 0 0 0 2 12s4 7 10 7a9.6 9.6 0 0 0 4.4-1M9.9 9.9a3 3 0 0 0 4.2 4.2",
 };
 </script>

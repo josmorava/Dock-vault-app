@@ -18,7 +18,7 @@ const label = computed(() =>
 <template>
   <Link
     href="/reminders/"
-    class="relative flex h-10 w-10 items-center justify-center rounded-lg border-2 border-edge shadow-hard-sm"
+    class="relative flex h-11 w-11 items-center justify-center md:h-10 md:w-10 rounded-lg border-2 border-edge shadow-hard-sm"
     :class="active ? 'bg-brand text-brand-ink' : 'bg-surface text-ink'"
     :aria-label="label"
     :title="label"

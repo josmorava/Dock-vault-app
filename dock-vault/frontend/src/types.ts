@@ -9,6 +9,72 @@ export interface MenuItem {
   danger?: boolean;
 }
 
+export interface AdminAccount {
+  id: string;
+  name: string;
+  email: string;
+  is_admin: boolean;
+  is_active: boolean;
+  email_verified: boolean;
+  two_factor: boolean;
+  joined: string;
+  last_login: string | null;
+  documents: number;
+  notes: number;
+  bytes: number;
+  deletion_scheduled_at: string | null;
+  is_me: boolean;
+}
+
+export interface AdminEntry {
+  id: number;
+  user_id: string;
+  user: string;
+  email: string;
+  action: string;
+  label: string;
+  kind: string;
+  status: "ok" | "failed" | "security";
+  at: string;
+  device: string;
+  ip: string;
+}
+
+export interface AdminStats {
+  accounts: { total: number; confirmed: number; unconfirmed: number; active_30d: number; online_now: number; new_7d: number; suspended: number; pending_deletion: number; admins: number };
+  content: { documents: number; in_trash: number; notes: number; active_links: number };
+  storage: { bytes: number; plan_bytes: number };
+  security: { failed_logins_24h: number; unknown_device_reports_30d: number };
+  signups: { day: string; count: number }[];
+}
+
+export interface TwoFactorInfo {
+  enabled: boolean;
+  enabled_at: string | null;
+  recovery_left: number;
+  /** Alta en curso: el QR (imagen SVG como dirección `data:`) y la clave para teclearla a mano. */
+  setup: { secret: string; qr: string } | null;
+  /** Códigos de respaldo recién creados: el servidor los entrega una sola vez. */
+  new_codes: string[] | null;
+}
+
+export interface AccountInfo {
+  pending_email: string;
+  notify_new_device: boolean;
+  notify_expiry_email: boolean;
+  deletion_scheduled_at: string | null;
+  terms_version: string;
+}
+
+export interface ShareItem {
+  id: string;
+  expires_at: string;
+  max_downloads: number | null;
+  downloads: number;
+  has_password: boolean;
+  created_at: string;
+}
+
 export interface AuthUser {
   email: string;
   name: string;
@@ -29,6 +95,17 @@ export interface PageProps {
   errors: Record<string, string>;
   /** Avisos pendientes (recordatorios que llegaron + notas y documentos vencidos o por vencer): la campana */
   reminders_count: number;
+  /** Categorías y etiquetas fijadas como atajos del menú lateral. */
+  pinned: PinnedShortcut[];
+}
+
+/** Atajo del menú lateral: una categoría o etiqueta fijada. */
+export interface PinnedShortcut {
+  kind: "category" | "tag";
+  id: string;
+  name: string;
+  /** Color de la categoría (las etiquetas no tienen). */
+  color: string;
 }
 
 export interface CategoryItem {
@@ -76,7 +153,7 @@ export interface UploadLimits {
   extensions: string[];
 }
 
-export type SortKey = "recent" | "name" | "expiration";
+export type SortKey = "recent" | "name" | "expiration" | "size";
 
 /** Filtros de la lista tal como los normaliza el servidor (ver `parse_filters` en apps/documents/views.py). */
 export interface DocFilters {
@@ -103,6 +180,7 @@ export interface OrgCategory {
   locked: boolean;
   /** Viene de las 8 categorías base. */
   is_base: boolean;
+  pinned: boolean;
   count: number;
 }
 
@@ -116,6 +194,7 @@ export interface OrgMissingCategory {
 export interface OrgTag {
   id: string;
   name: string;
+  pinned: boolean;
   count: number;
 }
 
@@ -192,4 +271,16 @@ export interface ActivityItem {
   device: string;
   ip: string;
   at: string;
+}
+
+export interface HomeNote {
+  id: string;
+  title: string;
+  due_date: string;
+  days_left: number;
+  expiry_status: "expired" | "soon";
+}
+
+export interface HomeDocument extends DocumentItem {
+  days_left?: number;
 }

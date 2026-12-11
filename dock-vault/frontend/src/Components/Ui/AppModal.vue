@@ -39,7 +39,7 @@ function onBackdrop(event: MouseEvent) {
 <template>
   <dialog
     ref="dialog"
-    class="m-auto max-h-[92vh] w-[min(34rem,calc(100vw-1.5rem))] overflow-y-auto rounded-xl border-2 border-edge bg-surface p-0 text-ink shadow-hard-xl backdrop:bg-ink/40"
+    class="!m-auto max-h-[92vh] w-[min(34rem,calc(100vw-1.5rem))] overflow-y-auto rounded-xl border-2 border-edge bg-surface p-0 text-ink shadow-hard-xl backdrop:bg-ink/40"
     :aria-label="title"
     @cancel="onCancel"
     @click="onBackdrop"
@@ -47,7 +47,7 @@ function onBackdrop(event: MouseEvent) {
     <div v-if="modelValue" class="p-5 sm:p-6">
       <div class="mb-5 flex items-start justify-between gap-3">
         <h2 class="font-display text-xl font-bold tracking-tight">{{ title }}</h2>
-        <button type="button" class="-mr-1 -mt-1 rounded-lg p-1.5 text-ink-2 hover:bg-sunken hover:text-ink disabled:opacity-50" :disabled="busy" :aria-label="_('Close')" @click="requestClose">
+        <button type="button" class="-mr-1 -mt-1 rounded-lg p-1.5 text-ink-2 hover:bg-sunken hover:text-ink disabled:opacity-50" :disabled="busy" :aria-label="_('Close')" :title="_('Close')" @click="requestClose">
           <Icon name="close" />
         </button>
       </div>

@@ -101,7 +101,7 @@ function resume() {
           <button v-if="toast.undo" type="button" class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg border-2 border-edge bg-surface px-2.5 font-display text-xs font-bold shadow-hard-sm hover:-translate-y-0.5" data-testid="toast-undo" @click="undo">
             <Icon name="undo" class="!h-3.5 !w-3.5" />{{ _("Undo") }}
           </button>
-          <button type="button" class="shrink-0 rounded-md p-1 text-ink-2 hover:bg-sunken hover:text-ink" :aria-label="_('Close')" data-testid="toast-close" @click="close">
+          <button type="button" class="shrink-0 rounded-md p-1 text-ink-2 hover:bg-sunken hover:text-ink" :aria-label="_('Close')" :title="_('Close')" data-testid="toast-close" @click="close">
             <Icon name="close" class="!h-4 !w-4" />
           </button>
         </div>

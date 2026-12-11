@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { initAppearance, parseContrast, parseFont, parseMotion, useAppearance } from "./useAppearance";
+import { initAppearance, parseContrast, parseDensity, parseFont, parseMotion, useAppearance } from "./useAppearance";
 
 describe("useAppearance", () => {
   beforeEach(() => {
@@ -13,6 +13,7 @@ describe("useAppearance", () => {
     expect(parseFont("enorme")).toBe("normal");
     expect(parseContrast(null)).toBe("normal");
     expect(parseMotion("quizá")).toBe("on");
+    expect(parseDensity("enorme")).toBe("comfortable");
   });
   it("por defecto no cambia nada", () => {
     expect(document.documentElement.dataset.font).toBe("normal");
@@ -34,5 +35,13 @@ describe("useAppearance", () => {
     initAppearance();
     expect(root.dataset.font).toBe("xlarge");
     expect(root.classList.contains("hc")).toBe(true);
+  });
+
+  it("la densidad se aplica y se recuerda", () => {
+    useAppearance().setDensity("compact");
+    expect(document.documentElement.dataset.density).toBe("compact");
+    expect(localStorage.getItem("docvault-density")).toBe("compact");
+    initAppearance();
+    expect(document.documentElement.dataset.density).toBe("compact");
   });
 });
