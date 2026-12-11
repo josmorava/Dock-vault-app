@@ -3,10 +3,11 @@ import { useForm, usePage } from "@inertiajs/vue3";
 import AppButton from "../../Components/Ui/AppButton.vue";
 import AppInput from "../../Components/Ui/AppInput.vue";
 import AppLogo from "../../Components/Ui/AppLogo.vue";
+import PasswordChecks from "../../Components/Ui/PasswordChecks.vue";
 import Icon from "../../Components/Ui/Icon.vue";
 import AuthLayout from "../../Layouts/AuthLayout.vue";
 import type { PageProps } from "../../types";
-import { minLength, required, sameAs } from "../../utils/validation";
+import { required, sameAs, strongPassword } from "../../utils/validation";
 
 // Página a la que lleva el enlace del correo. `valid` es falso si el enlace es falso, ya se usó o caducó.
 defineProps<{ valid: boolean }>();
@@ -38,7 +39,8 @@ function submit() {
       </div>
 
       <form v-else class="space-y-4" novalidate @submit.prevent="submit">
-        <AppInput v-model="form.new_password" type="password" revealable :label="$_('New password')" autocomplete="new-password" :error="page.props.errors.new_password" :rules="[required(), minLength(8)]" :hint="$_('At least 8 characters.')" required />
+        <AppInput v-model="form.new_password" type="password" revealable :label="$_('New password')" autocomplete="new-password" :error="page.props.errors.new_password" :rules="[required(), strongPassword()]" required />
+        <PasswordChecks :value="form.new_password" />
         <AppInput v-model="form.new_password_confirmation" type="password" revealable :label="$_('Confirm new password')" autocomplete="new-password" :error="page.props.errors.new_password_confirmation" :rules="[sameAs(() => form.new_password)]" required />
         <AppButton type="submit" variant="primary" block :disabled="form.processing" :loading="form.processing" data-testid="reset-submit">{{ $_("Save new password") }}</AppButton>
       </form>

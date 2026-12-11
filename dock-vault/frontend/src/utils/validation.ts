@@ -1,6 +1,7 @@
 /** Validación en línea de campos: reglas pequeñas que devuelven el mensaje o `null`. El servidor sigue
  *  validando todo; esto solo avisa antes de enviar. Los campos vacíos solo los marca `required`. */
 import { _, interpolate } from "../gettext";
+import { passwordIsStrong } from "./password";
 
 export type Rule = (value: string) => string | null;
 
@@ -8,6 +9,10 @@ export const required = (): Rule => (value) => (value.trim() ? null : _("This fi
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const email = (): Rule => (value) => (!value.trim() || EMAIL.test(value.trim()) ? null : _("Enter a valid email address."));
+
+/** Contraseña nueva que cumple todos los requisitos (la lista de checks muestra cuál falta). */
+export const strongPassword = (): Rule => (value) =>
+  !value || passwordIsStrong(value) ? null : _("The password does not meet all the requirements.");
 
 export const minLength =
   (min: number): Rule =>

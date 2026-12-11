@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import { Link, router, usePage } from "@inertiajs/vue3";
-import { computed, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import AppButton from "../Ui/AppButton.vue";
 import AppCard from "../Ui/AppCard.vue";
 import ConfirmDialog from "../Ui/ConfirmDialog.vue";
 import EmptyState from "../Ui/EmptyState.vue";
+import AppPager from "../Ui/AppPager.vue";
 import Icon from "../Ui/Icon.vue";
 import { _, interpolate, n_ } from "../../gettext";
 import type { ActivityItem, DeviceItem, PageProps } from "../../types";
 import { formatDateTime } from "../../utils/format";
+import { clampPage, pageSizeFor, pageSlice } from "../../utils/pagination";
 
 // Ajustes → Actividad: dispositivos con la sesión abierta y lo que pasó en la cuenta.
 const props = defineProps<{ devices: DeviceItem[]; activity: ActivityItem[] }>();
@@ -18,6 +20,16 @@ const others = computed(() => props.devices.filter((d) => !d.current));
 const busy = ref(false);
 const closing = ref<DeviceItem | null>(null);
 const confirmingOthers = ref(false);
+
+// El historial se muestra por páginas del tamaño que cabe en la pantalla, para no alargar la página con el scroll.
+const page = ref(1);
+const size = ref(pageSizeFor(window.innerHeight));
+const visible = computed(() => pageSlice(props.activity, page.value, size.value));
+const onResize = () => (size.value = pageSizeFor(window.innerHeight));
+onMounted(() => window.addEventListener("resize", onResize));
+onBeforeUnmount(() => window.removeEventListener("resize", onResize));
+// Si cambia la lista o el tamaño, la página actual no puede quedar fuera de rango.
+watch([() => props.activity.length, size], () => (page.value = clampPage(page.value, props.activity.length, size.value)));
 
 const when = (iso: string) => formatDateTime(iso, locale.value);
 
@@ -81,7 +93,7 @@ function signOutOthers() {
       <p class="mb-3 text-sm text-ink-2">{{ _("The latest 100 actions on your account. Older entries are removed after 180 days.") }}</p>
       <EmptyState v-if="!activity.length" kind="activity" :title="_('Nothing yet.')" />
       <ol v-else class="divide-y divide-line">
-        <li v-for="entry in activity" :key="entry.id" class="py-2.5 text-sm" data-testid="activity-entry">
+        <li v-for="entry in visible" :key="entry.id" class="py-2.5 text-sm" data-testid="activity-entry">
           <p :class="entry.action === 'login_failed' ? 'font-semibold text-danger' : ''">
             {{ entry.label }}<template v-if="entry.target">:
               <Link v-if="entry.url" :href="entry.url" class="font-semibold hover:underline">{{ entry.target }}</Link>
@@ -93,6 +105,7 @@ function signOutOthers() {
           </p>
         </li>
       </ol>
+      <AppPager v-model="page" :total="activity.length" :size="size" />
     </AppCard>
 
     <ConfirmDialog

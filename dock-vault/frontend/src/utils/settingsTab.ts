@@ -1,6 +1,6 @@
 /** Pestaña de Ajustes en la URL (`?tab=`). */
 
-export const SETTINGS_TABS = ["profile", "organization", "notifications", "security", "appearance", "activity", "users"] as const;
+export const SETTINGS_TABS = ["profile", "organization", "notifications", "security", "data", "appearance", "activity", "users"] as const;
 export type SettingsTab = (typeof SETTINGS_TABS)[number];
 
 /** La pestaña pedida en la URL; una desconocida (o ninguna) es «profile». */

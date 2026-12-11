@@ -5,10 +5,13 @@ import { _, interpolate, n_ } from "../../gettext";
 import { currentSubscription, pushSupport, subscribe, unsubscribe } from "../../utils/push";
 import AppButton from "../Ui/AppButton.vue";
 import AppCard from "../Ui/AppCard.vue";
+import AppSwitch from "../Ui/AppSwitch.vue";
+import type { AccountInfo } from "../../types";
 import Icon from "../Ui/Icon.vue";
 
 // Ajustes → Notificaciones: activar los avisos push en este navegador o teléfono.
-const props = defineProps<{ push: { public_key: string; devices: number } }>();
+const props = defineProps<{ push: { public_key: string; devices: number }; account: AccountInfo }>();
+const setExpiryEmail = (value: boolean) => router.put("/settings/alerts", { notify_expiry_email: value }, { preserveScroll: true });
 
 const support = pushSupport();
 const subscribed = ref(false);
@@ -89,6 +92,15 @@ function sendTest() {
       </div>
 
       <p v-if="available && push.devices" class="mt-4 border-t border-line pt-3 text-xs text-ink-3" data-testid="push-devices">{{ devicesText }}</p>
+    </AppCard>
+    <AppCard>
+      <div class="flex items-start justify-between gap-4">
+        <div class="min-w-0 space-y-1">
+          <h2 class="font-display text-lg font-bold">{{ _("Expiration emails") }}</h2>
+          <p class="text-sm text-ink-2">{{ _("Get one email a day when a document or note is 30 days from expiring, a week from expiring, or has expired. The same notice is always in the bell.") }}</p>
+        </div>
+        <AppSwitch class="mt-1" :model-value="props.account.notify_expiry_email" :label="_('Expiration emails')" data-testid="expiry-email-switch" @update:model-value="setExpiryEmail" />
+      </div>
     </AppCard>
   </div>
 </template>

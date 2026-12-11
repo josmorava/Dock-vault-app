@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { email, firstError, minLength, required, sameAs } from "./validation";
+import { email, firstError, minLength, required, sameAs, strongPassword } from "./validation";
 
 describe("validation", () => {
   it("required marca vacío y solo espacios", () => {
@@ -26,5 +26,15 @@ describe("validation", () => {
   it("firstError devuelve la primera regla que falla", () => {
     expect(firstError("", [required(), email()])).toBe(required()(""));
     expect(firstError("a@b.co", [required(), email()])).toBeNull();
+  });
+});
+
+describe("strongPassword", () => {
+  it("acepta vacío (lo marca `required`) y una contraseña completa", () => {
+    expect(strongPassword()("")).toBeNull();
+    expect(strongPassword()("Blue#Vault47")).toBeNull();
+  });
+  it("rechaza si falta algún requisito", () => {
+    expect(strongPassword()("bluevault")).not.toBeNull();
   });
 });
