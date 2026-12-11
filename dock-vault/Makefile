@@ -4,7 +4,7 @@ BACK = $(COMPOSE) exec backend
 FRONT = $(COMPOSE) exec frontend
 
 .DEFAULT_GOAL := help
-.PHONY: backup restore purge help up down build logs migrate superuser check test lint fmt translations messages reminders scheduler shell reset prod-check
+.PHONY: backup restore purge help up down build logs migrate superuser check test lint fmt translations messages reminders expiry-emails scheduler shell reset prod-check
 
 help: ## Muestra esta ayuda
 	@grep -E '^[a-z_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  \033[1m%-14s\033[0m %s\n", $$1, $$2}'
@@ -54,6 +54,9 @@ translations: ## Compila las traducciones y genera el catálogo JS
 
 messages: ## Extrae los textos nuevos a los .po de cada app
 	$(BACK) python manage.py extract_translations
+
+expiry-emails: ## Envía el correo de vencimientos pendientes (en producción lo hace el planificador, a diario a las 08:00)
+	$(BACK) python manage.py send_expiry_emails
 
 reminders: ## Envía los avisos push pendientes (en producción lo hace un cron cada 15 min)
 	$(BACK) python manage.py send_reminders

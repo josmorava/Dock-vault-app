@@ -68,6 +68,7 @@ MIDDLEWARE = [
     "axes.middleware.AxesMiddleware",
     "inertia.middleware.InertiaMiddleware",
     "apps.core.middleware.SessionActivityMiddleware",
+    "apps.core.middleware.EmailVerifiedMiddleware",
     "apps.core.middleware.LoginNextMiddleware",
     "apps.core.middleware.SharedPropsMiddleware",
     "apps.core.middleware.BrandedNotFoundMiddleware",
@@ -115,6 +116,7 @@ AUTHENTICATION_BACKENDS = [
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
+    {"NAME": "apps.users.validators.PasswordComplexityValidator"},
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
@@ -250,6 +252,34 @@ USE_X_FORWARDED_FOR = env.bool(
 # Botón «Contraseña temporal» del admin en Ajustes → Usuarios. Solo existe con DEBUG=True: con DEBUG=False queda
 # apagado aunque la variable diga lo contrario (el restablecimiento por correo lo reemplaza en producción).
 ALLOW_ADMIN_PASSWORD_RESET = DEBUG and env.bool("ALLOW_ADMIN_PASSWORD_RESET", default=True)
+
+# Registro de cuentas nuevas: solo si esta variable está en True (por defecto cerrado). Además, el administrador puede
+# pausarlo desde Ajustes sin tocar la configuración del servidor (`SiteSettings.signup_paused`).
+# Versión de los términos y la política de privacidad que se aceptan al registrarse (se sube al cambiarlos).
+STORAGE_PLAN_GB = env.int("STORAGE_PLAN_GB", default=10)  # lo que incluye el plan de almacenamiento (referencia en el panel)
+LEGAL_CONTACT_EMAIL = env("LEGAL_CONTACT_EMAIL", default="")  # contacto que se muestra en términos y privacidad
+TERMS_VERSION = "2026-12-11"
+SIGNUP_MAX_PER_EMAIL = 3  # intentos de alta por hora con el mismo correo
+# Cloudflare Turnstile (anti-robots): con las dos claves vacías queda desactivado.
+TURNSTILE_SITE_KEY = env("TURNSTILE_SITE_KEY", default="")
+TURNSTILE_SECRET_KEY = env("TURNSTILE_SECRET_KEY", default="")
+EMAIL_VERIFY_MAX_AGE = 24 * 3600  # el enlace de confirmación del correo
+NEW_DEVICE_ALERT_MAX_AGE = 48 * 3600  # el enlace «No fui yo»
+VERIFY_RESEND_MAX_PER_HOUR = 3
+UNVERIFIED_ACCOUNT_DAYS = 7  # las cuentas sin confirmar se borran a los 7 días
+ACCOUNT_DELETION_GRACE_DAYS = 14
+EXPORT_MAX_PER_HOUR = 1
+DEVICE_COOKIE_NAME = "dv_device"
+DEVICE_COOKIE_AGE = 400 * 24 * 3600
+
+# Verificación en dos pasos: navegador de confianza, intentos por inicio de sesión y por hora
+TWO_FACTOR_COOKIE_NAME = "dv_2fa"
+TWO_FACTOR_TRUST_DAYS = 30
+TWO_FACTOR_PENDING_SECONDS = 600
+TWO_FACTOR_MAX_FAILS = 5
+TWO_FACTOR_MAX_PER_QUARTER = 10
+ALLOW_SIGNUP = env.bool("ALLOW_SIGNUP", default=False)
+SIGNUP_MAX_PER_IP = 5  # cuentas nuevas por hora desde una misma IP
 
 # Caché compartida entre procesos (tabla `django_cache` en PostgreSQL): el límite de solicitudes de contraseña
 # cuenta igual con varios workers de gunicorn. La tabla la crea la migración `core.0002_cache_table`.

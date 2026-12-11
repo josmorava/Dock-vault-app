@@ -8,6 +8,7 @@ urlpatterns = [
     path("", include("apps.users.urls")),
     path("settings/", include("apps.documents.organization_urls")),
     path("documents/", include("apps.documents.urls")),
+    path("s/", include("apps.documents.share_urls")),
     path("notes/", include("apps.notes.urls")),
 ]
 
