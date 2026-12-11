@@ -1,4 +1,4 @@
-"""Papelera (spec 04): lo borrado se guarda 30 días, se puede restaurar o eliminar para siempre, y caduca sola."""
+"""Papelera: lo borrado se guarda 30 días, se puede restaurar o eliminar para siempre, y caduca sola."""
 
 from datetime import timedelta
 

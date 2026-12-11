@@ -1,4 +1,4 @@
-"""Vencimiento y recordatorio de las notas (paso 3.6)."""
+"""Vencimiento y recordatorio de las notas."""
 
 from datetime import date, datetime, timedelta
 

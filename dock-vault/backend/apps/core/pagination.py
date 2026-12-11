@@ -3,7 +3,7 @@
 «Cargar más» pide la página siguiente como recarga parcial de Inertia y el navegador la AÑADE a la lista
 (`merge`); además escribe `?page=N` en la URL. Una carga completa con `?page=N` (recargar, «Volver a
 Documentos», volver tras guardar una nota) devuelve de una vez las N primeras páginas, así la lista vuelve tal
-como estaba (spec 02 R2). Como máximo `MAX_PAGES` de golpe.
+como estaba. Como máximo `MAX_PAGES` de golpe.
 """
 
 MAX_PAGES = 10

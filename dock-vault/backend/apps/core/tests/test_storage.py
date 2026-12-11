@@ -252,7 +252,7 @@ def test_human_size():
 
 
 def test_tests_never_use_the_real_bucket(settings):
-    """Guardia: con el .env apuntando a R2, las pruebas siguen usando el disco (una vez se llenó el bucket real)."""
+    """Guardia: con el entorno apuntando a R2, las pruebas siguen usando el disco (una vez se llenó el bucket real)."""
     from django.core.files.storage import storages
 
     assert type(storages["default"]).__name__ == "FileSystemStorage"

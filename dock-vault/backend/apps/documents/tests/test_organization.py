@@ -480,7 +480,7 @@ def test_a_body_that_is_not_json_is_a_400(auto_login_user, own):
 def test_delete_unused_tags_keeps_the_used_ones_and_other_peoples(
     auto_login_user, user, identity, create_user, inertia_headers
 ):
-    """Spec 02 R11: «Borrar las que no se usan»."""
+    """«Borrar las que no se usan»."""
     add_doc(user, identity, tags=["usada"])  # la crea el servicio, como al subir
     Tag.objects.create(owner=user, name="suelta")
     Tag.objects.create(owner=user, name="otra suelta")
@@ -507,7 +507,7 @@ def move_and_delete(client, pk, move_to):
 def test_deleting_a_category_can_move_its_documents_first(
     auto_login_user, user, own, identity, inertia_headers, caplog
 ):
-    """Spec 02 R15: «Mover sus documentos a…» y borrar en un paso."""
+    """«Mover sus documentos a…» y borrar en un paso."""
     docs = [add_doc(user, own, name=f"D{i}") for i in range(2)]
     with caplog.at_level(logging.INFO, logger="docvault"):
         move_and_delete(auto_login_user, own.pk, identity.pk)

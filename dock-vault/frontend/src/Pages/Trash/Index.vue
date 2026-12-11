@@ -15,7 +15,7 @@ import type { PageProps, TrashItem } from "../../types";
 import { formatDate } from "../../utils/format";
 import { allSelected as everySelected, applyToggle, pruned, toggledAll } from "../../utils/selection";
 
-// Papelera (spec 04): lo borrado se guarda `retention_days` días; se puede restaurar o eliminar para siempre.
+// Papelera: lo borrado se guarda `retention_days` días; se puede restaurar o eliminar para siempre.
 const props = defineProps<{ items: TrashItem[]; retention_days: number }>();
 
 const locale = computed(() => usePage<PageProps>().props.locale);
@@ -23,7 +23,7 @@ const busy = ref(false);
 const purging = ref<TrashItem | null>(null);
 const confirmingEmpty = ref(false);
 
-// ── Selección múltiple (spec 04): casillas siempre visibles; con alguna elegida aparece la barra de acciones ──
+// ── Selección múltiple: casillas siempre visibles; con alguna elegida aparece la barra de acciones ──
 const keyOf = (item: TrashItem) => `${item.kind}:${item.id}`;
 const selected = ref<Set<string>>(new Set());
 let anchor: string | null = null;

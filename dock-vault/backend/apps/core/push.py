@@ -1,4 +1,4 @@
-"""Notificaciones push (Web Push con VAPID, spec 03 D12–D14).
+"""Notificaciones push (Web Push con VAPID).
 
 `send_due_notices()` lo ejecuta `manage.py send_reminders` (cada 15 min en producción, `make reminders` en
 desarrollo). Cada aviso se envía una sola vez: al enviarlo se marca la fecha (`reminder_sent_at`,
@@ -24,7 +24,7 @@ from .reminders import document_url, note_url
 
 PUSH_TTL = 24 * 60 * 60  # si el teléfono está apagado, el aviso espera hasta un día
 GONE = (404, 410)  # la suscripción ya no existe: se borra
-# Encabezado del aviso (D13); se traduce al idioma de cada persona al enviarlo
+# Encabezado del aviso; se traduce al idioma de cada persona al enviarlo
 REMINDER = gettext_noop("Reminder")
 EXPIRED = gettext_noop("Expired")
 EXPIRING_SOON = gettext_noop("Expiring soon")

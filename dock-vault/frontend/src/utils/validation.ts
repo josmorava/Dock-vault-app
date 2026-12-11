@@ -1,4 +1,4 @@
-/** Validación en línea de campos (spec 04 4.14): reglas pequeñas que devuelven el mensaje o `null`. El servidor sigue
+/** Validación en línea de campos: reglas pequeñas que devuelven el mensaje o `null`. El servidor sigue
  *  validando todo; esto solo avisa antes de enviar. Los campos vacíos solo los marca `required`. */
 import { _, interpolate } from "../gettext";
 

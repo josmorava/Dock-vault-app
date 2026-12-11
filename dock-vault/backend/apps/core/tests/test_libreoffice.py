@@ -1,4 +1,4 @@
-"""Miniaturas fieles de Word y Excel con LibreOffice (spec 02 R16).
+"""Miniaturas fieles de Word y Excel con LibreOffice.
 
 Hacen la conversión de verdad (unos segundos cada una): solo corren donde LibreOffice está instalado (el
 contenedor del backend). En la CI de GitHub, sin LibreOffice, se saltan y queda la aproximación con Pillow.

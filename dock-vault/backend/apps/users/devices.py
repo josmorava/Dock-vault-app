@@ -1,4 +1,4 @@
-"""Dispositivos conectados (spec 04): qué navegadores tienen la sesión iniciada y cerrarlos a distancia.
+"""Dispositivos conectados: qué navegadores tienen la sesión iniciada y cerrarlos a distancia.
 
 Cada inicio de sesión crea un `UserSession` (señal `user_logged_in`); `SessionActivityMiddleware` actualiza su
 «última actividad» como mucho una vez por minuto. Al listar se descartan las sesiones muertas: caducadas,

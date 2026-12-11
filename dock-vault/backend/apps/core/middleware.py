@@ -65,7 +65,7 @@ class SessionActivityMiddleware:
                 if request.session.session_key:
                     from apps.users import devices
 
-                    devices.touch(request)  # «Dispositivos conectados»: última actividad (spec 04)
+                    devices.touch(request)  # «Dispositivos conectados»: última actividad
         return self.get_response(request)
 
 

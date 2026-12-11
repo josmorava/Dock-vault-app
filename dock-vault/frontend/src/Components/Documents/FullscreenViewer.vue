@@ -7,7 +7,7 @@ import { clampPan, distance, doubleTap, fitForRotation, INITIAL_VIEW, nextRotati
 import Icon from "../Ui/Icon.vue";
 import DocumentFlip from "./DocumentFlip.vue";
 
-// Pantalla completa del documento (spec 02, paso 2.10 · spec 04 4.12). Usa la de verdad del navegador cuando existe;
+// Pantalla completa del documento. Usa la de verdad del navegador cuando existe;
 // donde no (Safari del iPhone solo la permite en vídeos) queda como una capa negra que cubre toda la ventana.
 // Imagen: zoom con pellizco, rueda o doble toque, arrastre al ampliar, giro de 90°, miniaturas frente/reverso y barra
 // de herramientas (descargar, compartir, cerrar). PDF: el visor del navegador.

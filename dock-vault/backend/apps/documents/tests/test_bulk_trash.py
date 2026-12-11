@@ -1,4 +1,4 @@
-"""Selección múltiple en Documentos (spec 04): varios documentos a la papelera de una vez."""
+"""Selección múltiple en Documentos: varios documentos a la papelera de una vez."""
 
 import pytest
 

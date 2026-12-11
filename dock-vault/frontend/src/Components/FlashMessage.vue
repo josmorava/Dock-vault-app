@@ -27,7 +27,7 @@ const timer = createDismissTimer(TOAST_MS, () => (toast.value = null));
 watch(
   () => page.props.flash,
   (flash) => {
-    // Un error de validación ya se ve junto a cada campo: no se repite en un aviso (spec 03 R2)
+    // Un error de validación ya se ve junto a cada campo: no se repite en un aviso
     const error = flash?.error && !hasFieldErrors(page.props.errors) ? flash.error : "";
     const message = error || flash?.success;
     if (!message) return; // una visita sin mensaje no quita el que se está mostrando

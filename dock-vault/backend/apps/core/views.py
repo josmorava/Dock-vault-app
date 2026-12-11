@@ -62,7 +62,7 @@ def favicon(request):
 
 @require_safe
 def service_worker(request):
-    """`/sw.js` desde la raíz para que el service worker controle toda la app (avisos push, spec 03 D12)."""
+    """`/sw.js` desde la raíz para que el service worker controle toda la app (avisos push)."""
     response = HttpResponse(
         render_to_string("sw.js", request=request), content_type="application/javascript"
     )
@@ -73,7 +73,7 @@ def service_worker(request):
 
 @require_safe
 def web_manifest(request):
-    """Manifiesto de la app instalable (PWA, spec 04): desde la raíz, con los iconos de `static` y textos traducidos."""
+    """Manifiesto de la app instalable (PWA): desde la raíz, con los iconos de `static` y textos traducidos."""
 
     def icon(name, size, purpose):
         return {
@@ -160,7 +160,7 @@ def set_language(request):
     return response
 
 
-# --- avisos (spec 03 §11) ---------------------------------------------------------------------
+# --- avisos ---------------------------------------------------------------------
 
 
 @login_required

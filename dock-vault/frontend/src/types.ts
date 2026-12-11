@@ -147,7 +147,7 @@ export interface NoteLimits {
   content: number;
 }
 
-/** Un aviso de la página `/reminders/` (spec 03 §11). */
+/** Un aviso de la página `/reminders/`. */
 export interface ReminderItem {
   kind: "note" | "document";
   id: string;
@@ -159,7 +159,7 @@ export interface ReminderItem {
   remind_at?: string;
 }
 
-/** Un elemento de la papelera (spec 04). */
+/** Un elemento de la papelera. */
 export interface TrashItem {
   kind: "document" | "note";
   id: string;

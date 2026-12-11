@@ -45,7 +45,7 @@ class PushSubscription(models.Model):
 
 
 class Activity(models.Model):
-    """Historial de actividad de una cuenta (spec 04): qué se hizo, sobre qué, desde qué dispositivo y cuándo.
+    """Historial de actividad de una cuenta: qué se hizo, sobre qué, desde qué dispositivo y cuándo.
 
     Se guarda solo lo que la persona necesita para revisar su cuenta (nunca contraseñas ni contenido de archivos)
     y se borra a los `ACTIVITY_RETENTION_DAYS` días (`manage.py purge_trash`).
@@ -67,7 +67,7 @@ class Activity(models.Model):
 
 
 class UserSession(models.Model):
-    """Un dispositivo con la sesión iniciada (spec 04): enlaza la sesión de Django con su dueño para poder
+    """Un dispositivo con la sesión iniciada: enlaza la sesión de Django con su dueño para poder
     listarlas en Ajustes y cerrarlas a distancia."""
 
     session_key = models.CharField(max_length=40, unique=True)

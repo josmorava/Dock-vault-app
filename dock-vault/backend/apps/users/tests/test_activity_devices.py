@@ -1,4 +1,4 @@
-"""Historial de actividad, dispositivos conectados y contraseña temporal del admin (spec 04)."""
+"""Historial de actividad, dispositivos conectados y contraseña temporal del admin."""
 
 from datetime import timedelta
 

@@ -21,7 +21,7 @@ class Note(models.Model):
         null=True, blank=True
     )  # «Entendido» en la página de avisos
     due_notified_at = models.DateTimeField(null=True, blank=True)  # push «por vencer» enviado
-    deleted_at = models.DateTimeField(null=True, blank=True)  # en la papelera desde (spec 04)
+    deleted_at = models.DateTimeField(null=True, blank=True)  # en la papelera desde
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

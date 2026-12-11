@@ -1,4 +1,4 @@
-"""Copias de seguridad (spec 04): volcado de PostgreSQL (`pg_dump`) → bucket de respaldo de R2 (o carpeta local).
+"""Copias de seguridad: volcado de PostgreSQL (`pg_dump`) → bucket de respaldo de R2 (o carpeta local).
 
 Los archivos de los documentos ya viven en R2 (el volcado solo guarda la base de datos: texto, categorías, usuarios…).
 Con `--files` se copian también al bucket de respaldo, para que borrar o corromper el bucket principal no pierda todo.
@@ -94,7 +94,7 @@ def client():
     cfg = settings.BACKUP_S3
     if not (cfg["access_key"] and cfg["secret_key"] and cfg["endpoint_url"]):
         raise BackupError(
-            "Faltan las claves o el endpoint de R2 para las copias (ver .env.example)."
+            "Faltan las claves o el endpoint de R2 para las copias (variables BACKUP_* y AWS_*)."
         )
     return _s3(cfg["endpoint_url"], cfg["access_key"], cfg["secret_key"])
 

@@ -1,4 +1,4 @@
-"""Envía los avisos push pendientes (spec 03 D12): recordatorios que llegaron y fechas que entran en «por vencer».
+"""Envía los avisos push pendientes: recordatorios que llegaron y fechas que entran en «por vencer».
 
 En producción lo lanza un cron cada 15 minutos; en desarrollo, `make reminders`.
 """

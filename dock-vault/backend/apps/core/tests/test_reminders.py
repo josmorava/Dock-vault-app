@@ -1,4 +1,4 @@
-"""Avisos: campana, página `/reminders/`, «Entendido» y aviso al entrar (paso 3.7)."""
+"""Avisos: campana, página `/reminders/`, «Entendido» y aviso al entrar."""
 
 from datetime import timedelta
 

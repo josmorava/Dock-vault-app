@@ -14,7 +14,7 @@ class Command(BaseCommand):
     help = (
         "Genera la miniatura de los documentos que no la tienen (por ejemplo, Word y Excel subidos antes "
         "de que existiera esa vista previa). Se puede ejecutar varias veces; no toca los que ya tienen. "
-        "Con --office rehace además las de Word y Excel (por ejemplo, tras instalar LibreOffice, spec 02 R16)."
+        "Con --office rehace además las de Word y Excel (por ejemplo, tras instalar LibreOffice)."
     )
 
     def add_arguments(self, parser):

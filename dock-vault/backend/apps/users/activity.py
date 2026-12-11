@@ -1,4 +1,4 @@
-"""Historial de actividad (spec 04): registrar y mostrar lo que pasa en cada cuenta.
+"""Historial de actividad: registrar y mostrar lo que pasa en cada cuenta.
 
 `record()` nunca rompe la operación que registra: si falla, solo deja la traza en el log del servidor.
 """

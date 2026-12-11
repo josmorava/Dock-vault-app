@@ -112,7 +112,7 @@ class Document(models.Model):
     # cuándo se envió el push «por vencer»; se vacía al cambiar la fecha (vuelve a avisar)
     expiry_notified_at = models.DateTimeField(null=True, blank=True)
     is_favorite = models.BooleanField(default=False)
-    deleted_at = models.DateTimeField(null=True, blank=True)  # en la papelera desde (spec 04)
+    deleted_at = models.DateTimeField(null=True, blank=True)  # en la papelera desde
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

@@ -48,7 +48,7 @@ function openNote(note: NoteItem) {
   modalOpen.value = true;
 }
 
-// ── Selección múltiple (spec 04): igual que en Documentos ──
+// ── Selección múltiple: igual que en Documentos ──
 const selecting = ref(false);
 const selected = ref<Set<string>>(new Set());
 let anchor: string | null = null;
@@ -108,7 +108,7 @@ function loadMore() {
     only: LIST_PROPS,
     preserveState: true,
     preserveScroll: true,
-    replace: true, // la URL guarda `?page=N`: recargar o volver a la lista trae lo ya cargado (spec 02 R2)
+    replace: true, // la URL guarda `?page=N`: recargar o volver a la lista trae lo ya cargado
     onFinish: () => (loadingMore.value = false),
   });
 }

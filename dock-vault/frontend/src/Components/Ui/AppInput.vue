@@ -17,7 +17,7 @@ const props = defineProps<{
   min?: string;
   /** Solo para contraseñas: añade un botón para ver u ocultar lo que se escribe. */
   revealable?: boolean;
-  /** Validación en línea: se muestra al salir del campo y se actualiza mientras se escribe (spec 04). */
+  /** Validación en línea: se muestra al salir del campo y se actualiza mientras se escribe. */
   rules?: Rule[];
   /** Ayuda bajo el campo (se oculta si hay un error). */
   hint?: string;

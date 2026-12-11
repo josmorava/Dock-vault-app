@@ -61,7 +61,7 @@ function saveCategory() {
 
 const deletingCategory = ref<OrgCategory | null>(null);
 const deleting = ref(false);
-// Con documentos se eligen la categoría a la que pasan y se borra en un paso (spec 02 R15)
+// Con documentos se eligen la categoría a la que pasan y se borra en un paso
 const moveTo = ref("");
 const moveOptions = computed(() => [
   { value: "", label: _("Choose a category…") },
@@ -122,7 +122,7 @@ function removeTag() {
   deleting.value = true;
   router.delete(`/settings/tags/${target.id}`, { ...track("tag-delete", { id: target.id, name: target.name }), onFinish: () => ((deleting.value = false), (deletingTag.value = null)) });
 }
-// «Borrar las que no se usan» (spec 02 R11)
+// «Borrar las que no se usan»
 const unusedTags = computed(() => props.tags.filter((tag) => tag.count === 0).length);
 const deletingUnused = ref(false);
 function removeUnusedTags() {

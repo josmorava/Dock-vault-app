@@ -3,7 +3,7 @@ import { computed, ref } from "vue";
 import { _ } from "../../gettext";
 import { nextFlipAngle, showsBack } from "../../utils/upload";
 
-// Foto con reverso (spec 02, paso 2.10): un toque, Enter/Espacio o deslizar a un lado la voltean como una tarjeta.
+// Foto con reverso: un toque, Enter/Espacio o deslizar a un lado la voltean como una tarjeta.
 // El ángulo se comparte con la pantalla completa (v-model), así las dos muestran la misma cara.
 // `interactive` falso: no reacciona a toques ni teclas (el visor de pantalla completa maneja sus propios gestos)
 const props = withDefaults(defineProps<{ front: string; back: string; alt: string; imgClass?: string; hint?: boolean; interactive?: boolean }>(), { interactive: true });

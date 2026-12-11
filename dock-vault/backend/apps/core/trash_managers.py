@@ -1,4 +1,4 @@
-"""Papelera (spec 04): lo borrado se guarda 30 días con `deleted_at` y luego se elimina para siempre.
+"""Papelera: lo borrado se guarda 30 días con `deleted_at` y luego se elimina para siempre.
 
 `objects` (el gestor por defecto) solo ve lo que NO está en la papelera, así ninguna lista, búsqueda, aviso o
 descarga puede mostrar algo borrado por descuido. `all_objects` lo ve todo (papelera, purga, borrado de cuentas).

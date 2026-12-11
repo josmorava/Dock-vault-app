@@ -37,7 +37,7 @@ defineProps<{
   push: { public_key: string; devices: number };
   devices: DeviceItem[];
   activity: ActivityItem[];
-  /** TEMPORAL (spec 04 D8): el admin puede poner una contraseña temporal. Se oculta en producción. */
+  /** TEMPORAL: el admin puede poner una contraseña temporal. Se oculta en producción. */
   admin_password_reset: boolean;
 }>();
 
@@ -124,7 +124,7 @@ function saveSession() {
   session.transform((data) => ({ session_timeout_minutes: Number(data.session_timeout_minutes) })).put("/settings/session", { preserveScroll: true, onSuccess: () => session.defaults() });
 }
 
-// TEMPORAL (spec 04 D8): contraseña temporal para otra cuenta. Ocultar antes de producción.
+// TEMPORAL: contraseña temporal para otra cuenta. Ocultar antes de producción.
 const resetting = ref<UserSummary | null>(null);
 const resetForm = useForm({ password: "" });
 const resetError = computed(() => (resetting.value ? errors.value[`reset_${resetting.value.id}.password`] : undefined));

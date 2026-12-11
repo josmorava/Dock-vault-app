@@ -1,4 +1,4 @@
-"""Selección múltiple (spec 04): leer la lista de elementos que manda la interfaz."""
+"""Selección múltiple: leer la lista de elementos que manda la interfaz."""
 
 import json
 import uuid

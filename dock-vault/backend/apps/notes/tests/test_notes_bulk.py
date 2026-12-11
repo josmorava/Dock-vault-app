@@ -1,4 +1,4 @@
-"""Selección múltiple en Notas (spec 04): varias notas a la papelera de una vez, con «Deshacer»."""
+"""Selección múltiple en Notas: varias notas a la papelera de una vez, con «Deshacer»."""
 
 import pytest
 

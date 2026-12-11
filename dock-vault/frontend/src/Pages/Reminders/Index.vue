@@ -12,7 +12,7 @@ import type { PageProps, ReminderItem } from "../../types";
 import { formatDay } from "../../utils/format";
 import { formatReminder } from "../../utils/notes";
 
-// Página de avisos (spec 03 D10): recordatorios que llegaron, vencidos, por vencer (≤ 30 días) y próximos.
+// Página de avisos: recordatorios que llegaron, vencidos, por vencer (≤ 30 días) y próximos.
 const props = defineProps<{
   reminders: ReminderItem[];
   expired: ReminderItem[];

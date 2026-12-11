@@ -1,4 +1,4 @@
-/** Selección múltiple (spec 04): funciones puras sobre un conjunto de ids; siempre devuelven un conjunto nuevo
+/** Selección múltiple: funciones puras sobre un conjunto de ids; siempre devuelven un conjunto nuevo
  *  para que Vue detecte el cambio. */
 
 export function toggled(selected: ReadonlySet<string>, id: string): Set<string> {

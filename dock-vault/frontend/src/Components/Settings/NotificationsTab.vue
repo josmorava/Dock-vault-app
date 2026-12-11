@@ -7,7 +7,7 @@ import AppButton from "../Ui/AppButton.vue";
 import AppCard from "../Ui/AppCard.vue";
 import Icon from "../Ui/Icon.vue";
 
-// Ajustes → Notificaciones (spec 03 D12, D15): activar los avisos push en este navegador o teléfono.
+// Ajustes → Notificaciones: activar los avisos push en este navegador o teléfono.
 const props = defineProps<{ push: { public_key: string; devices: number } }>();
 
 const support = pushSupport();

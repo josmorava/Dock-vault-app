@@ -1,4 +1,4 @@
-"""Búsqueda, filtros, orden y reinicio de la lista (paso 2.6)."""
+"""Búsqueda, filtros, orden y reinicio de la lista."""
 
 from datetime import date, timedelta
 
@@ -193,7 +193,7 @@ def test_sort_by_name_follows_the_spanish_alphabet_not_the_bytes(
         "Cédula",
         "Contrato",
         "Nube",
-        "ñandú",  # la «ñ» va después de la «n», como en el diccionario (spec 02 R10)
+        "ñandú",  # la «ñ» va después de la «n», como en el diccionario
         "Poder",
         "Póliza",
         "Zeta",

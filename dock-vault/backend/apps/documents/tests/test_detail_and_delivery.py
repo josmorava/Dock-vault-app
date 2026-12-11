@@ -1,4 +1,4 @@
-"""Detalle, descarga y vista en línea (paso 2.4): privacidad, cabeceras y registro en consola."""
+"""Detalle, descarga y vista en línea: privacidad, cabeceras y registro en consola."""
 
 import logging
 from unittest import mock

@@ -49,7 +49,7 @@ const counter = computed(() =>
     : interpolate(n_("%s document", "%s documents", props.pagination.total), [props.pagination.total]),
 );
 
-// ── Selección múltiple (spec 04): «Seleccionar» activa el modo; tocar una tarjeta o fila la elige ──
+// ── Selección múltiple: «Seleccionar» activa el modo; tocar una tarjeta o fila la elige ──
 const selecting = ref(false);
 const selected = ref<Set<string>>(new Set());
 let anchor: string | null = null; // último elegido: punto de partida de Mayús + clic
@@ -126,7 +126,7 @@ function loadMore() {
     only: LIST_PROPS,
     preserveState: true,
     preserveScroll: true,
-    replace: true, // la URL guarda `?page=N`: recargar o volver a la lista trae lo ya cargado (spec 02 R2)
+    replace: true, // la URL guarda `?page=N`: recargar o volver a la lista trae lo ya cargado
     onFinish: () => (loadingMore.value = false),
   });
 }

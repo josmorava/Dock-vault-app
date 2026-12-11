@@ -4,7 +4,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 
 # libpq-dev/gcc: psycopg2 · libmagic1: validación de tipo real de archivos · gettext: traducciones (.po)
 # fonts-dejavu-core: letra con tildes y ñ para las miniaturas de Word/Excel (la de Pillow solo trae ASCII)
-# libreoffice-*-nogui: miniatura fiel de Word y Excel, también .doc/.xls (spec 02 R16; ~500 MB, aceptado).
+# libreoffice-*-nogui: miniatura fiel de Word y Excel, también .doc/.xls (~500 MB, aceptado).
 # fonts-liberation2 / crosextra: letras con las mismas medidas que Arial, Times, Calibri y Cambria
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libpq-dev gcc libmagic1 gettext fonts-dejavu-core \

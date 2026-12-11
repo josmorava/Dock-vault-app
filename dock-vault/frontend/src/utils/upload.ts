@@ -23,7 +23,7 @@ export function nameFromFile(filename: string): string {
   return base.replace(/_+/g, " ").replace(/\s+/g, " ").trim();
 }
 
-/** Solo una foto puede tener reverso, y el reverso también tiene que ser una foto (spec 02, paso 2.10). */
+/** Solo una foto puede tener reverso, y el reverso también tiene que ser una foto. */
 export const PHOTO_EXTENSIONS = [".heic", ".jpeg", ".jpg", ".png"];
 
 export function isPhoto(filename: string): boolean {

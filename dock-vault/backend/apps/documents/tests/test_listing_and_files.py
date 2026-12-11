@@ -78,7 +78,7 @@ def test_bad_page_numbers_fall_back_to_the_first(auto_login_user, user, identity
 def test_a_full_load_on_page_2_brings_both_pages_back(
     auto_login_user, user, identity, inertia_headers
 ):
-    """Spec 02 R2: recargar o «Volver a Documentos» con `?page=2` vuelve a mostrar lo ya cargado."""
+    """recargar o «Volver a Documentos» con `?page=2` vuelve a mostrar lo ya cargado."""
     for n in range(20):
         add_doc(user, identity, f"Doc {n:02d}")
     props = props_of(auto_login_user, inertia_headers, "?page=2")["props"]

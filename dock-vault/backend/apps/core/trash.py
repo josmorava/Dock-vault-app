@@ -1,4 +1,4 @@
-"""Papelera (spec 04): documentos y notas borrados, que se pueden restaurar durante 30 días.
+"""Papelera: documentos y notas borrados, que se pueden restaurar durante 30 días.
 
 Pasados `TRASH_RETENTION_DAYS` días se eliminan para siempre (con sus archivos): lo hace `manage.py purge_trash`
 (cron diario en producción) y, por si el cron no corre, también la propia página al abrirse.
@@ -180,7 +180,7 @@ def empty(request):
 @require_POST
 @json_format_required
 def bulk(request):
-    """Restaurar o eliminar para siempre varios elementos de la papelera (selección múltiple, spec 04).
+    """Restaurar o eliminar para siempre varios elementos de la papelera (selección múltiple).
     JSON `{action: "restore" | "delete", items: [{kind, id}, …]}`; lo ajeno o que no está en la papelera se ignora."""
     data = read_json(request)
     action = data.get("action")

@@ -7,7 +7,7 @@ from apps.users import activity
 class Command(BaseCommand):
     help = (
         "Elimina para siempre lo que lleva más de 30 días en la papelera (con sus archivos) y la actividad "
-        "más vieja que ACTIVITY_RETENTION_DAYS. En producción: cron diario (spec 04)."
+        "más vieja que ACTIVITY_RETENTION_DAYS. En producción: cron diario."
     )
 
     def handle(self, *args, **options):

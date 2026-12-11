@@ -1,4 +1,4 @@
-/** App instalable (PWA, spec 04): registrar el service worker y ofrecer «Instalar». */
+/** App instalable (PWA): registrar el service worker y ofrecer «Instalar». */
 import { ref } from "vue";
 
 interface InstallPromptEvent extends Event {

@@ -5,7 +5,7 @@ import { _, interpolate, n_ } from "../gettext";
 import type { PageProps } from "../types";
 import Icon from "./Ui/Icon.vue";
 
-// La campana de la cabecera (spec 03 D10): lleva a `/reminders/` y muestra cuántos avisos quedan pendientes.
+// La campana de la cabecera: lleva a `/reminders/` y muestra cuántos avisos quedan pendientes.
 const page = usePage<PageProps>();
 const count = computed(() => page.props.reminders_count ?? 0);
 const badge = computed(() => (count.value > 99 ? "99+" : String(count.value)));

@@ -27,7 +27,7 @@ const page = usePage<PageProps>();
 const locale = computed(() => page.props.locale);
 const form = useForm({
   file: null as File | null,
-  back: null as File | null, // reverso opcional, solo si el archivo es una foto (paso 2.10)
+  back: null as File | null, // reverso opcional, solo si el archivo es una foto
   name: "",
   category: "",
   tags: [] as string[],

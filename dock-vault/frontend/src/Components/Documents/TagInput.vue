@@ -9,7 +9,7 @@ import AppChip from "../Ui/AppChip.vue";
 const props = defineProps<{ modelValue: string[]; label: string; suggestions?: string[]; error?: string }>();
 const emit = defineEmits<{ "update:modelValue": [tags: string[]] }>();
 const { shownError, touched } = useFieldError(() => props.error);
-// Cada cambio hecho por la persona oculta el error del campo (spec 03 R1)
+// Cada cambio hecho por la persona oculta el error del campo
 function change(tags: string[]) {
   touched();
   emit("update:modelValue", tags);

@@ -1,4 +1,4 @@
-"""Miniatura fiel de Word y Excel (.docx, .xlsx, .doc, .xls) con LibreOffice (spec 02 R16).
+"""Miniatura fiel de Word y Excel (.docx, .xlsx, .doc, .xls) con LibreOffice.
 
 LibreOffice convierte SOLO la primera página u hoja a PDF y esa página se dibuja con pypdfium2, como las de un
 PDF. Cada conversión usa un perfil nuevo y temporal donde las macros están desactivadas del todo y los enlaces

@@ -1,4 +1,4 @@
-"""App instalable (PWA, spec 04): manifiesto, service worker y página sin conexión."""
+"""App instalable (PWA): manifiesto, service worker y página sin conexión."""
 
 import pytest
 

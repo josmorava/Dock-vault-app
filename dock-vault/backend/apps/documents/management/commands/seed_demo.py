@@ -26,7 +26,7 @@ from apps.notes.models import Note
 from apps.users.models import User
 
 # (nombre, categoría, formato, etiquetas, días hasta el vencimiento, favorito, nota)
-WITH_BACK = {"Cédula", "Licencia de conducir"}  # fotos de ejemplo con reverso (paso 2.10)
+WITH_BACK = {"Cédula", "Licencia de conducir"}  # fotos de ejemplo con reverso
 DEMO = [
     (
         "Pasaporte",
@@ -231,7 +231,7 @@ class Command(BaseCommand):
         def at(days, hour):  # un momento en la hora de la app, a «days» días de hoy
             return timezone.make_aware(datetime.combine(today + timedelta(days=days), time(hour)))
 
-        # Unas cuantas con fechas para ver los avisos (spec 03 §11): por vencer, vencida, recordatorios
+        # Unas cuantas con fechas para ver los avisos: por vencer, vencida, recordatorios
         dated = {
             0: {"due_date": today + timedelta(days=12), "remind_at": at(2, 9)},
             1: {"remind_at": now - timedelta(hours=1)},  # ya llegó: aparece en la campana

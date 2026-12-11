@@ -131,7 +131,7 @@ def test_settings_page_lists_users_only_for_admins(client_for, user, admin_user,
     ],
 )
 def test_settings_actions_return_to_the_same_tab(auto_login_user, referer, expected):
-    """Spec 02 R14: guardar en una pestaña vuelve a esa pestaña (`?tab=`), también con errores."""
+    """guardar en una pestaña vuelve a esa pestaña (`?tab=`), también con errores."""
     extra = {"HTTP_REFERER": referer} if referer else {}
     ok = post_json(
         auto_login_user, "/settings/session", {"session_timeout_minutes": 45}, method="put", **extra

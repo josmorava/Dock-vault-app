@@ -10,7 +10,7 @@ import { _, interpolate, n_ } from "../../gettext";
 import type { ActivityItem, DeviceItem, PageProps } from "../../types";
 import { formatDateTime } from "../../utils/format";
 
-// Ajustes → Actividad (spec 04): dispositivos con la sesión abierta y lo que pasó en la cuenta.
+// Ajustes → Actividad: dispositivos con la sesión abierta y lo que pasó en la cuenta.
 const props = defineProps<{ devices: DeviceItem[]; activity: ActivityItem[] }>();
 
 const locale = computed(() => usePage<PageProps>().props.locale);

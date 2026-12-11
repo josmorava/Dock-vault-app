@@ -1,4 +1,4 @@
-"""Avisos de notas y documentos (spec 03 §11): qué está pendiente y qué se muestra en `/reminders/`.
+"""Avisos de notas y documentos: qué está pendiente y qué se muestra en `/reminders/`.
 
 Cuentan como pendientes: los recordatorios de notas que ya llegaron y no se marcaron «Entendido», y las
 notas y documentos vencidos o por vencer (≤ 30 días). Un documento vencido sigue contando hasta que se

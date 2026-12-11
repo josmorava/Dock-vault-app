@@ -13,7 +13,7 @@ import UploadProgress from "../Ui/UploadProgress.vue";
 import AppModal from "../Ui/AppModal.vue";
 import FileDropzone from "./FileDropzone.vue";
 
-// Añadir o cambiar el reverso desde el detalle (spec 02, paso 2.10). Solo fotos; el anterior se borra.
+// Añadir o cambiar el reverso desde el detalle. Solo fotos; el anterior se borra.
 const props = defineProps<{ modelValue: boolean; document: DocumentDetail; limits: UploadLimits }>();
 const upload = useCancelUpload();
 const emit = defineEmits<{ "update:modelValue": [open: boolean] }>();

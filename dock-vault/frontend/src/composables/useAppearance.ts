@@ -1,6 +1,6 @@
 import { ref } from "vue";
 
-/** Preferencias de apariencia (spec 04 4.16): se guardan en ESTE navegador y se aplican como clases/atributos en
+/** Preferencias de apariencia: se guardan en ESTE navegador y se aplican como clases/atributos en
  *  `<html>`: `data-font` (tamaño de letra), `hc` (alto contraste) y `no-motion` (sin animaciones). */
 export type FontSize = "normal" | "large" | "xlarge";
 export type Contrast = "normal" | "high";

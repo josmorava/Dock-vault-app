@@ -1,4 +1,4 @@
-/** Pestaña de Ajustes en la URL (`?tab=`, spec 02 R14). */
+/** Pestaña de Ajustes en la URL (`?tab=`). */
 
 export const SETTINGS_TABS = ["profile", "organization", "notifications", "security", "appearance", "activity", "users"] as const;
 export type SettingsTab = (typeof SETTINGS_TABS)[number];

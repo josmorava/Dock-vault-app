@@ -2,7 +2,7 @@ import { usePage } from "@inertiajs/vue3";
 import { computed, ref, watch } from "vue";
 
 /**
- * Error de un campo que desaparece en cuanto la persona lo corrige (spec 03 R1).
+ * Error de un campo que desaparece en cuanto la persona lo corrige.
  *
  * El error se oculta con la primera edición del usuario (no con un `reset()` del código) y vuelve a mostrarse
  * con la siguiente respuesta del servidor: cada respuesta trae un objeto `errors` nuevo, aunque el texto del
@@ -34,7 +34,7 @@ export function errorKeysOf(errors: Record<string, string>, field: string): stri
 }
 
 /**
- * Borra el error de cada campo que la persona edita (spec 03 R1), para que el aviso del formulario
+ * Borra el error de cada campo que la persona edita, para que el aviso del formulario
  * («Corrige los errores indicados abajo») también se vaya cuando ya no queda ningún error a la vista.
  */
 export function clearErrorsOnEdit(form: EditableForm) {

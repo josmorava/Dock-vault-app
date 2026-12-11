@@ -6,7 +6,7 @@ import Icon from "../Ui/Icon.vue";
 import { _ } from "../../gettext";
 import { currentInstallState, promptInstall, useInstall } from "../../utils/pwa";
 
-// Ajustes → Perfil (spec 04): instalar DocVault como app desde el navegador.
+// Ajustes → Perfil: instalar DocVault como app desde el navegador.
 const { deferred, installed } = useInstall();
 // Se recalcula cuando llega o se usa el aviso del navegador
 const state = computed(() => {

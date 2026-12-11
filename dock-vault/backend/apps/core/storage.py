@@ -1,6 +1,6 @@
 """Validación de archivos subidos, huella sha256 y miniaturas.
 
-Reglas (ver .docs/02-TRD.md §5 y la spec 02 §6): tamaño ≤ MAX_UPLOAD_SIZE_MB, extensión permitida y
+Reglas (ver .docs/02-TRD.md §5): tamaño ≤ MAX_UPLOAD_SIZE_MB, extensión permitida y
 **contenido real** coincidente (magic bytes con libmagic). Las miniaturas se generan de forma síncrona.
 """
 

@@ -158,7 +158,7 @@ def index(request):
         request,
         "Documents/Index",
         {
-            # merge: «Cargar más» añade estos 15 a los que ya se ven (ver spec 02 §8)
+            # merge: «Cargar más» añade estos 15 a los que ya se ven
             # (`match_on`: si entre dos cargas se añade un documento, uno repetido reemplaza al anterior)
             "documents": merge([serializers.serialize_document(d) for d in items], match_on="id"),
             "pagination": {
@@ -582,7 +582,7 @@ def favorite(request, pk):
 
 
 def remove(request, pk):
-    """Lleva el documento a la papelera (spec 04): se puede restaurar durante 30 días; después se borra con
+    """Lleva el documento a la papelera: se puede restaurar durante 30 días; después se borra con
     sus archivos (`core/trash.py`)."""
     doc = _owned_or_404(request, pk, "delete")
     move_to_trash(doc)
@@ -603,7 +603,7 @@ def remove(request, pk):
 @require_POST
 @json_format_required
 def bulk_remove(request):
-    """Lleva varios documentos a la papelera de una vez (selección múltiple, spec 04). Solo los del usuario:
+    """Lleva varios documentos a la papelera de una vez (selección múltiple). Solo los del usuario:
     un id ajeno o inexistente se ignora (no se avisa de que existe)."""
     ids = read_ids(read_json(request).get("ids"))
     if not ids:

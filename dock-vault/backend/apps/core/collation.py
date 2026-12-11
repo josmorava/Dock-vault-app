@@ -1,4 +1,4 @@
-"""Orden alfabético en español (spec 02 R10).
+"""Orden alfabético en español.
 
 La intercalación por defecto de Postgres ordena por bytes («Cédula» tras «Contrato», «Álvaro» tras «Zeta»).
 La ICU `es-x-icu` ignora mayúsculas y tildes y pone la «ñ» después de la «n», como en el diccionario.

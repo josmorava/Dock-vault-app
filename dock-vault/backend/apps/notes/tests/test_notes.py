@@ -1,4 +1,4 @@
-"""Módulo Notas (paso 3.1): crear, validar, editar, eliminar, aislamiento, búsqueda, paginación y logs."""
+"""Módulo Notas: crear, validar, editar, eliminar, aislamiento, búsqueda, paginación y logs."""
 
 import logging
 

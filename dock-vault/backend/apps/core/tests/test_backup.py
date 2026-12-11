@@ -1,4 +1,4 @@
-"""Copias de seguridad (spec 04): volcado, almacenamiento local o en bucket, retención y restauración."""
+"""Copias de seguridad: volcado, almacenamiento local o en bucket, retención y restauración."""
 
 import os
 import subprocess

@@ -1,4 +1,4 @@
-{% load static %}/* DocVault · service worker (spec 03 D12–D13, spec 04 PWA).
+{% load static %}/* DocVault · service worker (PWA).
    - Avisos: muestra las notificaciones push y abre la nota o el documento al tocarlas.
    - App instalable: si una página no carga por falta de conexión, muestra «Sin conexión».
    Solo se guarda en caché esa página (y su icono): nunca documentos, notas ni respuestas de la app. */

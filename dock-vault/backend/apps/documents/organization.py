@@ -1,4 +1,4 @@
-"""Ajustes → Organización: las categorías de cada persona y sus etiquetas (paso 2.7 de la spec 02).
+"""Ajustes → Organización: las categorías de cada persona y sus etiquetas.
 
 Cada usuario tiene SUS categorías: las 8 base se le copian al crear la cuenta (bloqueadas) y puede renombrarlas,
 cambiarles el color, bloquearlas o desbloquearlas y eliminarlas. Una categoría bloqueada no se elimina; una con
@@ -237,7 +237,7 @@ def delete_category(request, pk):
             return _reject(request, "category-delete", "trash_needs_category", msg, to=_back(request), id=category.pk)  # fmt: skip
         in_trash.update(category=target)
     if count and target is not None:
-        # «Mover sus documentos a…» y borrar en un paso (spec 02 R15)
+        # «Mover sus documentos a…» y borrar en un paso
         with transaction.atomic():
             moved = category.documents.update(category=target)
             in_trash.update(category=target)  # y los de la papelera, para poder restaurarlos
@@ -372,7 +372,7 @@ def delete_tag(request, pk):
 @login_required
 @require_http_methods(["DELETE"])
 def delete_unused_tags(request):
-    """«Borrar las que no se usan» (spec 02 R11): las etiquetas del usuario sin ningún documento."""
+    """«Borrar las que no se usan»: las etiquetas del usuario sin ningún documento."""
     unused = (
         Tag.objects.filter(owner=request.user)
         .annotate(n=Count("documents", filter=Q(documents__deleted_at__isnull=True)))

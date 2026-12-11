@@ -1,4 +1,4 @@
-/** Notificaciones push en el navegador (spec 03 D12, D15). El service worker vive en `/sw.js`. */
+/** Notificaciones push en el navegador. El service worker vive en `/sw.js`. */
 
 export type PushSupport = "ok" | "unsupported" | "ios-install";
 

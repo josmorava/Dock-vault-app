@@ -207,7 +207,7 @@ def serialize_detail(doc):
         **serialize_document(doc),
         "sha256": doc.sha256,
         "preview": preview_kind(doc),
-        # solo una foto puede llevar reverso (spec 02 §14, paso 2.10)
+        # solo una foto puede llevar reverso
         "can_have_back": doc.file_type in ("image/jpeg", "image/png", *_HEIC),
         "updated_at": doc.updated_at.isoformat(),
     }

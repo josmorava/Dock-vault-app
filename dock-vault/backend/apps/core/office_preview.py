@@ -1,6 +1,6 @@
 """Miniaturas de Word (.docx) y Excel (.xlsx): una «hoja» dibujada con el principio del contenido.
 
-Primero se intenta con LibreOffice (`libreoffice.py`, fiel y también para .doc/.xls, spec 02 R16). Si no está
+Primero se intenta con LibreOffice (`libreoffice.py`, fiel y también para .doc/.xls). Si no está
 instalado o falla, se usa la aproximación de aquí: un .docx/.xlsx es un zip con XML, así que se lee solo lo
 necesario (los primeros párrafos o filas) y se dibuja con Pillow. Un .doc/.xls sin LibreOffice queda sin
 miniatura (la interfaz muestra un icono con su extensión).

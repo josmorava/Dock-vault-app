@@ -1,4 +1,4 @@
-"""Editar, reemplazar archivo, favorito y eliminar (paso 2.5): datos, archivos en disco y consola."""
+"""Editar, reemplazar archivo, favorito y eliminar: datos, archivos en disco y consola."""
 
 import logging
 from datetime import date

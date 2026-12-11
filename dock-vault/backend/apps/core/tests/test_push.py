@@ -1,4 +1,4 @@
-"""Notificaciones push: suscripción, service worker y `send_reminders` (paso 3.8). `webpush` va simulado."""
+"""Notificaciones push: suscripción, service worker y `send_reminders`. `webpush` va simulado."""
 
 import json
 from datetime import timedelta

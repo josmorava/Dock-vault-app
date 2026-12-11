@@ -1,4 +1,4 @@
-"""Volver a la página de la que vino la petición (spec 02 R14 · spec 03 §3.1)."""
+"""Volver a la página de la que vino la petición."""
 
 from urllib.parse import urlsplit
 

@@ -253,7 +253,7 @@ def update(request, pk):
 
 def remove(request, pk):
     obj = _owned_or_404(request, pk, "delete")
-    move_to_trash(obj)  # spec 04: 30 días en la papelera antes de borrarse para siempre
+    move_to_trash(obj)  # 30 días en la papelera antes de borrarse para siempre
     log_ok(
         "notes",
         "delete",
@@ -275,7 +275,7 @@ def remove(request, pk):
 @require_POST
 @json_format_required
 def bulk_remove(request):
-    """Lleva varias notas a la papelera de una vez (selección múltiple, spec 04); solo las del usuario."""
+    """Lleva varias notas a la papelera de una vez (selección múltiple); solo las del usuario."""
     ids = read_ids(read_json(request).get("ids"))
     if not ids:
         log_rejected("notes", "bulk-delete", request.user, "sin notas que mover", causa="empty")

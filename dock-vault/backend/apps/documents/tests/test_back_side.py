@@ -1,4 +1,4 @@
-"""Reverso opcional de una foto (spec 02 §14, paso 2.10): al subir, desde el detalle, verlo, descargarlo y quitarlo."""
+"""Reverso opcional de una foto: al subir, desde el detalle, verlo, descargarlo y quitarlo."""
 
 import io
 import logging

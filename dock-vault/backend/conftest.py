@@ -12,7 +12,7 @@ TEST_PASSWORD = (
 def media_in_tmp(settings, tmp_path):
     """Los archivos que suben las pruebas van a una carpeta temporal, nunca a mediafiles/."""
     settings.MEDIA_ROOT = tmp_path / "media"
-    # Aunque el .env use Cloudflare R2 (USE_S3_STORAGE=True), las pruebas NUNCA tocan el bucket real
+    # Aunque el entorno use Cloudflare R2 (USE_S3_STORAGE=True), las pruebas NUNCA tocan el bucket real
     settings.USE_S3_STORAGE = False
     settings.STORAGES = {
         **settings.STORAGES,
