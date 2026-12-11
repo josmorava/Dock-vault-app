@@ -22,7 +22,7 @@
      "id": "arr-env",
      "title": "2 · Crear el .env",
      "copy": "Cada computadora crea el suyo; no se versiona",
-     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>cp .env.example .env</span></li><li class=\"ok\"><b>✅</b><span>Rellenar DJANGO_SECRET_KEY</span></li><li class=\"ok\"><b>✅</b><span>DJANGO_ADMIN_URL_PATH: URL secreta del admin (hexadecimal)</span></li><li class=\"ok\"><b>✅</b><span>Usuario de pruebas: DJANGO_SUPERUSER_*</span></li><li class=\"ok\"><b>✅</b><span>Ningún .env sube a git (.gitignore)</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Copiar tu .env a dock-vault/ (sin plantilla en el repo)</span></li><li class=\"ok\"><b>✅</b><span>Rellenar DJANGO_SECRET_KEY</span></li><li class=\"ok\"><b>✅</b><span>DJANGO_ADMIN_URL_PATH: URL secreta del admin (hexadecimal)</span></li><li class=\"ok\"><b>✅</b><span>Usuario de pruebas: DJANGO_SUPERUSER_*</span></li><li class=\"ok\"><b>✅</b><span>Ningún .env sube a git (.gitignore)</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
      "caption": "Spec 01 §6 paso 2 · .gitignore",
      "tag": "Hecho"
     },
@@ -78,7 +78,7 @@
      "id": "olvide",
      "title": "Olvidé mi contraseña",
      "copy": "/forgot-password",
-     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Enlace «¿Olvidaste tu contraseña?» en el login</span></li><li class=\"ok\"><b>✅</b><span>Se escribe el correo (validación en línea) y llega un enlace de un solo uso que caduca en 1 hora</span></li><li class=\"ok\"><b>✅</b><span>La respuesta es siempre la misma exista o no la cuenta; límite de solicitudes por correo e IP</span></li><li class=\"ok\"><b>✅</b><span>El correo sale en el idioma de la cuenta, con plantilla HTML de marca y botón (SMTP con Resend; probado con el correo real)</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Enlace «¿Olvidaste tu contraseña?» en el login</span></li><li class=\"ok\"><b>✅</b><span>Se escribe el correo (validación en línea) y llega un enlace de un solo uso que caduca en 15 minutos</span></li><li class=\"ok\"><b>✅</b><span>La respuesta es siempre la misma exista o no la cuenta; límite de solicitudes por correo e IP</span></li><li class=\"ok\"><b>✅</b><span>El correo sale en el idioma de la cuenta, con plantilla HTML de marca, icono de la app, «Hola, &lt;nombre&gt;» y botón (SMTP con Resend; probado con el correo real)</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
      "caption": "frontend/src/Pages/Auth/ForgotPassword.vue · Flujo §2b · Spec 04 4.18",
      "tag": "Hecho"
     },

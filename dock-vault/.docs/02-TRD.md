@@ -82,7 +82,6 @@ Dock-vault-app/
     ├── mobile/                     # Capacitor (android/ ios/) — se crea en la Fase 5
     ├── docker-compose.yml
     ├── docker-compose.prod.yml     # se crea en la Fase 6
-    ├── .env.example                # plantilla sin secretos
     └── .env                        # local, ignorado por git
 ```
 
@@ -102,9 +101,9 @@ Regla: **cada app es dueña de sus traducciones** (`apps/<app>/locale/`), igual 
 - Preparado para 2FA, cifrado de archivos en reposo y auditoría (ver `06-Futuras-Mejoras.md`) sin cambiar la arquitectura.
 
 ### Restablecer la contraseña por correo (spec 04 4.18)
-- Token de Django (`default_token_generator`) en el enlace `/reset-password/<uid>/<token>`: **1 hora** (`PASSWORD_RESET_TIMEOUT`) y **un solo uso** (depende del hash de la contraseña).
+- Token de Django (`default_token_generator`) en el enlace `/reset-password/<uid>/<token>`: **15 minutos** (`PASSWORD_RESET_TIMEOUT`) y **un solo uso** (depende del hash de la contraseña).
 - **Sin enumeración:** «Olvidé mi contraseña» responde siempre lo mismo; si la cuenta no existe o está inactiva no se envía nada (queda en el log).
-- **Correo con plantilla de marca:** `backend/templates/emails/password_reset.html` (HTML con tablas y estilos en línea, compatible con Gmail/Outlook/Hotmail, ancho 480 px, botón amarillo, texto de vista previa y enlace de respaldo) más versión en texto plano; los textos pasan por `gettext` y salen en el idioma de la cuenta. Sin imágenes externas (el logo es un cuadro con la «D»), así que no hay nada que bloquear.
+- **Correo con plantilla de marca:** `backend/templates/emails/password_reset.html` (HTML con tablas y estilos en línea, compatible con Gmail/Outlook/Hotmail, ancho 480 px, botón amarillo, texto de vista previa y enlace de respaldo) más versión en texto plano; los textos pasan por `gettext` y salen en el idioma de la cuenta. El icono de la app va **dentro del correo** como imagen en línea (`cid:`, `static/favicon/icon-192.png`), sin imágenes externas, así que no depende de ninguna URL ni la bloquea el cliente. Saluda con el nombre del usuario («Hola, Ana,») si lo tiene (Ajustes → Perfil).
 - **Límite:** 3 solicitudes por hora por correo y 10 por IP (`PASSWORD_RESET_MAX_PER_EMAIL`/`_PER_IP`, caché de Django; en producción con varios procesos usar una caché compartida).
 - Al restablecer: se cierran todas las sesiones de la cuenta, se levanta el bloqueo de django-axes y se anota en Ajustes → Actividad. La contraseña pasa por `validate_password`.
 - El correo sale en el idioma de la cuenta (texto y HTML). Un fallo del servidor de correo se registra (ERROR) pero la persona no lo nota.
@@ -167,9 +166,10 @@ Dos etapas, porque el objetivo es empezar gratis o casi gratis:
 Los planes gratuitos cambian a menudo: verificar límites vigentes antes de contratar.
 
 - **Backups (obligatorios antes de datos reales):** cron diario/semanal `pg_dump` → bucket R2 de backups, separado del de archivos (comparte los 10 GB gratuitos); retención 30 días; una prueba de restauración documentada. **Implementado (spec 04 §4.10):** `make backup` (`backup_db`: `pg_dump` formato custom → `BACKUP_BUCKET_NAME` o `backups/`; `--files` copia también los archivos al bucket de respaldo) y `make restore` (`restore_db`, exige `--yes`). El cron diario queda para el despliegue: `python manage.py backup_db --files`.
-- **Variables de entorno** gestionadas en el proveedor; `.env.example` como plantilla.
-- **Avisos push (spec 03 D12):** un **cron cada 15 minutos** ejecuta `python manage.py send_reminders` (en Render/Koyeb, un «cron job» del proveedor; en un VPS, el `crontab` o un contenedor con `cron`). Las claves VAPID se generan **una vez por entorno** (el comando está en `.env.example`) y se guardan en las variables del proveedor; si se cambian, los dispositivos deben volver a activar las notificaciones. Push exige **HTTPS** (o `localhost`); en iPhone solo funciona con la app añadida a la pantalla de inicio (iOS 16.4+). Sin claves, la app funciona igual pero sin push.
-- **Papelera y actividad (spec 04):** un **cron diario** ejecuta `python manage.py purge_trash` (elimina lo que lleva 30 días en la papelera y la actividad de más de 180). Detrás del proxy, `USE_X_FORWARDED_FOR=True` para registrar la IP real. **`ALLOW_ADMIN_PASSWORD_RESET` debe ser `False` en producción** (contraseña temporal del admin, temporal).
+- **Variables de entorno** gestionadas en el proveedor; no hay plantilla versionada (el dueño copia su `.env` a mano a cada equipo).
+- **Tareas periódicas (planificador propio):** `python manage.py run_scheduler` es un proceso de Python (sin cron del sistema ni Celery) que lanza `send_reminders` cada 15 min, `purge_trash` a las 03:00 y `backup_db --files` a las 03:30 (solo con `BACKUP_BUCKET_NAME`), en la hora de `TIME_ZONE`. **Debe haber una sola copia** (dos enviarían los avisos dos veces) y no recupera lo perdido si estuvo apagado. En compose es el servicio opcional `scheduler` (`make scheduler`); en producción, un proceso más junto a la web (Procfile/servicio «worker»). Alternativa equivalente: los «cron jobs» del proveedor o el `crontab` del VPS llamando a los mismos comandos (entonces no se arranca el planificador).
+- **Avisos push (spec 03 D12):** los envía `send_reminders` (lo lanza el planificador). Las claves VAPID se generan **una vez por entorno** (el comando está en `.env.example`) y se guardan en las variables del proveedor; si se cambian, los dispositivos deben volver a activar las notificaciones. Push exige **HTTPS** (o `localhost`); en iPhone solo funciona con la app añadida a la pantalla de inicio (iOS 16.4+). Sin claves, la app funciona igual pero sin push.
+- **Papelera y actividad (spec 04):** `python manage.py purge_trash` (lo lanza el planificador a diario) (elimina lo que lleva 30 días en la papelera y la actividad de más de 180). Detrás del proxy, `USE_X_FORWARDED_FOR=True` para registrar la IP real. **`ALLOW_ADMIN_PASSWORD_RESET` debe ser `False` en producción** (contraseña temporal del admin, temporal).
 - **App instalable (PWA):** manifiesto en `/manifest.webmanifest` y `/sw.js` en la raíz; requiere HTTPS (o `localhost`). El service worker solo guarda en caché la página `/offline`.
 - **Correo (SMTP):** `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS`, `DEFAULT_FROM_EMAIL` y `SITE_URL` (base de los enlaces). Proveedor elegido: **Resend** por SMTP (`smtp.resend.com`, usuario `resend`, la clave de API como contraseña); requiere verificar un dominio (SPF/DKIM en el DNS) para enviar desde tu dirección. Sin `EMAIL_HOST` el correo se imprime en la consola (desarrollo). Las credenciales solo van en el `.env`.
 - **Copias de seguridad con dos tokens:** el de la app lee/escribe el bucket de archivos; el de copias (`BACKUP_*`) solo escribe en `docvault-backups`. La copia de archivos lee con uno y escribe con el otro. Tras cambiar el `.env`, recrear el contenedor (`docker compose up -d backend`).
@@ -182,7 +182,7 @@ Los planes gratuitos cambian a menudo: verificar límites vigentes antes de cont
 
 ## 9. Repositorio público: reglas
 Mientras el repositorio sea público:
-- Ningún secreto, credencial, dato personal real ni archivo de usuarios en el repo. **Los archivos `.env` de cualquier tipo (`.env`, `.env.*`, `*.env`) están en `.gitignore`**: cada computadora crea el suyo a partir de `.env.example`, que es la única plantilla versionada y no contiene valores reales. `.docs/Access*` también está ignorado.
+- Ningún secreto, credencial, dato personal real ni archivo de usuarios en el repo. **Los archivos `.env` de cualquier tipo (`.env`, `.env.*`, `*.env`) están en `.gitignore`**: **no se versiona ninguna plantilla (tampoco `.env.example`)**: el dueño copia su `.env` a mano a cada equipo donde clone el repo. `.docs/Access*` también está ignorado.
 - Cualquier credencial que haya estado alguna vez en un commit se considera comprometida y se rota.
 - **Decisión (2026-11-20):** el repositorio **se mantiene público hasta tener un producto final**. Mientras tanto, nada sensible entra al repo; los documentos de usuarios nunca se guardan en él (viven en el bucket y la base de datos). La contraseña de pruebas que estuvo en `Access.md` sigue en el historial público: se considera comprometida, se usa solo con datos de prueba y se cambia antes de desplegar.
 

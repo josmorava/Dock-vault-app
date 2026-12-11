@@ -36,7 +36,7 @@
 
 ## 2b. Flujo: Restablecer la contraseña (spec 04 4.18)
 1. En el login, «¿Olvidaste tu contraseña?» → `/forgot-password`: se escribe el correo (se valida mientras se escribe) → «Enviar enlace».
-2. La pantalla dice siempre lo mismo («Si existe una cuenta con ese correo, te enviamos un enlace…»), exista o no. Si existe, llega un correo (en el idioma de la cuenta) con un enlace que funciona una vez y caduca en 1 hora.
+2. La pantalla dice siempre lo mismo («Si existe una cuenta con ese correo, te enviamos un enlace…»), exista o no. Si existe, llega un correo (en el idioma de la cuenta) con un enlace que funciona una vez y caduca en 15 minutos.
 3. El enlace abre `/reset-password/…`: nueva contraseña + confirmación (mínimo 8 caracteres, validación en línea y la de Django). Si el enlace ya se usó o caducó, la pantalla lo dice y ofrece «Pedir un enlace nuevo». Al guardar, vuelve al login (`/login?password_updated=1`) con un **aviso fijo** «Contraseña actualizada…» dentro de la tarjeta (no un aviso de 7 s, que se podía perder).
 4. Al guardar: se cierran las sesiones abiertas de esa cuenta, se levanta el bloqueo por intentos fallidos y se vuelve al login con «Contraseña actualizada».
 5. Límite: 3 solicitudes por hora por correo y 10 por IP (la respuesta no cambia).

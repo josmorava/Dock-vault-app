@@ -74,7 +74,7 @@
 - Build APK de prueba para instalar en el teléfono.
 
 ## Fase 6 — Deploy a producción
-- Incluye: VPS + Docker Compose + Caddy, `SITE_URL` y `EMAIL_*` (Resend con dominio verificado), cron (`purge` diario, `reminders` cada 15 min, `backup` diario con `FILES=1`), caché compartida para el límite de solicitudes de contraseña, `ALLOW_ADMIN_PASSWORD_RESET=False`.
+- Incluye: VPS + Docker Compose + Caddy, `SITE_URL` y `EMAIL_*` (Resend con dominio verificado), planificador (`run_scheduler`: `reminders` cada 15 min, `purge` y `backup` diarios), caché compartida para el límite de solicitudes de contraseña, `ALLOW_ADMIN_PASSWORD_RESET=False`.
 - Etapa de pruebas: Render/Koyeb + Neon/Supabase + Cloudflare R2 (gratis); etapa de uso real: VPS o Railway/Fly.io de pago mínimo (ver `02-TRD.md` §7).
 - Configurar bucket R2 (prod) separado del de desarrollo (token limitado al bucket; el cifrado en reposo ya viene activo).
 - Antes de desplegar se puede ensayar en local con `make prod-check` (gunicorn, `DEBUG=False`, estáticos compilados): ya se comprobó que `/` lleva al login, que `/admin/` y las URL desconocidas dan la 404 de la app y que el admin solo está en su URL secreta.

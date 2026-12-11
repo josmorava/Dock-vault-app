@@ -40,6 +40,7 @@ Roadmap post-Fase 1, no bloqueante para el MVP.
 - Biometría (Face ID/huella) como capa adicional antes de abrir la app, vía Capacitor.
 
 ## Infraestructura
+- Dominio propio: hace falta para que el correo (Resend) llegue a otras personas y para la URL pública con HTTPS (en Cloudflare Registrar, `docvaultapp.dev` ronda 12 USD/año; «docvault» está tomado).
 - Dominio propio si el proyecto crece más allá de uso personal.
 - Monitoreo básico (Sentry) para errores en producción.
 - Backups verificados automáticamente (test de restauración periódico).
