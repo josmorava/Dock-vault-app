@@ -179,7 +179,7 @@ function createUser() {
       </AppCard>
       <AppCard>
         <form class="space-y-4" @submit.prevent="saveProfile">
-          <AppInput v-model="profile.name" :label="$_('Name')" autocomplete="name" :error="errors.name" :rules="[required()]" />
+          <AppInput v-model="profile.name" :label="$_('Name')" :hint="$_('We use it to greet you in emails.')" autocomplete="name" :error="errors.name" :rules="[required()]" required />
           <AppSelect v-model="profile.language" :label="$_('Language')" :options="languageOptions" :error="errors.language" />
           <AppSelect v-model="profile.theme" :label="$_('Theme')" :options="themeOptions" :error="errors.theme" />
           <div class="flex flex-wrap items-center gap-3">
@@ -261,7 +261,7 @@ function createUser() {
       <AppCard>
         <form class="space-y-4" @submit.prevent="createUser">
           <h2 class="font-display text-lg font-bold">{{ $_("Create user") }}</h2>
-          <AppInput v-model="newUser.name" :label="$_('Name')" :error="errors['new_user.name']" />
+          <AppInput v-model="newUser.name" :label="$_('Name')" autocomplete="off" :error="errors['new_user.name']" :rules="[required()]" required />
           <AppInput v-model="newUser.email" type="email" :label="$_('Email')" autocomplete="off" :error="errors['new_user.email']" :rules="[required(), validEmail()]" />
           <AppInput v-model="newUser.password" type="password" revealable :label="$_('Temporary password')" autocomplete="new-password" :error="errors['new_user.password']" />
           <AppButton type="submit" variant="primary" :disabled="newUser.processing" :loading="newUser.processing">{{ $_("Create user") }}</AppButton>

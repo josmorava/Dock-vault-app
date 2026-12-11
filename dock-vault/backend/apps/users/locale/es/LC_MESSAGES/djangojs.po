@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DocVault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 02:44-0500\n"
+"POT-Creation-Date: 2026-12-11 02:57-0500\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
 "Last-Translator: DocVault\n"
 "Language-Team: es\n"
@@ -179,6 +179,10 @@ msgstr "Sesión iniciada como"
 #: frontend/src/Pages/Settings/Index.vue
 msgid "Name"
 msgstr "Nombre"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "We use it to greet you in emails."
+msgstr "Lo usamos para saludarte en los correos."
 
 #: frontend/src/Pages/Settings/Index.vue
 msgid "Language"

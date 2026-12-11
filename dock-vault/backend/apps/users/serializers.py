@@ -11,16 +11,29 @@ THEMES = ["system", "light", "dark"]
 MIN_TIMEOUT, MAX_TIMEOUT = 5, 480
 
 
+def _not_blank(value):
+    if not value.strip():
+        raise ValidationError(REQUIRED)
+
+
+def person_name(**kwargs):
+    """Nombre de la persona: obligatorio (sale en los correos: «Hola, Ana,»), sin solo espacios, 150 como máximo."""
+    return text(
+        validate=[
+            validate.Length(max=150, error=gettext_noop("Too long (150 characters max).")),
+            _not_blank,
+        ],
+        **kwargs,
+    )
+
+
 class LoginSchema(BaseSchema):
     email = email(required=True)
     password = text(required=True)
 
 
 class ProfileSchema(BaseSchema):
-    name = fields.Str(
-        load_default="",
-        validate=validate.Length(max=150, error=gettext_noop("Too long (150 characters max).")),
-    )
+    name = person_name(required=True)
     language = fields.Str(load_default=None, validate=validate.OneOf(LANGUAGE_CODES))
     theme = fields.Str(load_default=None, validate=validate.OneOf(THEMES))
 
@@ -72,6 +85,6 @@ class SessionTimeoutSchema(BaseSchema):
 
 
 class UserCreateSchema(BaseSchema):
-    name = fields.Str(load_default="", validate=validate.Length(max=150))
+    name = person_name(required=True)
     email = email(required=True)
     password = text(required=True)

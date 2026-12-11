@@ -141,3 +141,24 @@ def test_settings_actions_return_to_the_same_tab(auto_login_user, referer, expec
         auto_login_user, "/settings/session", {"session_timeout_minutes": 1}, method="put", **extra
     )
     assert bad["Location"] == expected
+
+
+@pytest.mark.parametrize("name", ["", "   "])
+def test_name_is_required_when_creating_a_user(client_for, admin_user, inertia_headers, name):
+    admin = client_for(admin_user)
+    payload = {"name": name, "email": "sin-nombre@example.com", "password": "Strong.Pass-4321"}
+    assert post_json(admin, "/settings/users", payload).status_code == 302
+    assert not User.objects.filter(email="sin-nombre@example.com").exists()
+    assert "new_user.name" in flash(admin, inertia_headers)["errors"]
+    payload.pop("name")
+    post_json(admin, "/settings/users", payload)
+    assert not User.objects.filter(email="sin-nombre@example.com").exists()
+
+
+@pytest.mark.parametrize("name", ["", "   "])
+def test_name_is_required_in_the_profile(auto_login_user, user, inertia_headers, name):
+    before = user.name
+    post_json(auto_login_user, "/settings/profile", {"name": name}, method="put")
+    assert "name" in flash(auto_login_user, inertia_headers)["errors"]
+    user.refresh_from_db()
+    assert user.name == before
