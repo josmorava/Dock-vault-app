@@ -21,6 +21,8 @@ class Note(models.Model):
         null=True, blank=True
     )  # «Entendido» en la página de avisos
     due_notified_at = models.DateTimeField(null=True, blank=True)  # push «por vencer» enviado
+    # último aviso por correo enviado de la fecha (0 ninguno, 1 ≤30 días, 2 ≤7 días, 3 vencida); se vacía al cambiarla
+    due_email_stage = models.PositiveSmallIntegerField(default=0)
     deleted_at = models.DateTimeField(null=True, blank=True)  # en la papelera desde
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

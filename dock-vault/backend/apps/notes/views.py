@@ -235,6 +235,7 @@ def update(request, pk):
         obj.reminder_sent_at = obj.reminder_seen_at = None
     if "due_date" in changed:
         obj.due_notified_at = None
+        obj.due_email_stage = 0
     for field in FIELDS:
         if (
             field != "remind_at" or field in changed

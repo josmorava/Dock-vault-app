@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DocVault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 13:46-0500\n"
+"POT-Creation-Date: 2026-12-11 12:33-0500\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
 "Last-Translator: DocVault\n"
 "Language-Team: es\n"
@@ -15,6 +15,16 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: frontend/src/Components/Notes/NoteCard.vue
+msgid "Edit"
+msgstr "Editar"
+
+#: frontend/src/Components/Notes/NoteCard.vue
+#: frontend/src/Components/Notes/NoteModal.vue
+#: frontend/src/Pages/Notes/Index.vue
+msgid "Move to trash"
+msgstr "Mover a la papelera"
+
+#: frontend/src/Components/Notes/NoteCard.vue
 #, javascript-format
 msgid "Edited %s"
 msgstr "Editada el %s"
@@ -22,6 +32,10 @@ msgstr "Editada el %s"
 #: frontend/src/Components/Notes/NoteCard.vue
 msgid "Reminder"
 msgstr "Recordatorio"
+
+#: frontend/src/Components/Notes/NoteCard.vue
+msgid "Actions for this note"
+msgstr "Acciones de esta nota"
 
 #: frontend/src/Components/Notes/NoteModal.vue
 msgid "Please fix the errors below."
@@ -87,13 +101,9 @@ msgid "Move to the trash?"
 msgstr "¿Mover a la papelera?"
 
 #: frontend/src/Components/Notes/NoteModal.vue
+#: frontend/src/Pages/Notes/Index.vue
 msgid "The note will go to the trash. You can restore it for 30 days."
 msgstr "La nota irá a la papelera. Puedes restaurarla durante 30 días."
-
-#: frontend/src/Components/Notes/NoteModal.vue
-#: frontend/src/Pages/Notes/Index.vue
-msgid "Move to trash"
-msgstr "Mover a la papelera"
 
 #: frontend/src/Components/Notes/NoteModal.vue
 msgid "Discard changes?"
@@ -196,8 +206,7 @@ msgstr "Papelera"
 #: frontend/src/Pages/Notes/Index.vue
 #, javascript-format
 msgid "%s note will go to the trash. You can restore it for 30 days."
-msgid_plural ""
-"%s notes will go to the trash. You can restore them for 30 days."
+msgid_plural "%s notes will go to the trash. You can restore them for 30 days."
 msgstr[0] "%s nota irá a la papelera. Puedes restaurarla durante 30 días."
 msgstr[1] "%s notas irán a la papelera. Puedes restaurarlas durante 30 días."
 

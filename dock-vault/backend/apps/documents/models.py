@@ -27,6 +27,7 @@ class Category(models.Model):
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="categories"
     )
     is_locked = models.BooleanField(default=False)  # bloqueada: no se puede eliminar
+    is_pinned = models.BooleanField(default=False)  # atajo fijado en el menú lateral
 
     class Meta:
         verbose_name_plural = "categories"
@@ -64,6 +65,7 @@ class Tag(models.Model):
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="tags"
     )
+    is_pinned = models.BooleanField(default=False)  # atajo fijado en el menú lateral
 
     class Meta:
         constraints = [
@@ -111,6 +113,8 @@ class Document(models.Model):
     expiration_date = models.DateField(null=True, blank=True)
     # cuándo se envió el push «por vencer»; se vacía al cambiar la fecha (vuelve a avisar)
     expiry_notified_at = models.DateTimeField(null=True, blank=True)
+    # último aviso por correo enviado (0 ninguno, 1 ≤30 días, 2 ≤7 días, 3 vencido); se vacía al cambiar la fecha
+    expiry_email_stage = models.PositiveSmallIntegerField(default=0)
     is_favorite = models.BooleanField(default=False)
     deleted_at = models.DateTimeField(null=True, blank=True)  # en la papelera desde
     created_at = models.DateTimeField(auto_now_add=True)
@@ -133,3 +137,25 @@ class Document(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class ShareLink(models.Model):
+    """Enlace temporal para que alguien sin cuenta descargue UN documento. El token (la «llave» del enlace) nunca se
+    guarda: solo su huella, así que ni una filtración de la base permite reconstruir la URL."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    document = models.ForeignKey(Document, on_delete=models.CASCADE, related_name="shares")
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="shares"
+    )
+    token_hash = models.CharField(max_length=64, unique=True)
+    password_hash = models.CharField(max_length=255, blank=True)
+    expires_at = models.DateTimeField()
+    max_downloads = models.PositiveIntegerField(null=True, blank=True)  # nulo = sin límite
+    downloads = models.PositiveIntegerField(default=0)
+    revoked_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    last_used_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]

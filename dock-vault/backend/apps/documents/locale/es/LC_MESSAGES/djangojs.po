@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DocVault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 13:46-0500\n"
+"POT-Creation-Date: 2026-12-11 12:34-0500\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
 "Last-Translator: DocVault\n"
 "Language-Team: es\n"
@@ -39,6 +39,7 @@ msgstr ""
 "imagen para voltearla."
 
 #: frontend/src/Components/Documents/BackSideModal.vue
+#: frontend/src/Components/Documents/BulkEditModal.vue
 #: frontend/src/Components/Documents/EditDocumentModal.vue
 #: frontend/src/Components/Documents/OrganizationTab.vue
 #: frontend/src/Components/Documents/ReplaceFileModal.vue
@@ -57,6 +58,40 @@ msgstr "Subiendo…"
 #: frontend/src/Components/Documents/OrganizationTab.vue
 msgid "Save"
 msgstr "Guardar"
+
+#: frontend/src/Components/Documents/BulkEditModal.vue
+msgid "Do not change"
+msgstr "No cambiar"
+
+#: frontend/src/Components/Documents/BulkEditModal.vue
+#, javascript-format
+msgid "This will change %s document."
+msgid_plural "This will change %s documents."
+msgstr[0] "Esto cambiará %s documento."
+msgstr[1] "Esto cambiará %s documentos."
+
+#: frontend/src/Components/Documents/BulkEditModal.vue
+msgid "Edit selected"
+msgstr "Editar la selección"
+
+#: frontend/src/Components/Documents/BulkEditModal.vue
+#: frontend/src/Components/Documents/EditDocumentModal.vue
+#: frontend/src/Components/Documents/FilterBar.vue
+#: frontend/src/Components/Documents/UploadModal.vue
+msgid "Category"
+msgstr "Categoría"
+
+#: frontend/src/Components/Documents/BulkEditModal.vue
+msgid "Add tags"
+msgstr "Añadir etiquetas"
+
+#: frontend/src/Components/Documents/BulkEditModal.vue
+msgid "Tags you add are kept alongside the ones each document already has."
+msgstr "Las etiquetas que añadas se suman a las que ya tiene cada documento."
+
+#: frontend/src/Components/Documents/BulkEditModal.vue
+msgid "Apply"
+msgstr "Aplicar"
 
 #: frontend/src/Components/Documents/DocumentCard.vue
 #: frontend/src/Components/Documents/DocumentRow.vue
@@ -122,12 +157,6 @@ msgstr "Nombre"
 
 #: frontend/src/Components/Documents/EditDocumentModal.vue
 #: frontend/src/Components/Documents/FilterBar.vue
-#: frontend/src/Components/Documents/UploadModal.vue
-msgid "Category"
-msgstr "Categoría"
-
-#: frontend/src/Components/Documents/EditDocumentModal.vue
-#: frontend/src/Components/Documents/FilterBar.vue
 #: frontend/src/Components/Documents/OrganizationTab.vue
 #: frontend/src/Components/Documents/UploadModal.vue
 #: frontend/src/Pages/Documents/Show.vue
@@ -176,10 +205,6 @@ msgid "The file is too large (maximum %(max)s MB)."
 msgstr "El archivo es demasiado grande (máximo %(max)s MB)."
 
 #: frontend/src/Components/Documents/FileDropzone.vue
-msgid "Choose a file"
-msgstr "Elegir un archivo"
-
-#: frontend/src/Components/Documents/FileDropzone.vue
 msgid "Click or drop another file to replace it"
 msgstr "Haz clic o suelta otro archivo para cambiarlo"
 
@@ -205,6 +230,18 @@ msgid "Expiration date"
 msgstr "Fecha de vencimiento"
 
 #: frontend/src/Components/Documents/FilterBar.vue
+msgid "Size (largest first)"
+msgstr "Tamaño (mayor primero)"
+
+#: frontend/src/Components/Documents/FilterBar.vue
+msgid "Favorites"
+msgstr "Favoritos"
+
+#: frontend/src/Components/Documents/FilterBar.vue
+msgid "Expiring soon"
+msgstr "Por vencer"
+
+#: frontend/src/Components/Documents/FilterBar.vue
 msgid "Search and filters"
 msgstr "Búsqueda y filtros"
 
@@ -225,12 +262,12 @@ msgid "All"
 msgstr "Todas"
 
 #: frontend/src/Components/Documents/FilterBar.vue
-msgid "Favorites"
-msgstr "Favoritos"
+msgid "Active filters"
+msgstr "Filtros activos"
 
 #: frontend/src/Components/Documents/FilterBar.vue
-msgid "Expiring soon"
-msgstr "Por vencer"
+msgid "Remove filter"
+msgstr "Quitar filtro"
 
 #: frontend/src/Components/Documents/FilterBar.vue
 #: frontend/src/Pages/Documents/Index.vue
@@ -283,6 +320,14 @@ msgid "Choose a category…"
 msgstr "Elige una categoría…"
 
 #: frontend/src/Components/Documents/OrganizationTab.vue
+msgid "Pinned to the side menu. Click to unpin."
+msgstr "Fijado en el menú lateral. Púlsalo para quitarlo."
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid "Pin to the side menu"
+msgstr "Fijar en el menú lateral"
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
 msgid "Locked: open the padlock to delete it."
 msgstr "Bloqueada: abre el candado para poder eliminarla."
 
@@ -299,14 +344,14 @@ msgstr "¿Eliminar la categoría «%(name)s»? Esta acción no se puede deshacer
 
 #: frontend/src/Components/Documents/OrganizationTab.vue
 msgid ""
-"“%(name)s” has %(count)s document. Choose the category it moves to; then "
-"“%(name)s” is deleted."
+"“%(name)s” has %(count)s document. Choose the category it moves to; then “%"
+"(name)s” is deleted."
 msgid_plural ""
-"“%(name)s” has %(count)s documents. Choose the category they move to; then "
-"“%(name)s” is deleted."
+"“%(name)s” has %(count)s documents. Choose the category they move to; then “%"
+"(name)s” is deleted."
 msgstr[0] ""
-"«%(name)s» tiene %(count)s documento. Elige a qué categoría pasa; después se"
-" elimina «%(name)s»."
+"«%(name)s» tiene %(count)s documento. Elige a qué categoría pasa; después se "
+"elimina «%(name)s»."
 msgstr[1] ""
 "«%(name)s» tiene %(count)s documentos. Elige a qué categoría pasan; después "
 "se elimina «%(name)s»."
@@ -325,12 +370,20 @@ msgstr "Categorías"
 
 #: frontend/src/Components/Documents/OrganizationTab.vue
 msgid ""
-"Your categories start from a predefined set. Rename, recolor, lock or delete"
-" them as you need. A locked category cannot be deleted."
+"Your categories start from a predefined set. Rename, recolor, lock or delete "
+"them as you need. A locked category cannot be deleted."
 msgstr ""
 "Tus categorías parten de un conjunto predefinido. Renómbralas, cámbiales el "
 "color, bloquéalas o elimínalas según necesites. Una categoría bloqueada no "
 "se puede eliminar."
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid ""
+"Pin up to %(max)s categories or tags to get them as shortcuts in the side "
+"menu (%(used)s used)."
+msgstr ""
+"Fija hasta %(max)s categorías o etiquetas para tenerlas como atajos en el "
+"menú lateral (%(used)s en uso)."
 
 #: frontend/src/Components/Documents/OrganizationTab.vue
 msgid "Color"
@@ -345,7 +398,7 @@ msgid "Unlocked. Click to lock."
 msgstr "Desbloqueada. Pulsa para bloquear."
 
 #: frontend/src/Components/Documents/OrganizationTab.vue
-#: frontend/src/Pages/Documents/Show.vue
+#: frontend/src/Pages/Documents/Index.vue frontend/src/Pages/Documents/Show.vue
 msgid "Edit"
 msgstr "Editar"
 
@@ -419,8 +472,8 @@ msgstr "Eliminar etiqueta"
 
 #: frontend/src/Components/Documents/OrganizationTab.vue
 msgid ""
-"Delete the tag “%(name)s”? It will be removed from %(count)s document, which"
-" stays in your library."
+"Delete the tag “%(name)s”? It will be removed from %(count)s document, which "
+"stays in your library."
 msgid_plural ""
 "Delete the tag “%(name)s”? It will be removed from %(count)s documents, "
 "which stay in your library."
@@ -428,8 +481,8 @@ msgstr[0] ""
 "¿Eliminar la etiqueta «%(name)s»? Se quitará de %(count)s documento, que se "
 "queda en tu biblioteca."
 msgstr[1] ""
-"¿Eliminar la etiqueta «%(name)s»? Se quitará de %(count)s documentos, que se"
-" quedan en tu biblioteca."
+"¿Eliminar la etiqueta «%(name)s»? Se quitará de %(count)s documentos, que se "
+"quedan en tu biblioteca."
 
 #: frontend/src/Components/Documents/OrganizationTab.vue
 msgid "Delete unused tags"
@@ -441,6 +494,50 @@ msgid "Delete %s tag that no document uses?"
 msgid_plural "Delete %s tags that no document uses?"
 msgstr[0] "¿Eliminar %s etiqueta que ningún documento usa?"
 msgstr[1] "¿Eliminar %s etiquetas que ningún documento usa?"
+
+#: frontend/src/Components/Documents/QuickPreview.vue
+#, javascript-format
+msgid "%s of %s"
+msgstr "%s de %s"
+
+#: frontend/src/Components/Documents/QuickPreview.vue
+#, javascript-format
+msgid "Quick preview: %s"
+msgstr "Vista rápida: %s"
+
+#: frontend/src/Components/Documents/QuickPreview.vue
+msgid "Quick preview"
+msgstr "Vista rápida"
+
+#: frontend/src/Components/Documents/QuickPreview.vue
+msgid "Open"
+msgstr "Abrir"
+
+#: frontend/src/Components/Documents/QuickPreview.vue
+msgid "Close"
+msgstr "Cerrar"
+
+#: frontend/src/Components/Documents/QuickPreview.vue
+msgid "Loading document…"
+msgstr "Cargando documento…"
+
+#: frontend/src/Components/Documents/QuickPreview.vue
+msgid "This file type has no preview. Open the document to download it."
+msgstr ""
+"Este tipo de archivo no tiene vista previa. Abre el documento para "
+"descargarlo."
+
+#: frontend/src/Components/Documents/QuickPreview.vue
+msgid "Previous document"
+msgstr "Documento anterior"
+
+#: frontend/src/Components/Documents/QuickPreview.vue
+msgid "Next document"
+msgstr "Documento siguiente"
+
+#: frontend/src/Components/Documents/QuickPreview.vue
+msgid "Space or Esc to close · ← → to browse"
+msgstr "Espacio o Esc para cerrar · ← → para moverte"
 
 #: frontend/src/Components/Documents/ReplaceFileModal.vue
 #: frontend/src/Pages/Documents/Show.vue
@@ -462,6 +559,113 @@ msgstr "Si el archivo nuevo no es una foto, se quita el reverso."
 #: frontend/src/Components/Documents/ReplaceFileModal.vue
 msgid "Current file"
 msgstr "Archivo actual"
+
+#: frontend/src/Components/Documents/ShareModal.vue
+msgid "1 hour"
+msgstr "1 hora"
+
+#: frontend/src/Components/Documents/ShareModal.vue
+msgid "24 hours"
+msgstr "24 horas"
+
+#: frontend/src/Components/Documents/ShareModal.vue
+msgid "7 days"
+msgstr "7 días"
+
+#: frontend/src/Components/Documents/ShareModal.vue
+msgid "30 days"
+msgstr "30 días"
+
+#: frontend/src/Components/Documents/ShareModal.vue
+msgid "No limit"
+msgstr "Sin límite"
+
+#: frontend/src/Components/Documents/ShareModal.vue
+msgid "1 download"
+msgstr "1 descarga"
+
+#: frontend/src/Components/Documents/ShareModal.vue
+msgid "5 downloads"
+msgstr "5 descargas"
+
+#: frontend/src/Components/Documents/ShareModal.vue
+msgid "Expires %(when)s"
+msgstr "Caduca el %(when)s"
+
+#: frontend/src/Components/Documents/ShareModal.vue
+msgid "%(used)s of %(max)s download used"
+msgid_plural "%(used)s of %(max)s downloads used"
+msgstr[0] "%(used)s de %(max)s descarga usada"
+msgstr[1] "%(used)s de %(max)s descargas usadas"
+
+#: frontend/src/Components/Documents/ShareModal.vue
+msgid "Password"
+msgstr "Contraseña"
+
+#: frontend/src/Components/Documents/ShareModal.vue
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Share with a link"
+msgstr "Compartir con un enlace"
+
+#: frontend/src/Components/Documents/ShareModal.vue
+msgid ""
+"Anyone with the link can download this document until it expires or you "
+"revoke it. They do not need an account."
+msgstr ""
+"Cualquiera con el enlace puede descargar este documento hasta que caduque o "
+"lo revoques. No necesita una cuenta."
+
+#: frontend/src/Components/Documents/ShareModal.vue
+msgid "Your link is ready"
+msgstr "Tu enlace está listo"
+
+#: frontend/src/Components/Documents/ShareModal.vue
+msgid "Copied"
+msgstr "Copiado"
+
+#: frontend/src/Components/Documents/ShareModal.vue
+msgid "Copy link"
+msgstr "Copiar enlace"
+
+#: frontend/src/Components/Documents/ShareModal.vue
+msgid "It is shown only now. If you lose it, create another."
+msgstr "Solo se muestra ahora. Si lo pierdes, crea otro."
+
+#: frontend/src/Components/Documents/ShareModal.vue
+msgid "Expires in"
+msgstr "Caduca en"
+
+#: frontend/src/Components/Documents/ShareModal.vue
+msgid "Download limit"
+msgstr "Límite de descargas"
+
+#: frontend/src/Components/Documents/ShareModal.vue
+msgid "Password (optional)"
+msgstr "Contraseña (opcional)"
+
+#: frontend/src/Components/Documents/ShareModal.vue
+msgid "Whoever opens the link must type it."
+msgstr "Quien abra el enlace tendrá que escribirla."
+
+#: frontend/src/Components/Documents/ShareModal.vue
+msgid "Create link"
+msgstr "Crear enlace"
+
+#: frontend/src/Components/Documents/ShareModal.vue
+msgid "Active links"
+msgstr "Enlaces activos"
+
+#: frontend/src/Components/Documents/ShareModal.vue
+msgid "Revoke"
+msgstr "Revocar"
+
+#: frontend/src/Components/Documents/ShareModal.vue
+msgid "Revoke this link?"
+msgstr "¿Revocar este enlace?"
+
+#: frontend/src/Components/Documents/ShareModal.vue
+msgid "Whoever has it will no longer be able to download the document."
+msgstr "Quien lo tenga ya no podrá descargar el documento."
 
 #: frontend/src/Components/Documents/TagInput.vue
 msgid "Tag limit reached"
@@ -497,6 +701,10 @@ msgstr "Solo las fotos (JPG, PNG o HEIC) pueden tener reverso."
 msgid "Upload"
 msgstr "Subir"
 
+#: frontend/src/Components/Documents/WindowDropZone.vue
+msgid "Drop the file to upload it"
+msgstr "Suelta el archivo para subirlo"
+
 #: frontend/src/Pages/Documents/Index.vue
 #, javascript-format
 msgid "%s result"
@@ -504,7 +712,7 @@ msgid_plural "%s results"
 msgstr[0] "%s resultado"
 msgstr[1] "%s resultados"
 
-#: frontend/src/Pages/Documents/Index.vue
+#: frontend/src/Pages/Documents/Index.vue frontend/src/Pages/Documents/Show.vue
 msgid "Documents"
 msgstr "Documentos"
 
@@ -525,8 +733,12 @@ msgid "You do not have any documents yet."
 msgstr "Aún no tienes documentos."
 
 #: frontend/src/Pages/Documents/Index.vue
-msgid "Upload your first one to keep it safe and easy to find."
-msgstr "Sube el primero para tenerlo a salvo y fácil de encontrar."
+msgid ""
+"Upload your first one to keep it safe and easy to find. You can also drag a "
+"file anywhere on this window."
+msgstr ""
+"Sube el primero para tenerlo a salvo y fácil de encontrar. También puedes "
+"arrastrar un archivo a cualquier parte de esta ventana."
 
 #: frontend/src/Pages/Documents/Index.vue
 msgid "Loading…"
@@ -544,13 +756,11 @@ msgstr "Eso es todo."
 msgid "Trash"
 msgstr "Papelera"
 
-#: frontend/src/Pages/Documents/Index.vue
-#: frontend/src/Pages/Documents/Show.vue
+#: frontend/src/Pages/Documents/Index.vue frontend/src/Pages/Documents/Show.vue
 msgid "Move to trash"
 msgstr "Mover a la papelera"
 
-#: frontend/src/Pages/Documents/Index.vue
-#: frontend/src/Pages/Documents/Show.vue
+#: frontend/src/Pages/Documents/Index.vue frontend/src/Pages/Documents/Show.vue
 msgid "Move to the trash?"
 msgstr "¿Mover a la papelera?"
 
@@ -559,19 +769,13 @@ msgstr "¿Mover a la papelera?"
 msgid "%s document will go to the trash. You can restore it for 30 days."
 msgid_plural ""
 "%s documents will go to the trash. You can restore them for 30 days."
-msgstr[0] ""
-"%s documento irá a la papelera. Puedes restaurarlo durante 30 días."
+msgstr[0] "%s documento irá a la papelera. Puedes restaurarlo durante 30 días."
 msgstr[1] ""
 "%s documentos irán a la papelera. Puedes restaurarlos durante 30 días."
 
-#: frontend/src/Pages/Documents/Index.vue
-#: frontend/src/Pages/Documents/Show.vue
+#: frontend/src/Pages/Documents/Index.vue frontend/src/Pages/Documents/Show.vue
 msgid "“%(name)s” will go to the trash. You can restore it for 30 days."
 msgstr "«%(name)s» irá a la papelera. Puedes restaurarlo durante 30 días."
-
-#: frontend/src/Pages/Documents/Show.vue
-msgid "Back to Documents"
-msgstr "Volver a Documentos"
 
 #: frontend/src/Pages/Documents/Show.vue
 msgid "Preview"
@@ -588,6 +792,10 @@ msgstr "Este tipo de archivo no tiene vista previa. Descárgalo para abrirlo."
 #: frontend/src/Pages/Documents/Show.vue
 msgid "Full screen"
 msgstr "Pantalla completa"
+
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Document details"
+msgstr "Detalles del documento"
 
 #: frontend/src/Pages/Documents/Show.vue
 msgid "Open in a new tab"
@@ -643,8 +851,8 @@ msgstr "Huella SHA-256"
 
 #: frontend/src/Pages/Documents/Show.vue
 msgid ""
-"A unique code calculated from the file's content: the same file always gives"
-" the same code. It is used to detect duplicates and to check that the file "
+"A unique code calculated from the file's content: the same file always gives "
+"the same code. It is used to detect duplicates and to check that the file "
 "has not changed."
 msgstr ""
 "Un código único calculado a partir del contenido del archivo: el mismo "
@@ -663,8 +871,11 @@ msgstr "Sin nota"
 msgid "Remove the back side of this document? The front stays."
 msgstr "¿Quitar el reverso de este documento? El frente se conserva."
 
-#~ msgid "Delete document"
-#~ msgstr "Eliminar documento"
+#~ msgid "Choose a file"
+#~ msgstr "Elegir un archivo"
+
+#~ msgid "Back to Documents"
+#~ msgstr "Volver a Documentos"
 
 #~ msgid "Delete “%(name)s”? This cannot be undone."
 #~ msgstr "¿Eliminar «%(name)s»? Esta acción no se puede deshacer."
@@ -678,12 +889,9 @@ msgstr "¿Quitar el reverso de este documento? El frente se conserva."
 #~ msgid "Tag"
 #~ msgstr "Etiqueta"
 
-#~ msgid "All tags"
-#~ msgstr "Todas las etiquetas"
-
 #~ msgid ""
-#~ "The predefined ones cannot be changed. Create your own to organize documents"
-#~ " your way."
+#~ "The predefined ones cannot be changed. Create your own to organize "
+#~ "documents your way."
 #~ msgstr ""
 #~ "Las predefinidas no se pueden cambiar. Crea las tuyas para organizar los "
 #~ "documentos a tu manera."

@@ -32,6 +32,7 @@ from .categories import BASE_NAMES, DEFAULT_CATEGORIES, STICKER_COLORS, ensure_u
 from .models import Category, Document, Tag
 from .views import _json_body, _reject
 
+MAX_PINNED = 6  # atajos en el menú lateral (categorías y etiquetas juntas)
 CATEGORY = "org_category."  # prefijo de los errores del formulario de categorías
 TAG = "org_tag."  # …y del de etiquetas
 
@@ -52,6 +53,7 @@ def organization_props(user):
                 "color": c.color,
                 "locked": c.is_locked,
                 "is_base": bool(c.code),
+                "pinned": c.is_pinned,
                 "count": c.count,
             }
             for c in categories
@@ -63,12 +65,13 @@ def organization_props(user):
             if code not in have
         ],
         "org_tags": [
-            {"id": str(t.id), "name": t.name, "count": t.count}
+            {"id": str(t.id), "name": t.name, "pinned": t.is_pinned, "count": t.count}
             for t in Tag.objects.filter(owner=user)
             .annotate(count=Count("documents", filter=Q(documents__deleted_at__isnull=True)))
             .order_by(spanish_order("name"))
         ],
         "sticker_colors": STICKER_COLORS,
+        "pin_limit": MAX_PINNED,
     }
 
 
@@ -195,6 +198,49 @@ def lock_category(request, pk):
         id=category.pk, name=category.name,
     )  # fmt: skip
     return redirect(_back(request))
+
+
+def _set_pinned(request, model, pk, action):
+    """Fija o suelta un atajo del menú lateral. No muestra aviso de éxito: el cambio se ve al instante en pantalla."""
+    obj = _own(model, request, pk, action)
+    pinned = _json_body(request).get("pinned")
+    if not isinstance(pinned, bool):
+        return _reject(
+            request, action, "invalid_form", _("Please fix the errors below."),
+            to=_back(request), id=obj.pk,
+        )  # fmt: skip
+    if pinned and not obj.is_pinned:
+        total = sum(
+            m.objects.filter(owner=request.user, is_pinned=True).count() for m in (Category, Tag)
+        )
+        if total >= MAX_PINNED:
+            return _reject(
+                request, action, "pin_limit",
+                _("You can pin up to %(max)s shortcuts. Unpin one first.") % {"max": MAX_PINNED},
+                to=_back(request), id=obj.pk,
+            )  # fmt: skip
+    if obj.is_pinned != pinned:
+        obj.is_pinned = pinned
+        obj.save(update_fields=["is_pinned"])
+    log_ok(
+        "documents", action, request.user,
+        "atajo fijado" if pinned else "atajo quitado", id=obj.pk, name=obj.name,
+    )  # fmt: skip
+    return redirect(_back(request))
+
+
+@login_required
+@require_http_methods(["PUT"])
+@json_format_required
+def pin_category(request, pk):
+    return _set_pinned(request, Category, pk, "category-pin")
+
+
+@login_required
+@require_http_methods(["PUT"])
+@json_format_required
+def pin_tag(request, pk):
+    return _set_pinned(request, Tag, pk, "tag-pin")
 
 
 def _move_target(request, category):

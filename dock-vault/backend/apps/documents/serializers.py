@@ -5,11 +5,12 @@ import re
 from django.utils.translation import gettext_noop
 from marshmallow import ValidationError, fields, pre_load, validate
 
+from apps.core.collation import spanish_order
 from apps.core.dates import expiry_status
 from apps.core.schemas import REQUIRED, BaseSchema, text
 
 from .categories import DEFAULT_CATEGORIES, STICKER_COLORS
-from .models import Category
+from .models import Category, Tag
 
 MAX_TAGS = 10
 MAX_TAG_LENGTH = 50
@@ -162,6 +163,16 @@ def category_options(user):
     ]
 
 
+def pinned_shortcuts(user):
+    """Categorías y etiquetas que la persona fijó como atajos del menú lateral (categorías primero)."""
+    categories = Category.objects.filter(owner=user, is_pinned=True)
+    tags = Tag.objects.filter(owner=user, is_pinned=True).order_by(spanish_order("name"))
+    return [
+        {"kind": "category", "id": str(c.id), "name": c.display_name, "color": c.color}
+        for c in ordered_categories(categories)
+    ] + [{"kind": "tag", "id": str(t.id), "name": t.name, "color": ""} for t in tags]
+
+
 _HEIC = {"image/heic", "image/heif"}
 
 
@@ -175,14 +186,18 @@ def preview_kind(doc):
     return "pdf" if doc.file_type == "application/pdf" else None
 
 
+def extension_of(doc):
+    """La extensión del archivo original en mayúsculas («PDF»), o vacío si no tiene."""
+    name = doc.original_filename
+    return name.rsplit(".", 1)[-1].upper() if "." in name else ""
+
+
 def serialize_document(doc):
     return {
         "id": str(doc.id),
         "name": doc.name,
         "original_filename": doc.original_filename,
-        "extension": (
-            doc.original_filename.rsplit(".", 1)[-1].upper() if "." in doc.original_filename else ""
-        ),
+        "extension": extension_of(doc),
         "file_type": doc.file_type,
         "file_size": doc.file_size,
         "category": {

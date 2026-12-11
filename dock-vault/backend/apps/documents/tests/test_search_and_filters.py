@@ -173,6 +173,15 @@ def test_default_order_is_newest_first(auto_login_user, library, inertia_headers
     assert names(auto_login_user, inertia_headers, "?sort=recent")[0] == "Foto carnet"
 
 
+def test_sort_by_size_puts_the_heaviest_first(auto_login_user, library, user, inertia_headers):
+    from apps.documents.models import Document
+
+    Document.objects.filter(owner=user, name="Seguro médico").update(file_size=9_000_000)
+    Document.objects.filter(owner=user, name="Pasaporte").update(file_size=5_000_000)
+    found = names(auto_login_user, inertia_headers, "?sort=size")
+    assert found[:2] == ["Seguro médico", "Pasaporte"]
+
+
 def test_sort_by_name_ignores_case(auto_login_user, library, inertia_headers):
     assert names(auto_login_user, inertia_headers, "?sort=name") == [
         "Cédula de Juan",

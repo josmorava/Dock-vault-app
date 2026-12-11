@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DocVault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 13:05-0500\n"
+"POT-Creation-Date: 2026-12-11 05:52-0500\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
 "Last-Translator: DocVault\n"
 "Language-Team: es\n"
@@ -50,7 +50,7 @@ msgstr "Otros"
 msgid "You already have a category with that name."
 msgstr "Ya tienes una categoría con ese nombre."
 
-#: organization.py views.py
+#: organization.py views.py views_share.py
 msgid "Please fix the errors below."
 msgstr "Corrige los errores indicados."
 
@@ -61,6 +61,11 @@ msgstr "Categoría creada."
 #: organization.py
 msgid "Category saved."
 msgstr "Categoría guardada."
+
+#: organization.py
+#, python-format
+msgid "You can pin up to %(max)s shortcuts. Unpin one first."
+msgstr "Puedes fijar hasta %(max)s atajos. Quita uno primero."
 
 #: organization.py
 msgid "This category is locked. Unlock it to delete it."
@@ -142,7 +147,7 @@ msgstr "Escribe una fecha válida."
 msgid "Choose one of the colors."
 msgstr "Elige uno de los colores."
 
-#: serializers.py
+#: serializers.py views.py
 msgid "A tag can have at most 50 characters."
 msgstr "Una etiqueta puede tener como máximo 50 caracteres."
 
@@ -213,6 +218,17 @@ msgstr[1] ""
 "días."
 
 #: views.py
+msgid "Choose what to change."
+msgstr "Elige qué cambiar."
+
+#: views.py
+#, python-format
+msgid "%(count)s document updated."
+msgid_plural "%(count)s documents updated."
+msgstr[0] "%(count)s documento actualizado."
+msgstr[1] "%(count)s documentos actualizados."
+
+#: views.py views_share.py
 msgid "back"
 msgstr "reverso"
 
@@ -227,6 +243,18 @@ msgstr "Reverso guardado."
 #: views.py
 msgid "Back side removed."
 msgstr "Reverso quitado."
+
+#: views_share.py
+msgid "Link revoked."
+msgstr "Enlace revocado."
+
+#: views_share.py
+msgid "Too many attempts. Try again in a while."
+msgstr "Demasiados intentos. Prueba de nuevo en un rato."
+
+#: views_share.py
+msgid "Wrong password."
+msgstr "Contraseña incorrecta."
 
 #~ msgid "Document deleted."
 #~ msgstr "Documento eliminado."

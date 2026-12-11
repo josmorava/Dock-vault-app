@@ -36,7 +36,7 @@ from apps.core.trash import move_to_trash, undo_payload
 from apps.users import activity
 from utils.inertia_compat import render_inertia, share_flash
 
-from . import serializers, services
+from . import serializers, services, sharing
 from .models import Document, Tag
 
 PAGE_SIZE = 15
@@ -73,6 +73,8 @@ SORTS = {
     "name": (SORT_NAME, "id"),
     # los que vencen antes, primero; los que no tienen fecha, al final
     "expiration": (F("expiration_date").asc(nulls_last=True), SORT_NAME, "id"),
+    # los más pesados primero
+    "size": ("-file_size", SORT_NAME, "id"),
 }
 TRUE_VALUES = ("1", "true", "on")
 
@@ -396,6 +398,8 @@ def detail(request, pk):
         "Documents/Show",
         {
             "document": serializers.serialize_detail(doc),
+            "shares": [sharing.serialize(link) for link in sharing.active_for(doc)],
+            "new_share": request.session.pop("new_share_url", None),
             # lo que necesitan los formularios de editar y reemplazar
             "categories": serializers.category_options(request.user),
             "tag_suggestions": _tag_suggestions(request.user),
@@ -490,6 +494,7 @@ def update(request, pk):
             changed.append(field)
     if "expiration_date" in changed:
         doc.expiry_notified_at = None  # fecha nueva: vuelve a avisar cuando esté por vencer
+        doc.expiry_email_stage = 0
     new_tags = services.get_or_create_tags(request.user, data["tags"])
     if sorted(t.name for t in new_tags) != before_tags:
         changed.append("tags")
@@ -629,6 +634,60 @@ def bulk_remove(request):
         undo=undo_payload("document", docs),
     )
     return redirect(back_to(request, reverse("documents:index"), same_page=True))
+
+
+@login_required
+@require_POST
+@json_format_required
+def bulk_update(request):
+    """Cambia la categoría y/o añade etiquetas a varios documentos a la vez (selección múltiple). Solo los del usuario:
+    un id ajeno o inexistente se ignora."""
+    body = read_json(request)
+    ids = read_ids(body.get("ids"))
+    back = back_to(request, reverse("documents:index"), same_page=True)
+    category = None
+    if body.get("category"):
+        category = serializers.user_category(request.user, body["category"])
+        if category is None:
+            log_rejected("documents", "bulk-update", request.user, "categoría inválida", causa="invalid_category")  # fmt: skip
+            share_flash(request, error=_("Choose a valid category."))
+            return redirect(back)
+    try:
+        tag_names = serializers.normalize_tag_names(
+            [t for t in body.get("add_tags", []) if isinstance(t, str)]
+            if isinstance(body.get("add_tags", []), list)
+            else []
+        )
+    except ValidationError:
+        share_flash(request, error=_("A tag can have at most 50 characters."))
+        return redirect(back)
+    if not ids or (category is None and not tag_names):
+        log_rejected("documents", "bulk-update", request.user, "nada que cambiar", causa="empty")  # fmt: skip
+        share_flash(request, error=_("Choose what to change."))
+        return redirect(back)
+    docs = list(Document.objects.filter(owner=request.user, pk__in=ids))
+    tags = services.get_or_create_tags(request.user, tag_names)
+    for doc in docs:
+        if category is not None and doc.category_id != category.pk:
+            doc.category = category
+            doc.save(update_fields=["category", "updated_at"])
+        if tags:
+            doc.tags.add(*tags)
+        activity.record(request, "document_edited", doc)
+    log_ok(
+        "documents", "bulk-update", request.user, "documentos actualizados en lote",
+        count=len(docs), asked=len(ids), category=bool(category), tags=len(tags),
+    )  # fmt: skip
+    share_flash(
+        request,
+        success=ngettext(
+            "%(count)s document updated.",
+            "%(count)s documents updated.",
+            len(docs),
+        )
+        % {"count": len(docs)},
+    )
+    return redirect(back)
 
 
 @login_required
