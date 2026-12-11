@@ -28,6 +28,19 @@ services:
     depends_on:
       - db
 
+  # Tareas periódicas (avisos push, limpieza de la papelera, copia de seguridad). Opcional: no arranca solo.
+  # Levantar con `make scheduler`. Dejar UNA sola copia en marcha.
+  scheduler:
+    build: ./backend
+    profiles: ["scheduler"]
+    command: python manage.py run_scheduler
+    volumes:
+      - ./backend:/app
+    env_file:
+      - .env
+    depends_on:
+      - db
+
   frontend:
     build: ./frontend
     volumes:

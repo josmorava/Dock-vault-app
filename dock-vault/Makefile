@@ -4,7 +4,7 @@ BACK = $(COMPOSE) exec backend
 FRONT = $(COMPOSE) exec frontend
 
 .DEFAULT_GOAL := help
-.PHONY: backup restore purge help up down build logs migrate superuser check test lint fmt translations messages reminders shell reset prod-check
+.PHONY: backup restore purge help up down build logs migrate superuser check test lint fmt translations messages reminders scheduler shell reset prod-check
 
 help: ## Muestra esta ayuda
 	@grep -E '^[a-z_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  \033[1m%-14s\033[0m %s\n", $$1, $$2}'
@@ -24,7 +24,7 @@ logs: ## Ver los logs en vivo
 migrate: ## Aplica las migraciones
 	$(BACK) python manage.py migrate
 
-superuser: ## Crea el usuario de pruebas con DJANGO_SUPERUSER_* del .env
+superuser: ## Crea el usuario de pruebas con las variables DJANGO_SUPERUSER_*
 	$(BACK) python manage.py createsuperuser --noinput
 
 check: ## Comprobaciones: Django, migraciones, tipos y lint
@@ -72,6 +72,9 @@ shell: ## Shell de Django
 
 reset: ## Borra TODO (incluida la base de datos) y vuelve a empezar
 	$(COMPOSE) down -v
+
+scheduler: ## Arranca el planificador de tareas (avisos cada 15 min, papelera 03:00, copia 03:30); una sola copia
+	$(COMPOSE) --profile scheduler up -d scheduler
 
 prod-check: ## Prueba local en modo producción (DEBUG=False) en http://localhost:8011; Ctrl+C para parar
 	$(FRONT) npm run build
