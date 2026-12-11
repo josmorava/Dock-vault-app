@@ -1,4 +1,5 @@
 import json
+import re
 
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
@@ -19,10 +20,11 @@ from django.views.decorators.http import (
 from inertia import location
 
 from apps.core.decorators import json_format_required
-from apps.core.logs import log_ok, log_rejected
+from apps.core.logs import log_error, log_ok, log_rejected
+from apps.users import activity, devices
 from utils.inertia_compat import render_inertia, share_flash
 
-from . import reminders
+from . import ratelimit, reminders
 
 
 def _error_page(request, status, title, message):
@@ -148,6 +150,40 @@ def _return_path(request, requested):
     ):
         return requested
     return request.META.get("HTTP_REFERER") or "/"
+
+
+CLIENT_ERROR_LIMIT = 20  # avisos de errores del navegador por IP cada 10 minutos
+TOKENISH = re.compile(r"[A-Za-z0-9_-]{20,}")
+
+
+def _clean(value, limit):
+    return str(value or "")[:limit].replace("\n", " ").strip()
+
+
+@require_POST
+@json_format_required
+def client_error(request):
+    """Un error de JavaScript o de red que ocurrió en el navegador de alguien: se deja en el log del servidor para poder
+    verlo con el resto. Solo guarda la página (sin parámetros, y con los tramos largos de la dirección tapados porque
+    pueden ser tokens), el mensaje y el navegador. Limitado por IP; responde siempre 204."""
+    ip = activity.client_ip(request) or "unknown"
+    if ratelimit.hit(f"client-error:{ip}", CLIENT_ERROR_LIMIT, 600):
+        try:
+            body = json.loads(request.body or b"{}")
+        except ValueError:
+            body = {}
+        if isinstance(body, dict):
+            page = TOKENISH.sub("…", _clean(body.get("page"), 200).split("?")[0])
+            log_error(
+                "client",
+                _clean(body.get("kind"), 20) or "error",
+                request.user,
+                _clean(body.get("message"), 300) or "sin mensaje",
+                page=page or "-",
+                where=_clean(body.get("where"), 120) or None,
+                browser=devices.describe_device(request.META.get("HTTP_USER_AGENT", "")) or None,
+            )
+    return HttpResponse(status=204)
 
 
 @require_POST

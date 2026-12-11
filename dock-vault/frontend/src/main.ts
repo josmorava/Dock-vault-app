@@ -4,6 +4,7 @@ import "./main.css";
 import { initAppearance } from "./composables/useAppearance";
 import { initTheme } from "./composables/useTheme";
 import { installGettext } from "./gettext";
+import { installErrorReporting, installVueErrorReporting } from "./utils/errorReport";
 import { installFormGuard } from "./utils/formGuard";
 import { initPwa } from "./utils/pwa";
 
@@ -11,6 +12,7 @@ initTheme();
 initAppearance();
 initPwa();
 installFormGuard();
+installErrorReporting();
 
 createInertiaApp({
   resolve: (name) => {
@@ -20,6 +22,7 @@ createInertiaApp({
   setup({ el, App, props, plugin }) {
     const app = createApp({ render: () => h(App, props) }).use(plugin);
     installGettext(app);
+    installVueErrorReporting(app);
     app.mount(el);
   },
 });

@@ -61,3 +61,23 @@ def log_rejected(app, action, user, message, **context):
 def log_error(app, action, user, message, **context):
     """Fallo inesperado: ERROR con la traza."""
     log_event(logging.ERROR, app, action, user, message, exc_info=True, **context)
+
+
+class RequestContextFilter(logging.Filter):
+    """Da el formato del proyecto a los errores 5xx que registra Django (`django.request`): quién, qué ruta, método y
+    estado. De la ruta se guarda el patrón (`s/<token>/view`), nunca la dirección real, porque lleva tokens."""
+
+    def filter(self, record):
+        request = getattr(record, "request", None)
+        status = getattr(record, "status_code", None)
+        if request is not None and status:
+            match = getattr(request, "resolver_match", None)
+            record.msg = "http :: error :: user=%s :: %s :: route=%s method=%s status=%s"
+            record.args = (
+                user_label(getattr(request, "user", None)),
+                "el servidor falló al responder",
+                getattr(match, "route", None) or "-",
+                request.method,
+                status,
+            )
+        return True

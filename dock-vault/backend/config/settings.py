@@ -256,8 +256,12 @@ ALLOW_ADMIN_PASSWORD_RESET = DEBUG and env.bool("ALLOW_ADMIN_PASSWORD_RESET", de
 # Registro de cuentas nuevas: solo si esta variable está en True (por defecto cerrado). Además, el administrador puede
 # pausarlo desde Ajustes sin tocar la configuración del servidor (`SiteSettings.signup_paused`).
 # Versión de los términos y la política de privacidad que se aceptan al registrarse (se sube al cambiarlos).
-STORAGE_PLAN_GB = env.int("STORAGE_PLAN_GB", default=10)  # lo que incluye el plan de almacenamiento (referencia en el panel)
-LEGAL_CONTACT_EMAIL = env("LEGAL_CONTACT_EMAIL", default="")  # contacto que se muestra en términos y privacidad
+STORAGE_PLAN_GB = env.int(
+    "STORAGE_PLAN_GB", default=10
+)  # lo que incluye el plan de almacenamiento (referencia en el panel)
+LEGAL_CONTACT_EMAIL = env(
+    "LEGAL_CONTACT_EMAIL", default=""
+)  # contacto que se muestra en términos y privacidad
 TERMS_VERSION = "2026-12-11"
 SIGNUP_MAX_PER_EMAIL = 3  # intentos de alta por hora con el mismo correo
 # Cloudflare Turnstile (anti-robots): con las dos claves vacías queda desactivado.
@@ -344,8 +348,20 @@ LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
     "formatters": {"console": {"format": "%(asctime)s %(levelname)s %(message)s"}},
+    "filters": {"request_context": {"()": "apps.core.logs.RequestContextFilter"}},
     "handlers": {"console": {"class": "logging.StreamHandler", "formatter": "console"}},
-    "loggers": {"docvault": {"handlers": ["console"], "level": "INFO", "propagate": True}},
+    "loggers": {
+        "docvault": {"handlers": ["console"], "level": "INFO", "propagate": True},
+        # Con DEBUG apagado Django no escribe en consola las excepciones sin controlar: aquí se registran siempre,
+        # con la traza, para poder saber dónde y cuándo falló algo.
+        "django.request": {
+            "handlers": ["console"],
+            "level": "ERROR",
+            "propagate": False,
+            "filters": ["request_context"],
+        },
+        "django.security": {"handlers": ["console"], "level": "WARNING", "propagate": False},
+    },
 }
 
 # ─── Miniaturas de Word/Excel con LibreOffice ─────────────────────────────────
