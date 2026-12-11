@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DocVault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 01:35-0500\n"
+"POT-Creation-Date: 2026-12-11 02:44-0500\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
 "Last-Translator: DocVault\n"
 "Language-Team: es\n"
@@ -15,17 +15,23 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: frontend/src/Pages/Auth/ForgotPassword.vue
+#, javascript-format
+msgid ""
+"If there is an account with that email, we have sent a link to choose a new "
+"password. It works once and expires in %s minutes."
+msgstr ""
+"Si existe una cuenta con ese correo, te enviamos un enlace para elegir una "
+"nueva contraseña. Funciona una sola vez y caduca en %s minutos."
+
+#: frontend/src/Pages/Auth/ForgotPassword.vue
+#, javascript-format
+msgid "The link works once and is valid for %s minutes."
+msgstr "El enlace funciona una sola vez y es válido por %s minutos."
+
+#: frontend/src/Pages/Auth/ForgotPassword.vue
 #: frontend/src/Pages/Auth/Login.vue
 msgid "Forgot your password?"
 msgstr "¿Olvidaste tu contraseña?"
-
-#: frontend/src/Pages/Auth/ForgotPassword.vue
-msgid ""
-"If there is an account with that email, we have sent a link to choose a new "
-"password. It works once and expires in 1 hour."
-msgstr ""
-"Si existe una cuenta con ese correo, te enviamos un enlace para elegir una "
-"nueva contraseña. Funciona una sola vez y caduca en 1 hora."
 
 #: frontend/src/Pages/Auth/ForgotPassword.vue
 msgid "Do not see it? Check your spam folder."

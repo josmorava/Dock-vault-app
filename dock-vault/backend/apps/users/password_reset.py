@@ -1,6 +1,6 @@
-"""Restablecer la contraseña por correo (spec 04 4.18).
+"""Restablecer la contraseña por correo.
 
-El enlace lleva un token de Django (`default_token_generator`): vale 1 hora (`PASSWORD_RESET_TIMEOUT`) y un solo
+El enlace lleva un token de Django (`default_token_generator`): vale 15 minutos (`PASSWORD_RESET_TIMEOUT`) y un solo
 uso, porque depende del hash de la contraseña y de la última entrada. La respuesta de «Olvidé mi contraseña» es
 siempre la misma exista o no la cuenta, para no revelar qué correos están registrados.
 """

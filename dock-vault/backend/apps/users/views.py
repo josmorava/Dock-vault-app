@@ -34,7 +34,7 @@ EMAIL, PASSWORD, SESSION, NEW_USER = "email_change.", "password_change.", "sessi
 
 
 def _settings(request):
-    """Vuelve a Ajustes en la misma pestaña (`?tab=`, spec 02 R14)."""
+    """Vuelve a Ajustes en la misma pestaña (`?tab=`)."""
     return redirect(back_to(request, reverse("settings"), same_page=True))
 
 
@@ -44,7 +44,7 @@ def _fail(request, route, errors, message=None):
 
 
 def _notify_pending(request, user):
-    """Aviso al entrar (spec 03 D11): «Tienes N avisos pendientes» si hay recordatorios o vencimientos."""
+    """Aviso al entrar: «Tienes N avisos pendientes» si hay recordatorios o vencimientos."""
     count = reminders.pending_count(user)
     if count:
         message = ngettext(
@@ -106,7 +106,7 @@ def logout_view(request):
     return redirect("login")
 
 
-# --- Restablecer la contraseña por correo (spec 04 4.18) -------------------------------------------
+# --- Restablecer la contraseña por correo -------------------------------------------
 
 
 @require_http_methods(["GET", "POST"])
@@ -118,7 +118,12 @@ def forgot_password(request):
         if request.user.is_authenticated:
             return redirect("documents:index")
         return render_inertia(
-            request, "Auth/ForgotPassword", {"sent": request.GET.get("sent") == "1"}
+            request,
+            "Auth/ForgotPassword",
+            {
+                "sent": request.GET.get("sent") == "1",
+                "expires_minutes": settings.PASSWORD_RESET_TIMEOUT // 60,
+            },
         )
 
     try:
@@ -212,10 +217,10 @@ def settings_page(request):
                 "id", "email", "name", "is_admin", "is_superuser"
             )
         ]
-    props["admin_password_reset"] = settings.ALLOW_ADMIN_PASSWORD_RESET  # temporal (spec 04 D8)
-    props["devices"] = devices.connected(request)  # Ajustes → Actividad (spec 04)
+    props["admin_password_reset"] = settings.ALLOW_ADMIN_PASSWORD_RESET  # temporal
+    props["devices"] = devices.connected(request)  # Ajustes → Actividad
     props["activity"] = activity.recent(request.user)
-    props["push"] = {  # Ajustes → Notificaciones (spec 03 D12)
+    props["push"] = {  # Ajustes → Notificaciones
         "public_key": settings.VAPID_PUBLIC_KEY if push.configured() else "",
         "devices": PushSubscription.objects.filter(owner=request.user).count(),
     }
@@ -335,7 +340,7 @@ def create_user(request):
 @require_POST
 @json_format_required
 def reset_user_password(request, pk):
-    """TEMPORAL (spec 04 D8): el admin pone una contraseña temporal a otra cuenta. Se apaga en producción con
+    """TEMPORAL: el admin pone una contraseña temporal a otra cuenta. Se apaga en producción con
     `ALLOW_ADMIN_PASSWORD_RESET` (por defecto solo con DEBUG). Cierra todas las sesiones de esa cuenta."""
     if not settings.ALLOW_ADMIN_PASSWORD_RESET or not (
         request.user.is_admin or request.user.is_superuser
@@ -378,7 +383,7 @@ def reset_user_password(request, pk):
     return _settings(request)
 
 
-# --- Dispositivos conectados (spec 04) -----------------------------------------------------------
+# --- Dispositivos conectados -----------------------------------------------------------
 
 
 @login_required
@@ -422,7 +427,7 @@ def sign_out_other_devices(request):
     return _settings(request)
 
 
-# --- Notificaciones push (spec 03 D12) ----------------------------------------------------------
+# --- Notificaciones push ----------------------------------------------------------
 
 
 def _push_body(request):

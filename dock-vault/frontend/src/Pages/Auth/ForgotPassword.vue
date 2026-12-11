@@ -1,15 +1,24 @@
 <script setup lang="ts">
 import { Link, useForm, usePage } from "@inertiajs/vue3";
+import { computed } from "vue";
 import AppButton from "../../Components/Ui/AppButton.vue";
 import AppInput from "../../Components/Ui/AppInput.vue";
 import AppLogo from "../../Components/Ui/AppLogo.vue";
 import Icon from "../../Components/Ui/Icon.vue";
 import AuthLayout from "../../Layouts/AuthLayout.vue";
+import { _, interpolate } from "../../gettext";
 import type { PageProps } from "../../types";
 import { email, required } from "../../utils/validation";
 
 // «Olvidé mi contraseña»: la respuesta es la misma exista o no la cuenta (no se revela qué correos están registrados).
-defineProps<{ sent: boolean }>();
+const props = defineProps<{ sent: boolean; expires_minutes: number }>();
+const sentMessage = computed(() =>
+  interpolate(
+    _("If there is an account with that email, we have sent a link to choose a new password. It works once and expires in %s minutes."),
+    [props.expires_minutes],
+  ),
+);
+const expiryNote = computed(() => interpolate(_("The link works once and is valid for %s minutes."), [props.expires_minutes]));
 const page = usePage<PageProps>();
 const form = useForm({ email: "" });
 
@@ -32,7 +41,7 @@ function submit() {
       <div v-if="sent" class="space-y-4" data-testid="forgot-sent" role="status">
         <div class="flex items-start gap-3 rounded-xl border-2 border-edge bg-sunken p-4">
           <Icon name="check" class="mt-0.5 shrink-0 text-ok" />
-          <p class="text-sm">{{ $_("If there is an account with that email, we have sent a link to choose a new password. It works once and expires in 1 hour.") }}</p>
+          <p class="text-sm">{{ sentMessage }}</p>
         </div>
         <p class="text-sm text-ink-2">{{ $_("Do not see it? Check your spam folder.") }}</p>
         <AppButton href="/login" block data-testid="forgot-back">{{ $_("Back to sign in") }}</AppButton>
@@ -40,6 +49,7 @@ function submit() {
 
       <form v-else class="space-y-4" novalidate @submit.prevent="submit">
         <p class="text-sm text-ink-2">{{ $_("Enter your email and we will send you a link to choose a new password.") }}</p>
+        <p class="text-sm text-ink-2" data-testid="forgot-expiry">{{ expiryNote }}</p>
         <AppInput v-model="form.email" type="email" :label="$_('Email')" autocomplete="email" :error="page.props.errors.email" :rules="[required(), email()]" required />
         <AppButton type="submit" variant="primary" block :disabled="form.processing" :loading="form.processing" data-testid="forgot-submit">{{ $_("Send link") }}</AppButton>
         <p class="text-center text-sm"><Link href="/login" class="font-medium text-ink-2 underline-offset-2 hover:text-ink hover:underline">{{ $_("Back to sign in") }}</Link></p>

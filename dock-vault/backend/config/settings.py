@@ -1,7 +1,6 @@
 """Configuración de DocVault.
 
-Valores sensibles y por entorno: variables de entorno / archivo `.env` (nunca versionado).
-Plantilla: `.env.example`. Detalle de decisiones: `.docs/02-TRD.md`.
+Valores sensibles y por entorno: variables de entorno (nunca versionadas). Detalle: `.docs/02-TRD.md`.
 """
 
 from datetime import timedelta
@@ -189,7 +188,7 @@ else:
     MEDIA_URL = "media/"
     MEDIA_ROOT = BASE_DIR / "mediafiles"
 
-# ─── Copias de seguridad (spec 04 · `make backup`) ───────────────────────────────────────
+# ─── Copias de seguridad (`make backup`) ───────────────────────────────────────
 # Sin bucket: se guardan en la carpeta `backups/` (solo sirve en la misma máquina). Con bucket: se suben a un
 # bucket de R2 DISTINTO al de los archivos, con las mismas claves de R2 (o con las BACKUP_* si son otras).
 BACKUP_BUCKET_NAME = env("BACKUP_BUCKET_NAME", default="")
@@ -240,7 +239,7 @@ CSRF_COOKIE_SAMESITE = "Lax"
 DEFAULT_SESSION_TIMEOUT_MINUTES = env.int("DEFAULT_SESSION_TIMEOUT_MINUTES", default=30)
 SESSION_ACTIVITY_UPDATE_SECONDS = 60  # como mucho una escritura por minuto
 
-# ─── Papelera, actividad y dispositivos (spec 04) ────────────────────────────────────────
+# ─── Papelera, actividad y dispositivos ────────────────────────────────────────
 TRASH_RETENTION_DAYS = (
     30  # lo borrado se elimina para siempre a los 30 días (`manage.py purge_trash`)
 )
@@ -249,12 +248,12 @@ USE_X_FORWARDED_FOR = env.bool(
     "USE_X_FORWARDED_FOR", default=False
 )  # solo detrás de un proxy de confianza
 # Botón «Contraseña temporal» del admin en Ajustes → Usuarios. TEMPORAL: en producción queda apagado
-# salvo que se active a propósito (ver spec 04 §16.3: ocultarlo antes de salir a producción).
+# salvo que se active a propósito (ocultarlo antes de salir a producción).
 ALLOW_ADMIN_PASSWORD_RESET = env.bool("ALLOW_ADMIN_PASSWORD_RESET", default=DEBUG)
 
 # ─── Correo (restablecer contraseña) ───────────────────────────────────────────────────
 # Con EMAIL_HOST (p. ej. smtp.resend.com) se envía por SMTP; sin él, el correo se imprime en la consola del servidor
-# (así se prueba en local sin enviar nada). Las credenciales van solo en el `.env`.
+# (así se prueba en local sin enviar nada). Las credenciales van solo en variables de entorno.
 EMAIL_HOST = env("EMAIL_HOST", default="")
 EMAIL_PORT = env.int("EMAIL_PORT", default=587)
 EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
@@ -271,7 +270,8 @@ SITE_URL = env("SITE_URL", default="").rstrip(
     "/"
 )  # base de los enlaces de los correos; vacío = el de la petición
 PASSWORD_RESET_TIMEOUT = (
-    3600  # el enlace del correo vale 1 hora (y un solo uso: al cambiar la contraseña deja de valer)
+    15
+    * 60  # el enlace del correo vale 15 minutos (y un solo uso: al cambiar la contraseña deja de valer)
 )
 PASSWORD_RESET_MAX_PER_EMAIL = 3  # solicitudes por hora para un mismo correo
 PASSWORD_RESET_MAX_PER_IP = 10  # y por IP
@@ -309,13 +309,13 @@ LOGGING = {
     "loggers": {"docvault": {"handlers": ["console"], "level": "INFO", "propagate": True}},
 }
 
-# ─── Miniaturas de Word/Excel con LibreOffice (spec 02 R16) ─────────────────────────────────
+# ─── Miniaturas de Word/Excel con LibreOffice ─────────────────────────────────
 # Si LibreOffice no está instalado (o esto es False) se usa la aproximación dibujada con Pillow.
 OFFICE_THUMBNAILS_WITH_LIBREOFFICE = env.bool("OFFICE_THUMBNAILS_WITH_LIBREOFFICE", default=True)
 
-# ─── Avisos: notificaciones push (Web Push con VAPID, spec 03 D12) ─────────────────────────
+# ─── Avisos: notificaciones push (Web Push con VAPID) ─────────────────────────
 # Sin las dos claves la app funciona igual, pero no envía avisos al teléfono ni muestra la opción en Ajustes.
-# Se generan una vez por entorno (ver `.env.example`); la privada nunca se imprime ni se versiona.
+# Se generan una vez por entorno; la privada nunca se imprime ni se versiona.
 VAPID_PUBLIC_KEY = env("VAPID_PUBLIC_KEY", default="")
 VAPID_PRIVATE_KEY = env("VAPID_PRIVATE_KEY", default="")
 VAPID_SUBJECT = env("VAPID_SUBJECT", default="mailto:admin@localhost")

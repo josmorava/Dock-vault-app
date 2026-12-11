@@ -1,8 +1,9 @@
-"""Restablecer la contraseña por correo (spec 04 4.18)."""
+"""Restablecer la contraseña por correo."""
 
 import re
 
 import pytest
+from django.conf import settings
 from django.core import mail
 from django.core.cache import cache
 from django.utils import timezone
@@ -244,3 +245,11 @@ def test_email_greeting_without_a_name(client_for, user):
     user.save(update_fields=["name"])
     ask(client_for(), user.email)
     assert mail.outbox[0].body.startswith("Hola,\n")
+
+
+def test_link_lifetime_is_short_and_shown_consistently(client_for, user, inertia_headers):
+    assert settings.PASSWORD_RESET_TIMEOUT == 15 * 60
+    page = client_for().get("/forgot-password", **inertia_headers).json()
+    assert page["props"]["expires_minutes"] == 15
+    ask(client_for(), user.email)
+    assert "15 minutos" in mail.outbox[0].body
