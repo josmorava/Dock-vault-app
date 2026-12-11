@@ -69,6 +69,38 @@ class SessionActivityMiddleware:
         return self.get_response(request)
 
 
+class EmailVerifiedMiddleware:
+    """Quien se registró y aún no confirmó su correo solo puede ver la página «Confirma tu correo» (y salir, o leer los
+    términos). Lo demás lo manda allí. Las cuentas anteriores o creadas por el administrador ya vienen confirmadas."""
+
+    ALLOWED = (
+        "/verify-email",
+        "/logout",
+        "/terms",
+        "/privacy",
+        "/security/",
+        "/i18n/",
+        "/sw.js",
+        "/manifest.webmanifest",
+        "/favicon.ico",
+        "/offline",
+        "/s/",
+    )
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        user = request.user
+        if (
+            user.is_authenticated
+            and not user.email_verified
+            and not request.path.startswith(self.ALLOWED)
+        ):
+            return redirect("verify_email")
+        return self.get_response(request)
+
+
 class LoginNextMiddleware:
     """`login_required` manda a `/login?next=<URL de la petición>` sea cual sea el método. Si lo que caducó fue una
     **acción** (POST/PUT/DELETE: favorito, reemplazar archivo, eliminar…), esa URL solo acepta ese método y, al volver a
@@ -141,6 +173,12 @@ class BrandedNotFoundMiddleware:
         return response
 
 
+def _pinned(user):
+    from apps.documents.serializers import pinned_shortcuts
+
+    return pinned_shortcuts(user)
+
+
 class SharedPropsMiddleware:
     """Props que ve TODA página de Inertia: idioma activo, idiomas disponibles y usuario."""
 
@@ -167,5 +205,7 @@ class SharedPropsMiddleware:
             },
             # número de avisos pendientes (campana); se calcula solo si la respuesta es una página de Inertia
             reminders_count=(lambda: reminders.pending_count(user)) if user.is_authenticated else 0,
+            # atajos fijados en el menú lateral (categorías y etiquetas)
+            pinned=(lambda: _pinned(user)) if user.is_authenticated else [],
         )
         return self.get_response(request)

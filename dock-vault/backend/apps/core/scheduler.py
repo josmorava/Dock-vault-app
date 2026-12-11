@@ -7,6 +7,7 @@ siguiente hora.
 
 Tareas:
 - `send_reminders`: avisos push pendientes, cada 15 minutos.
+- `send_expiry_emails`: correo con lo que vence o ya venció, cada día a las 08:00.
 - `purge_trash`: vacía la papelera de más de 30 días y la actividad vieja, cada día a las 03:00.
 - `backup_db --files`: copia de la base y de los archivos al bucket de respaldo, cada día a las 03:30
   (solo si hay `BACKUP_BUCKET_NAME`).
@@ -47,6 +48,7 @@ class Job:
 def jobs() -> list[Job]:
     items = [
         Job("reminders", "send_reminders", every=timedelta(minutes=15)),
+        Job("expiry_emails", "send_expiry_emails", at=time(8, 0)),
         Job("purge", "purge_trash", at=time(3, 0)),
     ]
     if settings.BACKUP_BUCKET_NAME:

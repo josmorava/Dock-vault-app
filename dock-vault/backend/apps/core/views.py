@@ -8,6 +8,7 @@ from django.template.loader import render_to_string
 from django.templatetags.static import static
 from django.urls import reverse
 from django.utils import timezone, translation
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 from django.views.decorators.http import (
     require_GET,
@@ -134,22 +135,39 @@ def locked(request):
     return render_inertia(request, "Errors/Locked")
 
 
+def _return_path(request, requested):
+    """A dónde volver tras cambiar el idioma: la página donde se estaba (`next`, solo del propio sitio) o, si no, la
+    anterior. Algunas páginas (los enlaces compartidos) no envían «referer», y sin `next` se acababa en el inicio."""
+    if (
+        isinstance(requested, str)
+        and requested.startswith("/")
+        and not requested.startswith("//")
+        and url_has_allowed_host_and_scheme(
+            requested, allowed_hosts={request.get_host()}, require_https=request.is_secure()
+        )
+    ):
+        return requested
+    return request.META.get("HTTP_REFERER") or "/"
+
+
 @require_POST
 @json_format_required
 def set_language(request):
     """Cambia el idioma: cookie `user_language` y, si hay sesión, el perfil. Recarga la página completa."""
     try:
-        code = json.loads(request.body or b"{}").get("language")
+        body = json.loads(request.body or b"{}")
     except json.JSONDecodeError:
-        code = None
+        body = {}
+    code = body.get("language") if isinstance(body, dict) else None
+    back = _return_path(request, body.get("next") if isinstance(body, dict) else None)
     if code not in dict(settings.LANGUAGES):
-        return redirect(request.META.get("HTTP_REFERER") or "/")
+        return redirect(back)
     if request.user.is_authenticated:
         request.user.language = code
         request.user.save(update_fields=["language"])
     translation.activate(code)
     # 409 + X-Inertia-Location: el navegador recarga la página completa (así el catálogo JS cambia de idioma)
-    response = location(request.META.get("HTTP_REFERER") or "/")
+    response = location(back)
     response.set_cookie(
         settings.LANGUAGE_COOKIE_NAME,
         code,

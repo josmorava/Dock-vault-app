@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DocVault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 13:05-0500\n"
+"POT-Creation-Date: 2026-12-11 12:46-0500\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
 "Last-Translator: DocVault\n"
 "Language-Team: es\n"
@@ -17,6 +17,72 @@ msgstr ""
 #: decorators.py
 msgid "A valid JSON body is required."
 msgstr "Se requiere un cuerpo JSON válido."
+
+#: expiry_emails.py
+#, python-format
+msgid "Expired %(count)s day ago (%(date)s)"
+msgid_plural "Expired %(count)s days ago (%(date)s)"
+msgstr[0] "Venció hace %(count)s día (%(date)s)"
+msgstr[1] "Venció hace %(count)s días (%(date)s)"
+
+#: expiry_emails.py
+#, python-format
+msgid "Expires today (%(date)s)"
+msgstr "Vence hoy (%(date)s)"
+
+#: expiry_emails.py
+#, python-format
+msgid "Expires in %(count)s day (%(date)s)"
+msgid_plural "Expires in %(count)s days (%(date)s)"
+msgstr[0] "Vence en %(count)s día (%(date)s)"
+msgstr[1] "Vence en %(count)s días (%(date)s)"
+
+#: expiry_emails.py
+#| msgid "Notes"
+msgid "Note"
+msgstr "Nota"
+
+#: expiry_emails.py
+#| msgid "Documents"
+msgid "Document"
+msgstr "Documento"
+
+#: expiry_emails.py
+#, python-format
+msgid "%(count)s expiration needs your attention"
+msgid_plural "%(count)s expirations need your attention"
+msgstr[0] "%(count)s vencimiento necesita tu atención"
+msgstr[1] "%(count)s vencimientos necesitan tu atención"
+
+#: expiry_emails.py
+msgid "These documents and notes are about to expire or have already expired:"
+msgstr "Estos documentos y notas están por vencer o ya vencieron:"
+
+#: expiry_emails.py
+msgid "You can turn these emails off in Settings → Notifications."
+msgstr "Puedes desactivar estos correos en Ajustes → Notificaciones."
+
+#: expiry_emails.py
+#, python-format
+msgid "And %(count)s more. You will see all of them in DocVault."
+msgstr "Y %(count)s más. Los verás todos en DocVault."
+
+#: expiry_emails.py
+#| msgid "Expiring soon"
+msgid "Expiration notice"
+msgstr "Aviso de vencimientos"
+
+#: expiry_emails.py
+msgid "Open my notices"
+msgstr "Abrir mis avisos"
+
+#: expiry_emails.py
+msgid ""
+"You received this email because of the expiration dates in your DocVault "
+"account."
+msgstr ""
+"Recibiste este correo por las fechas de vencimiento de tu cuenta de "
+"DocVault."
 
 #: middleware.py
 msgid "Your session expired. Please sign in again."

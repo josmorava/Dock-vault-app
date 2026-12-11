@@ -1,7 +1,7 @@
 from django.core.management.base import BaseCommand
 
 from apps.core import trash
-from apps.users import activity
+from apps.users import accounts, activity
 
 
 class Command(BaseCommand):
@@ -13,6 +13,9 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         items = trash.purge_expired()
         entries = activity.purge_old()
+        deleted = accounts.delete_due()
+        unverified = accounts.purge_unverified()
         self.stdout.write(
-            f"Papelera: {items} eliminados para siempre · actividad: {entries} entradas antiguas borradas"
+            f"Papelera: {items} eliminados para siempre · actividad: {entries} entradas antiguas borradas · "
+            f"cuentas: {deleted} eliminadas, {unverified} sin confirmar borradas"
         )

@@ -32,10 +32,10 @@ def test_daily_job_waits_for_todays_hour_or_tomorrows():
 
 def test_jobs_list_includes_backup_only_with_a_backup_bucket(settings):
     settings.BACKUP_BUCKET_NAME = ""
-    assert [j.name for j in scheduler.jobs()] == ["reminders", "purge"]
+    assert [j.name for j in scheduler.jobs()] == ["reminders", "expiry_emails", "purge"]
     settings.BACKUP_BUCKET_NAME = "bucket"
     jobs = scheduler.jobs()
-    assert [j.name for j in jobs] == ["reminders", "purge", "backup"]
+    assert [j.name for j in jobs] == ["reminders", "expiry_emails", "purge", "backup"]
     assert jobs[-1].args == ("--files",)
 
 

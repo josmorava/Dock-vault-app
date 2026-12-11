@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DocVault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 13:46-0500\n"
+"POT-Creation-Date: 2026-12-11 12:46-0500\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
 "Last-Translator: DocVault\n"
 "Language-Team: es\n"
@@ -14,6 +14,22 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: frontend/src/Components/Admin/ActivityRow.vue
+#: frontend/src/Pages/Admin/Activity.vue
+msgid "OK"
+msgstr "Correcta"
+
+#: frontend/src/Components/Admin/ActivityRow.vue
+#: frontend/src/Pages/Admin/Activity.vue
+msgid "Failed"
+msgstr "Fallida"
+
+#: frontend/src/Components/Admin/ActivityRow.vue
+#: frontend/src/Components/Ui/CommandPalette.vue
+#: frontend/src/Pages/Admin/Activity.vue
+msgid "Security"
+msgstr "Seguridad"
+
 #: frontend/src/Components/FlashMessage.vue
 msgid "Undo"
 msgstr "Deshacer"
@@ -22,6 +38,60 @@ msgstr "Deshacer"
 #: frontend/src/Components/Ui/AppModal.vue
 msgid "Close"
 msgstr "Cerrar"
+
+#: frontend/src/Components/Home/IntroSteps.vue
+msgid "Upload your first document"
+msgstr "Sube tu primer documento"
+
+#: frontend/src/Components/Home/IntroSteps.vue
+msgid ""
+"A photo or PDF of your ID, passport or any paper you want to keep safe."
+msgstr ""
+"Una foto o PDF de tu cédula, pasaporte o cualquier papel que quieras tener a"
+" salvo."
+
+#: frontend/src/Components/Home/IntroSteps.vue
+#: frontend/src/Components/Ui/CommandPalette.vue
+#: frontend/src/Pages/Home/Index.vue
+msgid "Upload document"
+msgstr "Subir documento"
+
+#: frontend/src/Components/Home/IntroSteps.vue
+msgid "Organize it"
+msgstr "Organízalo"
+
+#: frontend/src/Components/Home/IntroSteps.vue
+msgid "Pick a category and add tags so you can find it in seconds."
+msgstr "Elige una categoría y añade etiquetas para encontrarlo en segundos."
+
+#: frontend/src/Components/Home/IntroSteps.vue
+msgid "Set up categories"
+msgstr "Configurar categorías"
+
+#: frontend/src/Components/Home/IntroSteps.vue
+msgid "Never miss an expiration"
+msgstr "Que no se te pase un vencimiento"
+
+#: frontend/src/Components/Home/IntroSteps.vue
+msgid "Add the expiration date and DocVault warns you before it is too late."
+msgstr ""
+"Añade la fecha de vencimiento y DocVault te avisa antes de que sea tarde."
+
+#: frontend/src/Components/Home/IntroSteps.vue
+msgid "Set up reminders"
+msgstr "Configurar avisos"
+
+#: frontend/src/Components/Home/IntroSteps.vue
+msgid "Welcome to DocVault"
+msgstr "Te damos la bienvenida a DocVault"
+
+#: frontend/src/Components/Home/IntroSteps.vue
+msgid "Three steps to get started."
+msgstr "Tres pasos para empezar."
+
+#: frontend/src/Components/Home/IntroSteps.vue
+msgid "Hide this guide"
+msgstr "Ocultar esta guía"
 
 #: frontend/src/Components/LanguageSwitcher.vue
 msgid "Language"
@@ -59,7 +129,7 @@ msgid "Last active %(when)s"
 msgstr "Última actividad: %(when)s"
 
 #: frontend/src/Components/Settings/ActivityTab.vue
-#: frontend/src/Layouts/AppLayout.vue
+#: frontend/src/Layouts/AppLayout.vue frontend/src/Pages/Admin/Index.vue
 msgid "Sign out"
 msgstr "Cerrar sesión"
 
@@ -80,6 +150,7 @@ msgstr ""
 "borran."
 
 #: frontend/src/Components/Settings/ActivityTab.vue
+#: frontend/src/Pages/Admin/Index.vue
 msgid "Nothing yet."
 msgstr "Todavía nada."
 
@@ -111,6 +182,70 @@ msgstr[1] ""
 #: frontend/src/Components/Settings/ActivityTab.vue
 msgid "Sign out all"
 msgstr "Cerrar todas"
+
+#: frontend/src/Components/Settings/DataTab.vue
+msgid "Download your data"
+msgstr "Descarga tus datos"
+
+#: frontend/src/Components/Settings/DataTab.vue
+msgid ""
+"A .zip with your documents (in one folder per category), your notes, and a "
+"data file with everything else. Items in the trash are not included. You can"
+" download one copy per hour."
+msgstr ""
+"Un .zip con tus documentos (en una carpeta por categoría), tus notas y un "
+"archivo de datos con todo lo demás. Lo que está en la papelera no se "
+"incluye. Puedes descargar una copia por hora."
+
+#: frontend/src/Components/Settings/DataTab.vue
+msgid "Download everything"
+msgstr "Descargar todo"
+
+#: frontend/src/Components/Settings/DataTab.vue
+msgid "Delete account"
+msgstr "Eliminar cuenta"
+
+#: frontend/src/Components/Settings/DataTab.vue
+msgid ""
+"Your account and everything in it will be deleted for good in %(days)s days."
+" During that time your account is paused; if you sign in again, the deletion"
+" is cancelled."
+msgstr ""
+"Tu cuenta y todo lo que contiene se eliminarán para siempre dentro de "
+"%(days)s días. Mientras tanto la cuenta queda en pausa; si inicias sesión de"
+" nuevo, la eliminación se cancela."
+
+#: frontend/src/Components/Settings/DataTab.vue
+msgid "Download your data first if you want to keep a copy."
+msgstr "Descarga tus datos antes si quieres conservar una copia."
+
+#: frontend/src/Components/Settings/DataTab.vue
+msgid "Delete my account"
+msgstr "Eliminar mi cuenta"
+
+#: frontend/src/Components/Settings/DataTab.vue
+msgid "Delete your account?"
+msgstr "¿Eliminar tu cuenta?"
+
+#: frontend/src/Components/Settings/DataTab.vue
+msgid ""
+"We will sign you out everywhere and delete everything in %(days)s days. Type"
+" your password to confirm."
+msgstr ""
+"Cerraremos tu sesión en todas partes y borraremos todo dentro de %(days)s "
+"días. Escribe tu contraseña para confirmar."
+
+#: frontend/src/Components/Settings/DataTab.vue
+#: frontend/src/Pages/Share/Show.vue
+msgid "Password"
+msgstr "Contraseña"
+
+#: frontend/src/Components/Settings/DataTab.vue
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+#: frontend/src/Components/Ui/ConfirmDialog.vue
+#: frontend/src/Components/Ui/SelectionBar.vue
+msgid "Cancel"
+msgstr "Cancelar"
 
 #: frontend/src/Components/Settings/InstallAppCard.vue
 msgid "Install the app"
@@ -205,6 +340,7 @@ msgid "Off for this device."
 msgstr "Desactivadas en este dispositivo."
 
 #: frontend/src/Components/Settings/NotificationsTab.vue
+#: frontend/src/Components/Settings/TwoFactorCard.vue
 msgid "Turn on"
 msgstr "Activar"
 
@@ -213,12 +349,174 @@ msgid "Send a test"
 msgstr "Enviar una prueba"
 
 #: frontend/src/Components/Settings/NotificationsTab.vue
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+#: frontend/src/Pages/Admin/Index.vue
 msgid "Turn off"
 msgstr "Desactivar"
 
 #: frontend/src/Components/Settings/NotificationsTab.vue
 msgid "Notifications could not be turned on."
 msgstr "No se pudieron activar las notificaciones."
+
+#: frontend/src/Components/Settings/NotificationsTab.vue
+#| msgid "Expiring soon"
+msgid "Expiration emails"
+msgstr "Correos de vencimientos"
+
+#: frontend/src/Components/Settings/NotificationsTab.vue
+msgid ""
+"Get one email a day when a document or note is 30 days from expiring, a week"
+" from expiring, or has expired. The same notice is always in the bell."
+msgstr ""
+"Recibe un correo al día cuando un documento o una nota esté a 30 días de "
+"vencer, a una semana de vencer o ya haya vencido. El mismo aviso siempre "
+"está en la campana."
+
+#: frontend/src/Components/Settings/SecurityExtras.vue
+msgid "Confirm your new email"
+msgstr "Confirma tu nuevo correo"
+
+#: frontend/src/Components/Settings/SecurityExtras.vue
+msgid ""
+"We sent a link to %(email)s. Until you open it you keep signing in with your"
+" current email."
+msgstr ""
+"Enviamos un enlace a %(email)s. Hasta que lo abras sigues entrando con tu "
+"correo actual."
+
+#: frontend/src/Components/Settings/SecurityExtras.vue
+msgid "Cancel the change"
+msgstr "Cancelar el cambio"
+
+#: frontend/src/Components/Settings/SecurityExtras.vue
+msgid "New device alerts"
+msgstr "Avisos de dispositivo nuevo"
+
+#: frontend/src/Components/Settings/SecurityExtras.vue
+msgid ""
+"Get an email when your account is opened on a browser we have not seen "
+"before, with a button to secure it if it was not you."
+msgstr ""
+"Recibe un correo cuando tu cuenta se abra en un navegador que no conocemos, "
+"con un botón para protegerla si no fuiste tú."
+
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+msgid "Recovery codes"
+msgstr "Códigos de respaldo"
+
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+msgid "Two-step verification"
+msgstr "Verificación en dos pasos"
+
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+msgid ""
+"Besides your password, sign-in asks for a 6-digit code from an app like "
+"Google Authenticator, Authy or 1Password. If someone learns your password, "
+"they still cannot get in."
+msgstr ""
+"Además de la contraseña, al entrar se pide un código de 6 dígitos de una app"
+" como Google Authenticator, Authy o 1Password. Si alguien descubre tu "
+"contraseña, aun así no puede entrar."
+
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+msgid "Save your recovery codes"
+msgstr "Guarda tus códigos de respaldo"
+
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+msgid ""
+"Each code works once and lets you sign in if you lose your phone. They are "
+"shown only now: keep them somewhere safe, not in this account."
+msgstr ""
+"Cada código sirve una vez y te deja entrar si pierdes el teléfono. Solo se "
+"muestran ahora: guárdalos en un lugar seguro, no dentro de esta cuenta."
+
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+msgid "Copied"
+msgstr "Copiado"
+
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+msgid "Copy"
+msgstr "Copiar"
+
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+#: frontend/src/Pages/Share/Show.vue
+msgid "Download"
+msgstr "Descargar"
+
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+msgid "I saved them"
+msgstr "Ya los guardé"
+
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+msgid "Open your authenticator app and scan this image."
+msgstr "Abre tu app de autenticación y escanea esta imagen."
+
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+msgid "Enter the 6-digit code it shows."
+msgstr "Escribe el código de 6 dígitos que te muestra."
+
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+msgid "QR code to add DocVault to your authenticator app"
+msgstr "Código QR para añadir DocVault a tu app de autenticación"
+
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+msgid "Cannot scan it? Type this key instead:"
+msgstr "¿No puedes escanearlo? Escribe esta clave:"
+
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+msgid "Code"
+msgstr "Código"
+
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+msgid "It is off."
+msgstr "Está desactivada."
+
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+msgid "Set up"
+msgstr "Configurar"
+
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+msgid "On"
+msgstr "Activada"
+
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+msgid "Since %(date)s"
+msgstr "Desde el %(date)s"
+
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+msgid "Recovery codes left: %(count)s"
+msgstr "Códigos de respaldo que quedan: %(count)s"
+
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+msgid "Create new ones soon."
+msgstr "Crea nuevos pronto."
+
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+msgid ""
+"The old codes will stop working. Enter your password to create 8 new ones."
+msgstr ""
+"Los códigos anteriores dejarán de valer. Escribe tu contraseña para crear 8 "
+"nuevos."
+
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+msgid "Current password"
+msgstr "Contraseña actual"
+
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+msgid "Create new codes"
+msgstr "Crear códigos nuevos"
+
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+msgid ""
+"To turn it off, enter your password and a code from the app (or a recovery "
+"code)."
+msgstr ""
+"Para desactivarla, escribe tu contraseña y un código de la app (o uno de "
+"respaldo)."
+
+#: frontend/src/Components/Settings/TwoFactorCard.vue
+msgid "New recovery codes"
+msgstr "Códigos de respaldo nuevos"
 
 #: frontend/src/Components/ThemeToggle.vue
 msgid "Theme: dark"
@@ -227,6 +525,11 @@ msgstr "Tema: oscuro"
 #: frontend/src/Components/ThemeToggle.vue
 msgid "Theme: light"
 msgstr "Tema: claro"
+
+#: frontend/src/Components/Ui/AppCheckbox.vue
+#: frontend/src/Components/Ui/AppInput.vue frontend/src/utils/validation.ts
+msgid "This field is required."
+msgstr "Este campo es obligatorio."
 
 #: frontend/src/Components/Ui/AppChip.vue
 msgid "Remove"
@@ -240,9 +543,29 @@ msgstr "Ocultar contraseña"
 msgid "Show password"
 msgstr "Mostrar contraseña"
 
+#: frontend/src/Components/Ui/AppPager.vue
+msgid "Pagination"
+msgstr "Paginación"
+
+#: frontend/src/Components/Ui/AppPager.vue
+msgid "Previous page"
+msgstr "Página anterior"
+
+#: frontend/src/Components/Ui/AppPager.vue
+msgid "Page %(page)s of %(pages)s"
+msgstr "Página %(page)s de %(pages)s"
+
+#: frontend/src/Components/Ui/AppPager.vue
+msgid "Next page"
+msgstr "Página siguiente"
+
 #: frontend/src/Components/Ui/BackLink.vue frontend/src/Pages/Errors/Error.vue
 msgid "Back to Documents"
 msgstr "Volver a Documentos"
+
+#: frontend/src/Components/Ui/Breadcrumbs.vue
+msgid "Breadcrumb"
+msgstr "Ruta de navegación"
 
 #: frontend/src/Components/Ui/ChipScroller.vue
 msgid "Scroll left"
@@ -257,10 +580,106 @@ msgstr "Desplazar a la derecha"
 msgid "Color %s"
 msgstr "Color %s"
 
-#: frontend/src/Components/Ui/ConfirmDialog.vue
-#: frontend/src/Components/Ui/SelectionBar.vue
-msgid "Cancel"
-msgstr "Cancelar"
+#: frontend/src/Components/Ui/CommandPalette.vue
+#: frontend/src/Layouts/AppLayout.vue frontend/src/Pages/Admin/Index.vue
+msgid "Documents"
+msgstr "Documentos"
+
+#: frontend/src/Components/Ui/CommandPalette.vue
+msgid "Go to"
+msgstr "Ir a"
+
+#: frontend/src/Components/Ui/CommandPalette.vue
+#: frontend/src/Layouts/AppLayout.vue frontend/src/Pages/Admin/Index.vue
+msgid "Notes"
+msgstr "Notas"
+
+#: frontend/src/Components/Ui/CommandPalette.vue
+#: frontend/src/Layouts/AppLayout.vue frontend/src/Pages/Trash/Index.vue
+msgid "Trash"
+msgstr "Papelera"
+
+#: frontend/src/Components/Ui/CommandPalette.vue
+#: frontend/src/Pages/Reminders/Index.vue
+msgid "Reminders"
+msgstr "Recordatorios"
+
+#: frontend/src/Components/Ui/CommandPalette.vue
+#: frontend/src/Layouts/AppLayout.vue
+msgid "Settings"
+msgstr "Ajustes"
+
+#: frontend/src/Components/Ui/CommandPalette.vue
+msgid "Your data"
+msgstr "Tus datos"
+
+#: frontend/src/Components/Ui/CommandPalette.vue
+msgid "Appearance"
+msgstr "Apariencia"
+
+#: frontend/src/Components/Ui/CommandPalette.vue
+#: frontend/src/Pages/Admin/Activity.vue
+msgid "Action"
+msgstr "Acción"
+
+#: frontend/src/Components/Ui/CommandPalette.vue
+#: frontend/src/Components/Ui/ShortcutsHelp.vue
+#: frontend/src/Pages/Home/Index.vue
+msgid "New note"
+msgstr "Nueva nota"
+
+#: frontend/src/Components/Ui/CommandPalette.vue
+msgid "Favorites"
+msgstr "Favoritos"
+
+#: frontend/src/Components/Ui/CommandPalette.vue
+msgid "Filter"
+msgstr "Filtro"
+
+#: frontend/src/Components/Ui/CommandPalette.vue
+#: frontend/src/Pages/Home/Index.vue frontend/src/Pages/Reminders/Index.vue
+msgid "Expiring soon"
+msgstr "Por vencer"
+
+#: frontend/src/Components/Ui/CommandPalette.vue
+#: frontend/src/Layouts/AppLayout.vue
+msgid "Home"
+msgstr "Inicio"
+
+#: frontend/src/Components/Ui/CommandPalette.vue
+#: frontend/src/Layouts/AppLayout.vue frontend/src/Pages/Admin/Index.vue
+msgid "Administration"
+msgstr "Administración"
+
+#: frontend/src/Components/Ui/CommandPalette.vue
+msgid "Search documents for “%(text)s”"
+msgstr "Buscar “%(text)s” en documentos"
+
+#: frontend/src/Components/Ui/CommandPalette.vue
+#: frontend/src/Components/Ui/ShortcutsHelp.vue
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Search"
+msgstr "Buscar"
+
+#: frontend/src/Components/Ui/CommandPalette.vue
+msgid "Search notes for “%(text)s”"
+msgstr "Buscar “%(text)s” en notas"
+
+#: frontend/src/Components/Ui/CommandPalette.vue
+msgid "Go to…"
+msgstr "Ir a…"
+
+#: frontend/src/Components/Ui/CommandPalette.vue
+msgid "Type a section or a search"
+msgstr "Escribe una sección o una búsqueda"
+
+#: frontend/src/Components/Ui/CommandPalette.vue
+msgid "Nothing matches."
+msgstr "Nada coincide."
+
+#: frontend/src/Components/Ui/CommandPalette.vue
+msgid "↑ ↓ to move · Enter to open · Esc to close"
+msgstr "↑ ↓ para moverte · Enter para abrir · Esc para cerrar"
 
 #: frontend/src/Components/Ui/DatePicker.vue
 msgid "Choose a date"
@@ -290,7 +709,12 @@ msgstr "Cambios sin guardar"
 msgid "Saved"
 msgstr "Guardado"
 
+#: frontend/src/Components/Ui/HoneypotField.vue
+msgid "Leave this field empty"
+msgstr "Deja este campo vacío"
+
 #: frontend/src/Components/Ui/ListSkeleton.vue
+#: frontend/src/Components/Ui/PageSkeleton.vue
 msgid "Loading…"
 msgstr "Cargando…"
 
@@ -319,6 +743,39 @@ msgstr "Quitar selección"
 msgid "Select all"
 msgstr "Seleccionar todos"
 
+#: frontend/src/Components/Ui/ShortcutsHelp.vue
+msgid "Open the command palette"
+msgstr "Abrir la paleta de comandos"
+
+#: frontend/src/Components/Ui/ShortcutsHelp.vue
+msgid "Upload a document"
+msgstr "Subir un documento"
+
+#: frontend/src/Components/Ui/ShortcutsHelp.vue
+msgid "Quick preview of the document in focus"
+msgstr "Vista rápida del documento seleccionado"
+
+#: frontend/src/Components/Ui/ShortcutsHelp.vue
+msgid "Previous or next document in the quick preview"
+msgstr "Documento anterior o siguiente en la vista rápida"
+
+#: frontend/src/Components/Ui/ShortcutsHelp.vue
+msgid "Show this list"
+msgstr "Mostrar esta lista"
+
+#: frontend/src/Components/Ui/ShortcutsHelp.vue
+msgid "Close a window"
+msgstr "Cerrar una ventana"
+
+#: frontend/src/Components/Ui/ShortcutsHelp.vue
+msgid "Keyboard shortcuts"
+msgstr "Atajos de teclado"
+
+#: frontend/src/Components/Ui/ShortcutsHelp.vue
+msgid "Single keys only work when you are not typing in a field."
+msgstr ""
+"Las teclas sueltas solo funcionan cuando no estás escribiendo en un campo."
+
 #: frontend/src/Components/Ui/UploadProgress.vue
 msgid "Processing…"
 msgstr "Procesando…"
@@ -331,21 +788,348 @@ msgstr "Subiendo… %s%"
 msgid "Cancel upload"
 msgstr "Cancelar subida"
 
-#: frontend/src/Layouts/AppLayout.vue
-msgid "Documents"
-msgstr "Documentos"
+#: frontend/src/Layouts/AppLayout.vue frontend/src/Pages/Admin/Index.vue
+msgid "Admin"
+msgstr "Admin"
 
 #: frontend/src/Layouts/AppLayout.vue
-msgid "Notes"
-msgstr "Notas"
-
-#: frontend/src/Layouts/AppLayout.vue frontend/src/Pages/Trash/Index.vue
-msgid "Trash"
-msgstr "Papelera"
+msgid "Main menu"
+msgstr "Menú principal"
 
 #: frontend/src/Layouts/AppLayout.vue
-msgid "Settings"
-msgstr "Ajustes"
+msgid "Shortcuts"
+msgstr "Atajos"
+
+#: frontend/src/Layouts/AppLayout.vue
+msgid "Expand menu"
+msgstr "Expandir el menú"
+
+#: frontend/src/Layouts/AppLayout.vue
+msgid "Collapse menu"
+msgstr "Reducir el menú"
+
+#: frontend/src/Pages/Admin/Activity.vue
+msgid "All accounts"
+msgstr "Todas las cuentas"
+
+#: frontend/src/Pages/Admin/Activity.vue
+msgid "All actions"
+msgstr "Todas las acciones"
+
+#: frontend/src/Pages/Admin/Activity.vue
+msgid "Any status"
+msgstr "Cualquier estado"
+
+#: frontend/src/Pages/Admin/Activity.vue
+msgid "Back to Administration"
+msgstr "Volver a Administración"
+
+#: frontend/src/Pages/Admin/Activity.vue
+msgid "Activity of all accounts"
+msgstr "Actividad de todas las cuentas"
+
+#: frontend/src/Pages/Admin/Activity.vue
+msgid ""
+"Shows who did what and when. For privacy it never shows the title of a "
+"document or note, only its type. Entries older than 180 days are removed."
+msgstr ""
+"Muestra quién hizo qué y cuándo. Por privacidad nunca muestra el título de "
+"un documento o nota, solo su tipo. Los registros de más de 180 días se "
+"eliminan."
+
+#: frontend/src/Pages/Admin/Activity.vue
+msgid "Account"
+msgstr "Cuenta"
+
+#: frontend/src/Pages/Admin/Activity.vue
+msgid "Status"
+msgstr "Estado"
+
+#: frontend/src/Pages/Admin/Activity.vue
+msgid "From"
+msgstr "Desde"
+
+#: frontend/src/Pages/Admin/Activity.vue
+msgid "To"
+msgstr "Hasta"
+
+#: frontend/src/Pages/Admin/Activity.vue
+msgid "Search name, email or IP"
+msgstr "Buscar nombre, correo o IP"
+
+#: frontend/src/Pages/Admin/Activity.vue
+msgid "Apply"
+msgstr "Aplicar"
+
+#: frontend/src/Pages/Admin/Activity.vue
+msgid "Clear filters"
+msgstr "Quitar filtros"
+
+#: frontend/src/Pages/Admin/Activity.vue
+msgid "Export CSV"
+msgstr "Exportar CSV"
+
+#: frontend/src/Pages/Admin/Activity.vue
+msgid "entries"
+msgstr "registros"
+
+#: frontend/src/Pages/Admin/Activity.vue
+msgid "No activity matches these filters."
+msgstr "Ninguna actividad coincide con estos filtros."
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Accounts"
+msgstr "Cuentas"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Active (30 days)"
+msgstr "Activas (30 días)"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Online now"
+msgstr "En línea ahora"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "New (7 days)"
+msgstr "Nuevas (7 días)"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Failed sign-ins (24 h)"
+msgstr "Entradas fallidas (24 h)"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "“It was not me” reports (30 days)"
+msgstr "Avisos «no fui yo» (30 días)"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Email not confirmed"
+msgstr "Correo sin confirmar"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Suspended"
+msgstr "Suspendidas"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Pending deletion"
+msgstr "Eliminación pendiente"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Active share links"
+msgstr "Enlaces compartidos activos"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Suspend account"
+msgstr "Suspender cuenta"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Reactivate account"
+msgstr "Reactivar cuenta"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Sign out of all devices"
+msgstr "Cerrar sesión en todos los dispositivos"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Turn off two-step verification"
+msgstr "Desactivar la verificación en dos pasos"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Remove administrator role"
+msgstr "Quitar el rol de administrador"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Make administrator"
+msgstr "Hacer administrador"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Cancel deletion"
+msgstr "Cancelar eliminación"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Schedule deletion"
+msgstr "Programar eliminación"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Suspend this account?"
+msgstr "¿Suspender esta cuenta?"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Reactivate this account?"
+msgstr "¿Reactivar esta cuenta?"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Sign out of all devices?"
+msgstr "¿Cerrar sesión en todos los dispositivos?"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Turn off two-step verification?"
+msgstr "¿Desactivar la verificación en dos pasos?"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Make administrator?"
+msgstr "¿Hacer administrador?"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Remove administrator role?"
+msgstr "¿Quitar el rol de administrador?"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Schedule the deletion?"
+msgstr "¿Programar la eliminación?"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Cancel the deletion?"
+msgstr "¿Cancelar la eliminación?"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Suspend"
+msgstr "Suspender"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Reactivate"
+msgstr "Reactivar"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Remove role"
+msgstr "Quitar rol"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid ""
+"%(email)s will be signed out and will not be able to sign in until you "
+"reactivate the account."
+msgstr ""
+"%(email)s cerrará sesión y no podrá entrar hasta que reactives la cuenta."
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "%(email)s will be able to sign in again."
+msgstr "%(email)s podrá volver a entrar."
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "%(email)s will have to sign in again on every device."
+msgstr "%(email)s tendrá que volver a entrar en cada dispositivo."
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid ""
+"%(email)s will be able to sign in with just the password and will be signed "
+"out everywhere. Do it only if they lost their phone and recovery codes."
+msgstr ""
+"%(email)s podrá entrar solo con la contraseña y se cerrará su sesión en "
+"todas partes. Hazlo solo si perdió el teléfono y los códigos de respaldo."
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid ""
+"%(email)s will be able to manage accounts and see the activity of all "
+"accounts. They still cannot read anyone's documents."
+msgstr ""
+"%(email)s podrá gestionar cuentas y ver la actividad de todas. Aun así no "
+"podrá leer los documentos de nadie."
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "%(email)s will become a regular member."
+msgstr "%(email)s pasará a ser un miembro normal."
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid ""
+"%(email)s will be signed out and the account and all its data will be "
+"deleted for good in 14 days, unless they sign in again before then."
+msgstr ""
+"%(email)s cerrará sesión y la cuenta con todos sus datos se eliminará para "
+"siempre dentro de 14 días, salvo que vuelva a entrar antes."
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "%(email)s keeps the account."
+msgstr "%(email)s conserva la cuenta."
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid ""
+"Accounts, space and activity. You can see how much each account has, never "
+"what it contains."
+msgstr ""
+"Cuentas, espacio y actividad. Puedes ver cuánto tiene cada cuenta, nunca qué"
+" contiene."
+
+#: frontend/src/Pages/Admin/Index.vue frontend/src/Pages/Home/Index.vue
+msgid "Space used"
+msgstr "Espacio usado"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid ""
+"of the %(plan)s included in the storage plan. Includes items in the trash."
+msgstr ""
+"de los %(plan)s del plan de almacenamiento. Incluye lo que está en la "
+"papelera."
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "New accounts (14 days)"
+msgstr "Cuentas nuevas (14 días)"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "New sign-ups"
+msgstr "Registros nuevos"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid ""
+"Closed by the server configuration (ALLOW_SIGNUP). Turn it on there first."
+msgstr ""
+"Cerrado por la configuración del servidor (ALLOW_SIGNUP). Actívalo primero "
+"allí."
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Paused: nobody can create an account right now."
+msgstr "En pausa: nadie puede crear una cuenta ahora mismo."
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Open: anyone can create an account from the sign-in page."
+msgstr ""
+"Abierto: cualquiera puede crear una cuenta desde la página de entrada."
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Allow new sign-ups"
+msgstr "Permitir registros nuevos"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Needs attention"
+msgstr "Requiere atención"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Latest actions"
+msgstr "Últimas acciones"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "See all activity"
+msgstr "Ver toda la actividad"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Search by name or email"
+msgstr "Buscar por nombre o correo"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "You"
+msgstr "Tú"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Unconfirmed"
+msgstr "Sin confirmar"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Being deleted"
+msgstr "En eliminación"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Space"
+msgstr "Espacio"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Last sign-in"
+msgstr "Última entrada"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Actions for %(email)s"
+msgstr "Acciones para %(email)s"
+
+#: frontend/src/Pages/Admin/Index.vue
+msgid "Create a user or set a temporary password"
+msgstr "Crear un usuario o dar una contraseña temporal"
 
 #: frontend/src/Pages/Errors/Locked.vue
 msgid "Too many attempts"
@@ -358,29 +1142,82 @@ msgstr ""
 "hora.Demasiados intentos fallidos de inicio de sesión. Inténtalo de nuevo en"
 " 1 hora."
 
-#: frontend/src/Pages/Errors/Locked.vue
+#: frontend/src/Pages/Errors/Locked.vue frontend/src/Pages/Legal/Page.vue
 msgid "Back to sign in"
 msgstr "Volver al inicio de sesión"
 
-#: frontend/src/Pages/Reminders/Index.vue
-msgid "Reminders"
-msgstr "Recordatorios"
+#: frontend/src/Pages/Home/Index.vue
+msgid "Hello, %(name)s"
+msgstr "Hola, %(name)s"
+
+#: frontend/src/Pages/Home/Index.vue
+msgid "Hello"
+msgstr "Hola"
+
+#: frontend/src/Pages/Home/Index.vue frontend/src/Pages/Reminders/Index.vue
+msgid "Expired"
+msgstr "Vencido"
+
+#: frontend/src/Pages/Home/Index.vue
+msgid "Expires today"
+msgstr "Vence hoy"
+
+#: frontend/src/Pages/Home/Index.vue
+#, javascript-format
+msgid "Expires in %s day"
+msgid_plural "Expires in %s days"
+msgstr[0] "Vence en %s día"
+msgstr[1] "Vence en %s días"
+
+#: frontend/src/Pages/Home/Index.vue
+#, javascript-format
+msgid "%s document"
+msgid_plural "%s documents"
+msgstr[0] "%s documento"
+msgstr[1] "%s documentos"
+
+#: frontend/src/Pages/Home/Index.vue
+#, javascript-format
+msgid "%s note"
+msgid_plural "%s notes"
+msgstr[0] "%s nota"
+msgstr[1] "%s notas"
+
+#: frontend/src/Pages/Home/Index.vue
+msgid "See all"
+msgstr "Ver todo"
+
+#: frontend/src/Pages/Home/Index.vue
+msgid "of %(plan)s"
+msgstr "de %(plan)s"
+
+#: frontend/src/Pages/Home/Index.vue
+msgid "Latest documents"
+msgstr "Últimos documentos"
+
+#: frontend/src/Pages/Home/Index.vue
+msgid "You do not have any documents yet."
+msgstr "Todavía no tienes documentos."
+
+#: frontend/src/Pages/Home/Index.vue
+msgid "Recent activity"
+msgstr "Actividad reciente"
+
+#: frontend/src/Pages/Legal/Page.vue
+msgid "Version"
+msgstr "Versión"
+
+#: frontend/src/Pages/Legal/Page.vue
+msgid "Contact"
+msgstr "Contacto"
 
 #: frontend/src/Pages/Reminders/Index.vue
 msgid "They already arrived. Mark them as done when you have dealt with them."
 msgstr "Ya llegaron. Márcalos como vistos cuando te hayas ocupado de ellos."
 
 #: frontend/src/Pages/Reminders/Index.vue
-msgid "Expired"
-msgstr "Vencido"
-
-#: frontend/src/Pages/Reminders/Index.vue
 msgid "Update the date once you renew it."
 msgstr "Actualiza la fecha cuando lo renueves."
-
-#: frontend/src/Pages/Reminders/Index.vue
-msgid "Expiring soon"
-msgstr "Por vencer"
 
 #: frontend/src/Pages/Reminders/Index.vue
 msgid "In the next 30 days."
@@ -422,6 +1259,50 @@ msgstr "Marcar todos como vistos"
 #: frontend/src/Pages/Reminders/Index.vue
 msgid "Got it"
 msgstr "Entendido"
+
+#: frontend/src/Pages/Share/Show.vue
+msgid "Available until %(when)s"
+msgstr "Disponible hasta %(when)s"
+
+#: frontend/src/Pages/Share/Show.vue
+msgid "This link is not available"
+msgstr "Este enlace no está disponible"
+
+#: frontend/src/Pages/Share/Show.vue
+msgid ""
+"It may have expired, been used up or been revoked. Ask the person who shared"
+" it for a new one."
+msgstr ""
+"Puede que haya caducado, se haya agotado o lo hayan revocado. Pide uno nuevo"
+" a quien te lo compartió."
+
+#: frontend/src/Pages/Share/Show.vue
+msgid "Someone shared a document with you:"
+msgstr "Alguien compartió un documento contigo:"
+
+#: frontend/src/Pages/Share/Show.vue
+msgid "This document is protected with a password."
+msgstr "Este documento está protegido con una contraseña."
+
+#: frontend/src/Pages/Share/Show.vue
+msgid "Unlock document"
+msgstr "Desbloquear documento"
+
+#: frontend/src/Pages/Share/Show.vue
+msgid "Hide the preview"
+msgstr "Ocultar la vista previa"
+
+#: frontend/src/Pages/Share/Show.vue
+msgid "View on this page"
+msgstr "Ver en esta página"
+
+#: frontend/src/Pages/Share/Show.vue
+msgid "Full screen"
+msgstr "Pantalla completa"
+
+#: frontend/src/Pages/Share/Show.vue
+msgid "There is no preview for this file type. Download it to open it."
+msgstr "Este tipo de archivo no tiene vista previa. Descárgalo para abrirlo."
 
 #: frontend/src/Pages/Trash/Index.vue
 msgid "Deleted for good today"
@@ -516,6 +1397,10 @@ msgstr[1] ""
 "%(count)s elementos se eliminarán para siempre. No se puede deshacer."
 
 #: frontend/src/composables/useDocumentMenu.ts
+msgid "Quick preview"
+msgstr "Vista rápida"
+
+#: frontend/src/composables/useDocumentMenu.ts
 msgid "Open"
 msgstr "Abrir"
 
@@ -535,13 +1420,33 @@ msgstr "Editar"
 msgid "Move to trash"
 msgstr "Mover a la papelera"
 
-#: frontend/src/utils/validation.ts
-msgid "This field is required."
-msgstr "Este campo es obligatorio."
+#: frontend/src/utils/password.ts
+msgid "At least 8 characters"
+msgstr "Mínimo 8 caracteres"
+
+#: frontend/src/utils/password.ts
+msgid "A number"
+msgstr "Un número"
+
+#: frontend/src/utils/password.ts
+msgid "An uppercase letter"
+msgstr "Una letra mayúscula"
+
+#: frontend/src/utils/password.ts
+msgid "A lowercase letter"
+msgstr "Una letra minúscula"
+
+#: frontend/src/utils/password.ts
+msgid "A special character"
+msgstr "Un carácter especial"
 
 #: frontend/src/utils/validation.ts
 msgid "Enter a valid email address."
 msgstr "Escribe un correo válido."
+
+#: frontend/src/utils/validation.ts
+msgid "The password does not meet all the requirements."
+msgstr "La contraseña no cumple todos los requisitos."
 
 #: frontend/src/utils/validation.ts
 #, javascript-format
@@ -551,9 +1456,6 @@ msgstr "Usa al menos %s caracteres."
 #: frontend/src/utils/validation.ts
 msgid "The two values do not match."
 msgstr "Los dos valores no coinciden."
-
-#~ msgid "Deleted on %(date)s"
-#~ msgstr "Borrado el %(date)s"
 
 #~ msgid "Theme: system"
 #~ msgstr "Tema: sistema"

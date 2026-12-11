@@ -46,6 +46,22 @@ def test_set_language_sets_cookie_profile_and_forces_reload(client_for, user):
     assert user.language == "en-us"
 
 
+def test_set_language_returns_to_the_page_you_were_on_even_without_a_referer(client_for):
+    # las páginas de enlaces compartidos no envían «referer»: sin `next` se acababa en el inicio
+    response = post_json(client_for(), "/i18n/language", {"language": "en-us", "next": "/s/abc123"})
+    assert response.status_code == 409 and response["X-Inertia-Location"] == "/s/abc123"
+
+
+@pytest.mark.parametrize(
+    "target", ["https://evil.example/x", "//evil.example/x", "javascript:alert(1)", "s/abc", 5]
+)
+def test_set_language_never_sends_you_to_another_site(client_for, target):
+    response = post_json(
+        client_for(), "/i18n/language", {"language": "en-us", "next": target}, HTTP_REFERER="/login"
+    )
+    assert response["X-Inertia-Location"] == "/login"
+
+
 def test_set_language_ignores_unknown_codes(client_for):
     response = post_json(client_for(), "/i18n/language", {"language": "zz"}, HTTP_REFERER="/login")
     assert response.status_code == 302

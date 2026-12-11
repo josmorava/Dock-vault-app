@@ -1,9 +1,10 @@
 from django.urls import path
 
-from . import trash, views
+from . import dashboard, trash, views
 
 urlpatterns = [
     path("", views.home, name="home"),
+    path("home/", dashboard.dashboard, name="dashboard"),
     path("favicon.ico", views.favicon, name="favicon"),
     path("sw.js", views.service_worker, name="service_worker"),
     path("manifest.webmanifest", views.web_manifest, name="web_manifest"),
