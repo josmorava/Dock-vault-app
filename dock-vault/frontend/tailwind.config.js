@@ -1,4 +1,4 @@
-/** Tokens del estilo híbrido Quiet Archive × DocuPunk (ver .docs/04-UIUX-Design-Brief.md §2).
+/** Tokens del estilo híbrido Quiet Archive × DocuPunk (ver docs/04-UIUX-Design-Brief.md §2).
  *  Los colores son variables CSS (main.css) que cambian con la clase `dark`; aquí solo se nombran. */
 const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 

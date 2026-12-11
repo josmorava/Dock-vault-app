@@ -3,7 +3,7 @@
     app :: acción :: user=<email> :: mensaje :: clave=valor clave=valor
 
 Sirve para interpretar qué pasó (y por qué falló) con `make logs`. Nunca se registran contraseñas,
-contenido de archivos ni URLs firmadas. Ver `.docs/02-TRD.md` §12.
+contenido de archivos ni URLs firmadas. Ver `docs/02-TRD.md` §12.
 """
 
 import logging

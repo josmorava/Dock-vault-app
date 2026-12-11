@@ -278,7 +278,7 @@
      "id": "aj-usuarios",
      "title": "Usuarios (admin)",
      "copy": "Crear cuentas",
-     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Crear usuario con contraseña temporal</span></li><li class=\"ok\"><b>✅</b><span>Lista de usuarios</span></li><li class=\"ok\"><b>✅</b><span>Solo visible para admin</span></li><li class=\"wip\"><b>🟡</b><span>Contraseña temporal para otra cuenta: TEMPORAL, solo en desarrollo; ocultar antes de producción (spec 04 D8)</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Crear usuario con nombre (obligatorio), email y contraseña temporal</span></li><li class=\"ok\"><b>✅</b><span>Lista de usuarios</span></li><li class=\"ok\"><b>✅</b><span>Solo visible para admin</span></li><li class=\"wip\"><b>🟡</b><span>Contraseña temporal para otra cuenta: solo existe con DEBUG=True (apagada en producción)</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
      "caption": "apps/users/views.py",
      "tag": "Hecho"
     }

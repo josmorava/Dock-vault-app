@@ -22,4 +22,5 @@ frontend/dist/
 # Credenciales: nunca versionar
 .docs/Access.md
 .docs/Access*
+docs/Access*
 .docs/*.secret*

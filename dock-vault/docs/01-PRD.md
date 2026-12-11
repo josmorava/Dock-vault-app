@@ -22,7 +22,7 @@ Documentos importantes están dispersos entre email, WhatsApp, fotos del teléfo
   - Cambiar email.
   - Cambiar contraseña.
   - Crear nuevo usuario (admin puede invitar/crear cuentas).
-  - Ver/editar perfil básico (nombre). El nombre se usa en los correos («Hola, Ana,»). **Pendiente (spec 04 R11): hacerlo obligatorio al crear una cuenta.**
+  - Ver/editar perfil básico (nombre). El nombre se usa en los correos («Hola, Ana,»). **Es obligatorio** al crear una cuenta (Ajustes → Usuarios) y no se puede dejar vacío en el perfil.
   - Elegir el **tema** de la interfaz (**Automático, Claro u Oscuro**), también desde un botón en la barra superior que alterna entre claro y oscuro. «Automático» sigue al dispositivo.
   - **Apariencia** (pestaña propia, se guarda solo en el navegador): tamaño de letra (normal, grande, muy grande), alto contraste y animaciones activadas o desactivadas.
   - Elegir el **idioma de la interfaz** (Español / English). Se guarda en el perfil y se aplica en todas las pantallas, incluido el login (que también ofrece selector).

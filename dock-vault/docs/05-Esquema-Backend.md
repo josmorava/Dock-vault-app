@@ -180,7 +180,7 @@ Se crea al iniciar sesión (señal `user_logged_in`) y se borra al cerrarla. Al 
 | POST | `/documents/bulk-trash` | selección múltiple: JSON `{ids: [...]}` → papelera; solo los propios; máx. 200; vuelve a la lista de donde vino (conserva filtros) |
 | POST | `/settings/devices/:id/signout` | cerrar la sesión de otro dispositivo (el actual → 404) |
 | POST | `/settings/devices/signout-others` | cerrar todas las demás sesiones |
-| POST | `/settings/users/:id/password` | **TEMPORAL (spec 04 D8):** el admin pone una contraseña temporal (JSON `{password}`; errores `reset_<id>.password`; cierra sus sesiones). 404 si `ALLOW_ADMIN_PASSWORD_RESET` está apagado (en producción) |
+| POST | `/settings/users/:id/password` | **TEMPORAL (spec 04 D8):** el admin pone una contraseña temporal (JSON `{password}`; errores `reset_<id>.password`; cierra sus sesiones). 404 si está apagado: solo se enciende con `DEBUG=True` |
 | GET | `/manifest.webmanifest` | manifiesto de la app instalable (traducido; inicio `/documents/`) |
 | GET | `/offline` | página «Sin conexión» que guarda el service worker (pública, sin datos) |
 | GET | `/settings` | página ajustes (`?tab=` guarda la pestaña; las acciones de Ajustes vuelven a la misma pestaña); incluye `org_categories` y `org_tags` (con su número de documentos) y `sticker_colors` para la pestaña Organización, `push` (`public_key` VAPID, vacía si el servidor no tiene claves, y `devices`), `devices` (dispositivos conectados), `activity` (últimas 100) y `admin_password_reset` |
@@ -190,7 +190,7 @@ Se crea al iniciar sesión (señal `user_logged_in`) y se borra al cerrarla. Al 
 | PUT | `/settings/password` | cambiar password (no cierra la sesión actual) |
 | PUT | `/settings/session` | minutos de inactividad del usuario (5 a 480) |
 | GET | `/locked` | página «Demasiados intentos» (django-axes redirige aquí tras 5 fallos) |
-| POST | `/settings/users` | crear usuario (solo admin) |
+| POST | `/settings/users` | crear usuario (solo admin); `name` obligatorio (errores `new_user.name`) |
 
 ## 5. Middleware de expiración de sesión
 - Middleware custom `SessionActivityMiddleware`: en cada request autenticado, compara `now - last_activity` (guardada **en la sesión**, no en la tabla de usuarios) contra `session_timeout_minutes`; si excede, hace `logout()` y redirige a `/login` con el mensaje traducido "Tu sesión expiró" (`share_flash`). Actualiza `last_activity` como máximo una vez por minuto (no en cada request). `SESSION_COOKIE_AGE` fija el máximo absoluto de la sesión (ver `02-TRD.md` §4).

@@ -125,7 +125,7 @@ docker compose down
 
 ## 📚 Documentación
 
-Requisitos, arquitectura y plan del proyecto: 👉 [`dock-vault/.docs/`](dock-vault/.docs/)
+Requisitos, arquitectura y plan del proyecto: 👉 [`dock-vault/docs/`](dock-vault/docs/)
 
 <div align="center">
 

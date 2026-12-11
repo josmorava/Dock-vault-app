@@ -111,7 +111,7 @@
 3. Cambiar email → confirma con contraseña actual.
 4. Cambiar contraseña → pide contraseña actual + nueva + confirmación.
 5. Tiempo de sesión por inactividad (en Seguridad): el usuario elige cuántos minutos (mínimo 5, máximo 480).
-6. Crear usuario (solo admin; pestaña **Usuarios**) → email + nombre (opcional) + contraseña temporal (con botón para verla). Se rechaza un email repetido o una contraseña débil (mínimo 8 caracteres, no común, no solo números). El usuario nuevo es un usuario normal con su biblioteca vacía; para darle rol de administrador se usa el panel de Django (URL secreta). Puede cambiar su contraseña en Ajustes → Seguridad. En el alcance personal no hay recuperación de contraseña por correo: un admin puede restablecerla.
+6. Crear usuario (solo admin; pestaña **Usuarios**) → nombre (obligatorio) + email + contraseña temporal (con botón para verla). Se rechaza un email repetido o una contraseña débil (mínimo 8 caracteres, no común, no solo números). El usuario nuevo es un usuario normal con su biblioteca vacía; para darle rol de administrador se usa el panel de Django (URL secreta). Puede cambiar su contraseña en Ajustes → Seguridad. En el alcance personal no hay recuperación de contraseña por correo: un admin puede restablecerla.
 
 ## 7b. Estados del sistema
 - **Sesión expirada:** redirige a `/login` con el aviso "Tu sesión expiró". Si caduca en mitad de una acción (favorito, reemplazar, eliminar…), tras volver a entrar se regresa a la página en la que estaba el usuario.

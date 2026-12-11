@@ -11,6 +11,7 @@
 
 # Credenciales y secretos
 **/.docs/Access*
+**/docs/Access*
 *.secret
 *.secret.*
 *.pem
@@ -18,5 +19,3 @@
 
 # Sistema
 .DS_Store
-
-CLAUDE.md

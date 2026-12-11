@@ -1,7 +1,7 @@
 """Categorías base de DocVault: la plantilla que se copia a cada usuario al crear su cuenta.
 
 Cada una tiene un `code` estable y su nombre en inglés como msgid (se traduce al mostrarse con los
-.po de esta app). El color es el relleno pastel del sticker (ver .docs/04-UIUX-Design-Brief.md §2).
+.po de esta app). El color es el relleno pastel del sticker (ver docs/04-UIUX-Design-Brief.md §2).
 """
 
 from django.utils.translation import gettext_noop
