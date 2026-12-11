@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DocVault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 02:57-0500\n"
+"POT-Creation-Date: 2026-12-11 12:46-0500\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
 "Last-Translator: DocVault\n"
 "Language-Team: es\n"
@@ -13,6 +13,43 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: frontend/src/Pages/Auth/DeviceAlert.vue
+#: frontend/src/Pages/Auth/ResetPassword.vue
+msgid "This link is no longer valid. It may have expired or already been used."
+msgstr "Este enlace ya no es válido. Puede haber caducado o haberse usado ya."
+
+#: frontend/src/Pages/Auth/DeviceAlert.vue
+msgid "Secure your account?"
+msgstr "¿Proteger tu cuenta?"
+
+#: frontend/src/Pages/Auth/DeviceAlert.vue
+msgid "Sign-in from"
+msgstr "Entrada desde"
+
+#: frontend/src/Pages/Auth/DeviceAlert.vue
+msgid ""
+"We will sign out every device, disable your current password and email you a "
+"link to choose a new one."
+msgstr ""
+"Cerraremos la sesión en todos los dispositivos, desactivaremos tu contraseña "
+"actual y te enviaremos un enlace para elegir una nueva."
+
+#: frontend/src/Pages/Auth/DeviceAlert.vue
+msgid "Yes, secure my account"
+msgstr "Sí, proteger mi cuenta"
+
+#: frontend/src/Pages/Auth/DeviceAlert.vue
+msgid "Was it you?"
+msgstr "¿Fuiste tú?"
+
+#: frontend/src/Pages/Auth/DeviceAlert.vue
+msgid "We will remember this device and will not ask about it again."
+msgstr "Recordaremos este dispositivo y no volveremos a preguntar por él."
+
+#: frontend/src/Pages/Auth/DeviceAlert.vue
+msgid "Yes, it was me"
+msgstr "Sí, fui yo"
 
 #: frontend/src/Pages/Auth/ForgotPassword.vue
 #, javascript-format
@@ -28,8 +65,7 @@ msgstr ""
 msgid "The link works once and is valid for %s minutes."
 msgstr "El enlace funciona una sola vez y es válido por %s minutos."
 
-#: frontend/src/Pages/Auth/ForgotPassword.vue
-#: frontend/src/Pages/Auth/Login.vue
+#: frontend/src/Pages/Auth/ForgotPassword.vue frontend/src/Pages/Auth/Login.vue
 msgid "Forgot your password?"
 msgstr "¿Olvidaste tu contraseña?"
 
@@ -38,17 +74,17 @@ msgid "Do not see it? Check your spam folder."
 msgstr "¿No lo ves? Revisa la carpeta de spam."
 
 #: frontend/src/Pages/Auth/ForgotPassword.vue
+#: frontend/src/Pages/Auth/LinkResult.vue frontend/src/Pages/Auth/TwoFactor.vue
 msgid "Back to sign in"
 msgstr "Volver a iniciar sesión"
 
 #: frontend/src/Pages/Auth/ForgotPassword.vue
 msgid "Enter your email and we will send you a link to choose a new password."
 msgstr ""
-"Escribe tu correo y te enviaremos un enlace para elegir una nueva "
-"contraseña."
+"Escribe tu correo y te enviaremos un enlace para elegir una nueva contraseña."
 
-#: frontend/src/Pages/Auth/ForgotPassword.vue
-#: frontend/src/Pages/Auth/Login.vue frontend/src/Pages/Settings/Index.vue
+#: frontend/src/Pages/Auth/ForgotPassword.vue frontend/src/Pages/Auth/Login.vue
+#: frontend/src/Pages/Settings/Index.vue
 msgid "Email"
 msgstr "Email"
 
@@ -61,6 +97,66 @@ msgid "Your important documents, always at hand."
 msgstr "Tus documentos importantes, siempre a la mano."
 
 #: frontend/src/Pages/Auth/Login.vue
+msgid "Categories and tags to find everything"
+msgstr "Categorías y etiquetas para encontrar todo"
+
+#: frontend/src/Pages/Auth/Login.vue
+msgid "Reminders on every note"
+msgstr "Recordatorios en cada nota"
+
+#: frontend/src/Pages/Auth/Login.vue
+msgid "A 30-day trash in case you make a mistake"
+msgstr "Papelera de 30 días por si te equivocas"
+
+#: frontend/src/Pages/Auth/Login.vue
+msgid "Identity"
+msgstr "Identidad"
+
+#: frontend/src/Pages/Auth/Login.vue
+msgid "Legal"
+msgstr "Legal"
+
+#: frontend/src/Pages/Auth/Login.vue
+msgid "Health"
+msgstr "Salud"
+
+#: frontend/src/Pages/Auth/Login.vue
+msgid "Start in a minute, no hassle."
+msgstr "Empieza en un minuto, sin complicarte."
+
+#: frontend/src/Pages/Auth/Login.vue
+msgid "Create your account in a minute"
+msgstr "Crea tu cuenta en un minuto"
+
+#: frontend/src/Pages/Auth/Login.vue
+msgid "Upload your first document"
+msgstr "Sube tu primer documento"
+
+#: frontend/src/Pages/Auth/Login.vue
+msgid "Get reminders before things expire"
+msgstr "Recibe avisos antes de que algo venza"
+
+#: frontend/src/Pages/Auth/Login.vue
+msgid "Sign in or create an account"
+msgstr "Iniciar sesión o crear una cuenta"
+
+#: frontend/src/Pages/Auth/Login.vue
+msgid "Sign in"
+msgstr "Entrar"
+
+#: frontend/src/Pages/Auth/Login.vue
+msgid "Create account"
+msgstr "Crear cuenta"
+
+#: frontend/src/Pages/Auth/Login.vue
+msgid "Welcome back"
+msgstr "Bienvenido de vuelta"
+
+#: frontend/src/Pages/Auth/Login.vue
+msgid "Sign in to your vault."
+msgstr "Entra a tu bóveda."
+
+#: frontend/src/Pages/Auth/Login.vue
 msgid "Password updated. Sign in with your new password."
 msgstr "Contraseña actualizada. Inicia sesión con tu nueva contraseña."
 
@@ -69,17 +165,36 @@ msgid "Password"
 msgstr "Contraseña"
 
 #: frontend/src/Pages/Auth/Login.vue
-msgid "Sign in"
-msgstr "Entrar"
+msgid "Create your account"
+msgstr "Crea tu cuenta"
+
+#: frontend/src/Pages/Auth/Login.vue frontend/src/Pages/Settings/Index.vue
+msgid "Name"
+msgstr "Nombre"
+
+#: frontend/src/Pages/Auth/Login.vue frontend/src/Pages/Settings/Index.vue
+msgid "We use it to greet you in emails."
+msgstr "Lo usamos para saludarte en los correos."
+
+#: frontend/src/Pages/Auth/Login.vue
+msgid "I accept the"
+msgstr "Acepto los"
+
+#: frontend/src/Pages/Auth/Login.vue
+msgid "terms of use"
+msgstr "términos de uso"
+
+#: frontend/src/Pages/Auth/Login.vue
+msgid "and the"
+msgstr "y la"
+
+#: frontend/src/Pages/Auth/Login.vue
+msgid "privacy policy"
+msgstr "política de privacidad"
 
 #: frontend/src/Pages/Auth/ResetPassword.vue
 msgid "Choose a new password"
 msgstr "Elige una nueva contraseña"
-
-#: frontend/src/Pages/Auth/ResetPassword.vue
-msgid ""
-"This link is no longer valid. It may have expired or already been used."
-msgstr "Este enlace ya no es válido. Puede haber caducado o haberse usado ya."
 
 #: frontend/src/Pages/Auth/ResetPassword.vue
 msgid "Ask for a new link"
@@ -92,17 +207,76 @@ msgstr "Nueva contraseña"
 
 #: frontend/src/Pages/Auth/ResetPassword.vue
 #: frontend/src/Pages/Settings/Index.vue
-msgid "At least 8 characters."
-msgstr "Mínimo 8 caracteres."
-
-#: frontend/src/Pages/Auth/ResetPassword.vue
-#: frontend/src/Pages/Settings/Index.vue
 msgid "Confirm new password"
 msgstr "Confirmar nueva contraseña"
 
 #: frontend/src/Pages/Auth/ResetPassword.vue
 msgid "Save new password"
 msgstr "Guardar la nueva contraseña"
+
+#: frontend/src/Pages/Auth/TwoFactor.vue
+#, javascript-format
+msgid "Do not ask again on this browser for %s days"
+msgstr "No volver a pedirlo en este navegador durante %s días"
+
+#: frontend/src/Pages/Auth/TwoFactor.vue
+msgid "Two-step verification"
+msgstr "Verificación en dos pasos"
+
+#: frontend/src/Pages/Auth/TwoFactor.vue
+msgid ""
+"Enter the 6-digit code from your authenticator app to sign in as %(email)s."
+msgstr ""
+"Escribe el código de 6 dígitos de tu app de autenticación para entrar como %"
+"(email)s."
+
+#: frontend/src/Pages/Auth/TwoFactor.vue
+msgid "Enter one of the recovery codes you saved. Each one works once."
+msgstr ""
+"Escribe uno de los códigos de respaldo que guardaste. Cada uno sirve una vez."
+
+#: frontend/src/Pages/Auth/TwoFactor.vue
+msgid "Recovery code"
+msgstr "Código de respaldo"
+
+#: frontend/src/Pages/Auth/TwoFactor.vue
+msgid "Code"
+msgstr "Código"
+
+#: frontend/src/Pages/Auth/TwoFactor.vue
+msgid "Verify"
+msgstr "Verificar"
+
+#: frontend/src/Pages/Auth/TwoFactor.vue
+msgid "Use the authenticator app"
+msgstr "Usar la app de autenticación"
+
+#: frontend/src/Pages/Auth/TwoFactor.vue
+msgid "Use a recovery code"
+msgstr "Usar un código de respaldo"
+
+#: frontend/src/Pages/Auth/VerifyEmail.vue
+msgid "Check your email"
+msgstr "Revisa tu correo"
+
+#: frontend/src/Pages/Auth/VerifyEmail.vue
+msgid "We sent a confirmation link to"
+msgstr "Enviamos un enlace de confirmación a"
+
+#: frontend/src/Pages/Auth/VerifyEmail.vue
+msgid ""
+"Open it to start using your account. It may take a minute; look in spam too."
+msgstr ""
+"Ábrelo para empezar a usar tu cuenta. Puede tardar un minuto; mira también "
+"en spam."
+
+#: frontend/src/Pages/Auth/VerifyEmail.vue
+msgid "Send the link again"
+msgstr "Enviar el enlace otra vez"
+
+#: frontend/src/Pages/Auth/VerifyEmail.vue
+msgid "Use another account"
+msgstr "Usar otra cuenta"
 
 #: frontend/src/Pages/Settings/Index.vue
 msgid "Profile"
@@ -119,6 +293,10 @@ msgstr "Notificaciones"
 #: frontend/src/Pages/Settings/Index.vue
 msgid "Security"
 msgstr "Seguridad"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Your data"
+msgstr "Tus datos"
 
 #: frontend/src/Pages/Settings/Index.vue
 msgid "Appearance"
@@ -169,20 +347,20 @@ msgid "Off"
 msgstr "Desactivadas"
 
 #: frontend/src/Pages/Settings/Index.vue
+msgid "Comfortable"
+msgstr "Cómoda"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Compact"
+msgstr "Compacta"
+
+#: frontend/src/Pages/Settings/Index.vue
 msgid "Settings"
 msgstr "Ajustes"
 
 #: frontend/src/Pages/Settings/Index.vue
 msgid "Signed in as"
 msgstr "Sesión iniciada como"
-
-#: frontend/src/Pages/Settings/Index.vue
-msgid "Name"
-msgstr "Nombre"
-
-#: frontend/src/Pages/Settings/Index.vue
-msgid "We use it to greet you in emails."
-msgstr "Lo usamos para saludarte en los correos."
 
 #: frontend/src/Pages/Settings/Index.vue
 msgid "Language"
@@ -233,8 +411,41 @@ msgid "Contrast"
 msgstr "Contraste"
 
 #: frontend/src/Pages/Settings/Index.vue
+msgid "Density"
+msgstr "Densidad"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Compact fits more on the screen: tighter cards and lists."
+msgstr "La compacta cabe más en pantalla: tarjetas y listas más ajustadas."
+
+#: frontend/src/Pages/Settings/Index.vue
 msgid "Animations"
 msgstr "Animaciones"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "New sign-ups"
+msgstr "Registro de cuentas nuevas"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid ""
+"Closed by the server configuration (ALLOW_SIGNUP). Turn it on there first."
+msgstr ""
+"Cerrado por la configuración del servidor (ALLOW_SIGNUP). Actívalo allí "
+"primero."
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Paused: nobody can create an account right now."
+msgstr "Pausado: nadie puede crear una cuenta por ahora."
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Open: anyone can create an account from the sign-in page."
+msgstr ""
+"Abierto: cualquiera puede crear una cuenta desde la página de inicio de "
+"sesión."
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Allow new sign-ups"
+msgstr "Permitir cuentas nuevas"
 
 #: frontend/src/Pages/Settings/Index.vue
 msgid "Create user"
@@ -279,6 +490,9 @@ msgstr "Cancelar"
 #: frontend/src/Pages/Settings/Index.vue
 msgid "Set password"
 msgstr "Poner contraseña"
+
+#~ msgid "At least 8 characters."
+#~ msgstr "Mínimo 8 caracteres."
 
 #~ msgid "System"
 #~ msgstr "Sistema"

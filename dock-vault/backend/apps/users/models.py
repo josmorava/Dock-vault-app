@@ -22,6 +22,30 @@ class User(AbstractUser):
         default="es",
     )
 
+    # Correo confirmado. Vale `True` por defecto (cuentas creadas por el administrador y anteriores al registro
+    # abierto); el registro propio lo crea en `False` hasta que se abre el enlace del correo.
+    email_verified = models.BooleanField(default=True)
+    pending_email = models.EmailField(blank=True)  # correo nuevo a la espera de su confirmación
+    terms_version = models.CharField(max_length=20, blank=True)  # versión de los términos aceptada
+    terms_accepted_at = models.DateTimeField(null=True, blank=True)
+    deletion_scheduled_at = models.DateTimeField(
+        null=True, blank=True
+    )  # cuándo se borrará la cuenta
+    notify_new_device = models.BooleanField(
+        default=True
+    )  # avisar por correo al entrar desde un dispositivo nuevo
+    notify_expiry_email = models.BooleanField(
+        default=True
+    )  # avisar por correo de documentos y notas por vencer o vencidos
+
+    # Verificación en dos pasos (código de una app de autenticación). El secreto se guarda cifrado.
+    totp_secret = models.CharField(max_length=255, blank=True)
+    totp_enabled = models.BooleanField(default=False)
+    totp_enabled_at = models.DateTimeField(null=True, blank=True)
+    totp_last_step = models.BigIntegerField(
+        default=0
+    )  # último intervalo aceptado: un código no vale dos veces
+
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = ["username"]
 
@@ -79,3 +103,34 @@ class UserSession(models.Model):
 
     class Meta:
         ordering = ["-last_seen"]
+
+
+class TrustedDevice(models.Model):
+    """Un navegador reconocido: lleva una cookie firmada con `device_id`. Sirve para avisar por correo cuando se
+    entra desde uno que no se había visto (y para que «No fui yo» lo marque como no confiable)."""
+
+    owner = models.ForeignKey(User, on_delete=models.CASCADE, related_name="known_devices")
+    device_id = models.UUIDField(default=uuid.uuid4)
+    user_agent = models.CharField(max_length=300, blank=True)
+    ip = models.GenericIPAddressField(null=True, blank=True)
+    trusted = models.BooleanField(default=True)
+    first_seen = models.DateTimeField(auto_now_add=True)
+    last_seen = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["owner", "device_id"], name="trusted_device_unique")
+        ]
+
+
+class RecoveryCode(models.Model):
+    """Código de respaldo de un solo uso para entrar si no se tiene la app de autenticación. Solo se guarda su huella."""
+
+    owner = models.ForeignKey(User, on_delete=models.CASCADE, related_name="recovery_codes")
+    digest = models.CharField(max_length=64)
+    used_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["owner", "digest"], name="recovery_code_unique")
+        ]

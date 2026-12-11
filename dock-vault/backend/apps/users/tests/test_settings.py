@@ -62,7 +62,8 @@ def test_email_change_success(auto_login_user, user, test_password):
         method="put",
     )
     user.refresh_from_db()
-    assert user.email == user.username == "new@example.com"
+    assert user.email == "user@example.com"  # sigue valiendo el actual hasta confirmar
+    assert user.pending_email == "new@example.com"
 
 
 def test_password_change_keeps_the_session(auto_login_user, user, test_password, inertia_headers):

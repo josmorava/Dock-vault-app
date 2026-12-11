@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DocVault\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 02:19-0500\n"
+"POT-Creation-Date: 2026-12-11 12:46-0500\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
 "Last-Translator: DocVault\n"
 "Language-Team: es\n"
@@ -14,9 +14,75 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: accounts.py
+msgid "Your DocVault account will be deleted"
+msgstr "Tu cuenta de DocVault se eliminará"
+
+#: accounts.py
+msgid "Account deletion scheduled"
+msgstr "Eliminación de la cuenta programada"
+
+#: accounts.py
+#, python-format
+msgid "Your account and everything in it will be deleted for good on %(date)s."
+msgstr ""
+"Tu cuenta y todo lo que contiene se eliminarán para siempre el %(date)s."
+
+#: accounts.py
+msgid ""
+"If you change your mind, sign in before that date and the deletion is "
+"cancelled."
+msgstr ""
+"Si cambias de opinión, inicia sesión antes de esa fecha y la eliminación se "
+"cancela."
+
+#: accounts.py views_account.py
+msgid "Sign in"
+msgstr "Iniciar sesión"
+
+#: accounts.py
+msgid ""
+"You received this email because someone asked to delete a DocVault account "
+"with this address."
+msgstr ""
+"Recibes este correo porque alguien pidió eliminar una cuenta de DocVault con "
+"esta dirección."
+
+#: accounts.py
+msgid "Your DocVault account was deleted"
+msgstr "Tu cuenta de DocVault se eliminó"
+
+#: accounts.py
+msgid "Account deleted"
+msgstr "Cuenta eliminada"
+
+#: accounts.py
+msgid "Your DocVault account and all its data were deleted, as you asked."
+msgstr "Tu cuenta de DocVault y todos sus datos se eliminaron, como pediste."
+
+#: accounts.py
+msgid ""
+"You received this email because a DocVault account with this address was "
+"deleted."
+msgstr ""
+"Recibes este correo porque se eliminó una cuenta de DocVault con esta "
+"dirección."
+
 #: activity.py
 msgid "Signed in"
 msgstr "Inició sesión"
+
+#: activity.py
+msgid "Created the account"
+msgstr "Creó la cuenta"
+
+#: activity.py
+msgid "Paused new sign-ups"
+msgstr "Pausó el registro de cuentas nuevas"
+
+#: activity.py
+msgid "Resumed new sign-ups"
+msgstr "Reanudó el registro de cuentas nuevas"
 
 #: activity.py
 msgid "Failed sign-in attempt"
@@ -51,8 +117,100 @@ msgid "Changed the email"
 msgstr "Cambió el email"
 
 #: activity.py
+msgid "Confirmed the email"
+msgstr "Confirmó el correo"
+
+#: activity.py
+msgid "Asked to change the email"
+msgstr "Pidió cambiar el correo"
+
+#: activity.py
+msgid "Confirmed a new device was them"
+msgstr "Confirmó que un dispositivo nuevo era suyo"
+
+#: activity.py
+msgid "Reported an unknown sign-in; sessions closed"
+msgstr "Avisó de una entrada desconocida; sesiones cerradas"
+
+#: activity.py
+msgid "Scheduled the deletion of the account"
+msgstr "Programó la eliminación de la cuenta"
+
+#: activity.py
+msgid "Cancelled the deletion of the account"
+msgstr "Canceló la eliminación de la cuenta"
+
+#: activity.py
+msgid "Downloaded a copy of their data"
+msgstr "Descargó una copia de sus datos"
+
+#: activity.py
+msgid "Created a temporary link"
+msgstr "Creó un enlace temporal"
+
+#: activity.py
+msgid "Revoked a temporary link"
+msgstr "Revocó un enlace temporal"
+
+#: activity.py
+msgid "Someone downloaded a document with a temporary link"
+msgstr "Alguien descargó un documento con un enlace temporal"
+
+#: activity.py
+msgid "Suspended an account"
+msgstr "Suspendió una cuenta"
+
+#: activity.py
+msgid "Reactivated an account"
+msgstr "Reactivó una cuenta"
+
+#: activity.py
+msgid "Changed the role of an account"
+msgstr "Cambió el rol de una cuenta"
+
+#: activity.py
+msgid "Signed an account out of all devices"
+msgstr "Cerró la sesión de una cuenta en todos sus dispositivos"
+
+#: activity.py
+msgid "Scheduled the deletion of an account"
+msgstr "Programó la eliminación de una cuenta"
+
+#: activity.py
+msgid "Cancelled the deletion of an account"
+msgstr "Canceló la eliminación de una cuenta"
+
+#: activity.py
+msgid "Exported the activity log"
+msgstr "Exportó el registro de actividad"
+
+#: activity.py
 msgid "Signed out a device"
 msgstr "Cerró la sesión en un dispositivo"
+
+#: activity.py
+msgid "Turned on two-step verification"
+msgstr "Activó la verificación en dos pasos"
+
+#: activity.py
+msgid "Turned off two-step verification"
+msgstr "Desactivó la verificación en dos pasos"
+
+#: activity.py
+msgid "Wrong two-step verification code"
+msgstr "Código de verificación en dos pasos incorrecto"
+
+#: activity.py
+msgid "Signed in with a recovery code"
+msgstr "Entró con un código de respaldo"
+
+#: activity.py
+msgid "Generated new recovery codes"
+msgstr "Generó códigos de respaldo nuevos"
+
+#: activity.py
+msgid "Turned off the two-step verification of an account"
+msgstr "Desactivó la verificación en dos pasos de una cuenta"
 
 #: activity.py
 msgid "Uploaded a document"
@@ -114,9 +272,59 @@ msgstr "Eliminó una nota para siempre"
 msgid "Emptied the trash"
 msgstr "Vació la papelera"
 
-#: devices.py
+#: admin_panel.py
+msgid "Document"
+msgstr "Documento"
+
+#: admin_panel.py
+msgid "Note"
+msgstr "Nota"
+
+#: admin_panel.py
+msgid "Account"
+msgstr "Cuenta"
+
+#: data_export.py
+msgid "DocVault · copy of your data"
+msgstr "DocVault · copia de tus datos"
+
+#: data_export.py
+#, python-format
+msgid "Generated on %(date)s for %(email)s."
+msgstr "Generado el %(date)s para %(email)s."
+
+#: data_export.py
+msgid "documents/   your files, in one folder per category."
+msgstr "documents/   tus archivos, en una carpeta por categoría."
+
+#: data_export.py
+msgid "notes/       one Markdown file per note."
+msgstr "notes/       un archivo Markdown por nota."
+
+#: data_export.py
+msgid "data.json    names, categories, tags, notes and dates of everything."
+msgstr "data.json    nombres, categorías, etiquetas, notas y fechas de todo."
+
+#: data_export.py
+msgid "Items in the trash are not included."
+msgstr "Lo que está en la papelera no se incluye."
+
+#: devices.py security.py
 msgid "Unknown browser"
 msgstr "Navegador desconocido"
+
+#: mailer.py
+#, python-format
+msgid "Hello, %(name)s,"
+msgstr "Hola, %(name)s,"
+
+#: mailer.py
+msgid "Hello,"
+msgstr "Hola,"
+
+#: mailer.py
+msgid "If the button does not work, copy this address into your browser:"
+msgstr "Si el botón no funciona, copia esta dirección en tu navegador:"
 
 #: models.py
 msgid "System"
@@ -131,17 +339,12 @@ msgid "Dark"
 msgstr "Oscuro"
 
 #: password_reset.py
+msgid "Choose a new password"
+msgstr "Elige una nueva contraseña"
+
+#: password_reset.py
 msgid "Reset your DocVault password"
 msgstr "Restablece tu contraseña de DocVault"
-
-#: password_reset.py
-#, python-format
-msgid "Hello, %(name)s,"
-msgstr "Hola, %(name)s,"
-
-#: password_reset.py
-msgid "Hello,"
-msgstr "Hola,"
 
 #: password_reset.py
 msgid ""
@@ -163,20 +366,151 @@ msgid ""
 msgstr "Si no lo pediste, ignora este mensaje: tu contraseña no cambia."
 
 #: password_reset.py
-msgid "Choose a new password"
-msgstr "Elige una nueva contraseña"
-
-#: password_reset.py
-msgid "If the button does not work, copy this address into your browser:"
-msgstr "Si el botón no funciona, copia esta dirección en tu navegador:"
-
-#: password_reset.py
 msgid ""
 "You received this email because someone asked to reset the password of a "
 "DocVault account."
 msgstr ""
 "Recibiste este correo porque alguien pidió restablecer la contraseña de una "
 "cuenta de DocVault."
+
+#: security.py
+msgid ""
+"You received this email because of activity on a DocVault account with this "
+"address."
+msgstr ""
+"Recibes este correo por actividad en una cuenta de DocVault con esta "
+"dirección."
+
+#: security.py
+msgid "Confirm your DocVault email"
+msgstr "Confirma tu correo de DocVault"
+
+#: security.py
+msgid "Confirm your email"
+msgstr "Confirma tu correo"
+
+#: security.py
+msgid "Welcome to DocVault. Confirm this address to start using your account."
+msgstr ""
+"Te damos la bienvenida a DocVault. Confirma esta dirección para empezar a "
+"usar tu cuenta."
+
+#: security.py
+msgid "Confirm my email"
+msgstr "Confirmar mi correo"
+
+#: security.py
+msgid "The link expires in 24 hours."
+msgstr "El enlace caduca en 24 horas."
+
+#: security.py
+msgid ""
+"If you did not create this account, ignore this message: it is deleted if it "
+"is not confirmed in 7 days."
+msgstr ""
+"Si no creaste esta cuenta, ignora este mensaje: se elimina si no se confirma "
+"en 7 días."
+
+#: security.py
+msgid "Welcome to DocVault"
+msgstr "Te damos la bienvenida a DocVault"
+
+#: security.py
+msgid "Your email is confirmed"
+msgstr "Tu correo está confirmado"
+
+#: security.py
+msgid "Your vault is ready. Upload your first document whenever you like."
+msgstr "Tu bóveda está lista. Sube tu primer documento cuando quieras."
+
+#: security.py views_account.py
+msgid "Open DocVault"
+msgstr "Abrir DocVault"
+
+#: security.py
+msgid "Confirm your new DocVault email"
+msgstr "Confirma tu nuevo correo de DocVault"
+
+#: security.py
+msgid "Confirm your new email"
+msgstr "Confirma tu nuevo correo"
+
+#: security.py
+msgid ""
+"You asked to use this address for your DocVault account. Confirm it to "
+"finish the change."
+msgstr ""
+"Pediste usar esta dirección en tu cuenta de DocVault. Confírmala para "
+"terminar el cambio."
+
+#: security.py
+msgid "Confirm new email"
+msgstr "Confirmar nuevo correo"
+
+#: security.py
+msgid "The link works once and expires in 24 hours."
+msgstr "El enlace funciona una vez y caduca en 24 horas."
+
+#: security.py
+msgid "If you did not ask for this, ignore this message: nothing changes."
+msgstr "Si no lo pediste, ignora este mensaje: no cambia nada."
+
+#: security.py
+msgid "Someone asked to change your DocVault email"
+msgstr "Alguien pidió cambiar tu correo de DocVault"
+
+#: security.py
+msgid "Email change requested"
+msgstr "Cambio de correo solicitado"
+
+#: security.py
+#, python-format
+msgid "A change of the email of your account to %(email)s was requested."
+msgstr "Se pidió cambiar el correo de tu cuenta a %(email)s."
+
+#: security.py
+msgid "Until it is confirmed you keep signing in with this address."
+msgstr "Hasta que se confirme, sigues entrando con esta dirección."
+
+#: security.py
+msgid "Change my password"
+msgstr "Cambiar mi contraseña"
+
+#: security.py
+msgid "If it was not you, change your password now."
+msgstr "Si no fuiste tú, cambia tu contraseña ahora."
+
+#: security.py
+msgid "New sign-in to your DocVault account"
+msgstr "Nueva entrada a tu cuenta de DocVault"
+
+#: security.py
+msgid "New sign-in"
+msgstr "Nueva entrada"
+
+#: security.py
+msgid "Your account was just opened on a device we had not seen before:"
+msgstr "Tu cuenta se acaba de abrir en un dispositivo que no conocíamos:"
+
+#: security.py
+msgid "It was not me"
+msgstr "No fui yo"
+
+#: security.py
+msgid "Yes, it was me"
+msgstr "Sí, fui yo"
+
+#: security.py
+msgid ""
+"If it was not you, press the button: we sign out every device and ask for a "
+"new password."
+msgstr ""
+"Si no fuiste tú, pulsa el botón: cerramos la sesión en todos los "
+"dispositivos y pedimos una contraseña nueva."
+
+#: security.py
+msgid "You can turn off these alerts in Settings → Security."
+msgstr "Puedes desactivar estos avisos en Ajustes → Seguridad."
 
 #: serializers.py
 msgid "Too long (150 characters max)."
@@ -194,7 +528,40 @@ msgstr "Elige entre 5 y 480 minutos."
 msgid "Enter a number."
 msgstr "Escribe un número."
 
-#: views.py
+#: validators.py
+msgid "at least 8 characters"
+msgstr "al menos 8 caracteres"
+
+#: validators.py
+msgid "a number"
+msgstr "un número"
+
+#: validators.py
+msgid "an uppercase letter"
+msgstr "una letra mayúscula"
+
+#: validators.py
+msgid "a lowercase letter"
+msgstr "una letra minúscula"
+
+#: validators.py
+msgid "a special character"
+msgstr "un carácter especial"
+
+#: validators.py
+#, python-format
+msgid "The password must contain %(rules)s."
+msgstr "La contraseña debe contener %(rules)s."
+
+#: validators.py
+msgid ""
+"The password must have at least 8 characters, a number, an uppercase letter, "
+"a lowercase letter and a special character."
+msgstr ""
+"La contraseña debe tener al menos 8 caracteres, un número, una letra "
+"mayúscula, una minúscula y un carácter especial."
+
+#: views.py views_account.py views_admin.py views_data.py
 msgid "Please fix the errors below."
 msgstr "Corrige los errores indicados."
 
@@ -210,10 +577,40 @@ msgid "Invalid credentials."
 msgstr "Credenciales inválidas."
 
 #: views.py
+msgid "Welcome back. The deletion of your account was cancelled."
+msgstr ""
+"Te damos la bienvenida de nuevo. La eliminación de tu cuenta se canceló."
+
+#: views.py
+msgid "Too many accounts created from this connection. Try again later."
+msgstr ""
+"Se crearon demasiadas cuentas desde esta conexión. Inténtalo más tarde."
+
+#: views.py
+msgid "We could not verify you are a person. Try again."
+msgstr "No pudimos comprobar que eres una persona. Inténtalo de nuevo."
+
+#: views.py
+msgid "You must accept the terms and the privacy policy."
+msgstr "Debes aceptar los términos y la política de privacidad."
+
+#: views.py
+msgid "Temporary email addresses are not allowed. Use your own."
+msgstr "No se permiten correos temporales. Usa el tuyo."
+
+#: views.py
+msgid "Too many attempts with this email. Try again later."
+msgstr "Demasiados intentos con este correo. Prueba más tarde."
+
+#: views.py
+msgid "That email is already registered."
+msgstr "Ese email ya está registrado."
+
+#: views.py views_account.py
 msgid "Saved."
 msgstr "Guardado."
 
-#: views.py
+#: views.py views_data.py views_two_factor.py
 msgid "Current password is incorrect."
 msgstr "La contraseña actual no es correcta."
 
@@ -222,20 +619,36 @@ msgid "That email is already in use."
 msgstr "Ese email ya está en uso."
 
 #: views.py
-msgid "Email updated."
-msgstr "Email actualizado."
+msgid "That is already your email."
+msgstr "Ese ya es tu correo."
+
+#: views.py
+msgid ""
+"We sent a confirmation link to the new email. Until you open it, your email "
+"does not change."
+msgstr ""
+"Enviamos un enlace de confirmación al correo nuevo. Hasta que lo abras, tu "
+"correo no cambia."
+
+#: views.py views_account.py
+msgid "We could not send the email. Try again later."
+msgstr "No pudimos enviar el correo. Inténtalo más tarde."
 
 #: views.py
 msgid "Password updated."
 msgstr "Contraseña actualizada."
 
 #: views.py
-msgid "That email is already registered."
-msgstr "Ese email ya está registrado."
-
-#: views.py
 msgid "User created."
 msgstr "Usuario creado."
+
+#: views.py
+msgid "Sign-ups paused."
+msgstr "Registro pausado."
+
+#: views.py
+msgid "Sign-ups resumed."
+msgstr "Registro reanudado."
 
 #: views.py
 msgid "Enter a temporary password."
@@ -281,6 +694,182 @@ msgstr "Notificación de prueba enviada."
 #: views.py
 msgid "There is no device with notifications turned on."
 msgstr "No hay ningún dispositivo con las notificaciones activadas."
+
+#: views_account.py
+msgid "Too many requests. Try again in a while."
+msgstr "Demasiadas solicitudes. Prueba de nuevo en un rato."
+
+#: views_account.py
+msgid "We sent you a new link."
+msgstr "Te enviamos un enlace nuevo."
+
+#: views_account.py
+msgid "This link is no longer valid"
+msgstr "Este enlace ya no es válido"
+
+#: views_account.py
+msgid "It may have expired. Sign in and ask for a new confirmation link."
+msgstr ""
+"Puede que haya caducado. Inicia sesión y pide un enlace de confirmación "
+"nuevo."
+
+#: views_account.py
+msgid "Email confirmed. Welcome to DocVault."
+msgstr "Correo confirmado. Te damos la bienvenida a DocVault."
+
+#: views_account.py
+msgid ""
+"It may have expired or already been used. Ask for the change again from "
+"Settings."
+msgstr ""
+"Puede que haya caducado o ya se usó. Pide el cambio de nuevo desde Ajustes."
+
+#: views_account.py
+msgid "Open settings"
+msgstr "Abrir ajustes"
+
+#: views_account.py
+msgid "Email updated"
+msgstr "Correo actualizado"
+
+#: views_account.py
+msgid "Your new email is confirmed. Sign in again with it on every device."
+msgstr ""
+"Tu correo nuevo está confirmado. Vuelve a entrar con él en cada dispositivo."
+
+#: views_account.py
+msgid "Email change cancelled."
+msgstr "Cambio de correo cancelado."
+
+#: views_account.py
+msgid "Your account is protected"
+msgstr "Tu cuenta está protegida"
+
+#: views_account.py
+msgid ""
+"We signed out every device and disabled your password. We just sent you a "
+"link to choose a new one."
+msgstr ""
+"Cerramos la sesión en todos los dispositivos y desactivamos tu contraseña. "
+"Te acabamos de enviar un enlace para elegir una nueva."
+
+#: views_account.py
+msgid "Thanks for confirming"
+msgstr "Gracias por confirmar"
+
+#: views_account.py
+msgid "We will not ask about this device again."
+msgstr "No volveremos a preguntar por este dispositivo."
+
+#: views_admin.py
+msgid "You cannot suspend your own account."
+msgstr "No puedes suspender tu propia cuenta."
+
+#: views_admin.py
+msgid "You cannot suspend the only administrator."
+msgstr "No puedes suspender al único administrador."
+
+#: views_admin.py
+msgid "Account suspended."
+msgstr "Cuenta suspendida."
+
+#: views_admin.py
+msgid "Account reactivated."
+msgstr "Cuenta reactivada."
+
+#: views_admin.py
+msgid "There must be at least one administrator."
+msgstr "Debe haber al menos un administrador."
+
+#: views_admin.py
+msgid "Role updated."
+msgstr "Rol actualizado."
+
+#: views_admin.py
+msgid "Signed out of all their devices."
+msgstr "Sesión cerrada en todos sus dispositivos."
+
+#: views_admin.py
+msgid "Deletion cancelled."
+msgstr "Eliminación cancelada."
+
+#: views_admin.py
+msgid "You cannot delete this account."
+msgstr "No puedes eliminar esta cuenta."
+
+#: views_admin.py
+msgid "Deletion scheduled in 14 days."
+msgstr "Eliminación programada dentro de 14 días."
+
+#: views_admin.py
+msgid "Two-step verification turned off for this account."
+msgstr "Verificación en dos pasos desactivada para esta cuenta."
+
+#: views_data.py
+msgid "You can download one copy per hour. Try again later."
+msgstr "Puedes descargar una copia por hora. Inténtalo más tarde."
+
+#: views_data.py
+msgid ""
+"You are the only administrator: make someone else an administrator first."
+msgstr ""
+"Eres el único administrador: nombra antes a otra persona administradora."
+
+#: views_data.py
+#, python-format
+msgid ""
+"Your account will be deleted in %(days)s days. Sign in before then to cancel "
+"it."
+msgstr ""
+"Tu cuenta se eliminará dentro de %(days)s días. Inicia sesión antes para "
+"cancelarlo."
+
+#: views_two_factor.py
+msgid "Your sign-in expired. Enter your email and password again."
+msgstr "Tu inicio de sesión caducó. Escribe de nuevo tu correo y contraseña."
+
+#: views_two_factor.py
+msgid "Too many attempts. Wait a few minutes and sign in again."
+msgstr "Demasiados intentos. Espera unos minutos e inicia sesión de nuevo."
+
+#: views_two_factor.py
+msgid "Too many wrong codes. Sign in again."
+msgstr "Demasiados códigos incorrectos. Inicia sesión de nuevo."
+
+#: views_two_factor.py
+msgid "That code is not valid."
+msgstr "Ese código no es válido."
+
+#: views_two_factor.py
+#, python-format
+msgid "Recovery code used. You have %(count)s left."
+msgid_plural "Recovery code used. You have %(count)s left."
+msgstr[0] "Código de respaldo usado. Te queda %(count)s."
+msgstr[1] "Código de respaldo usado. Te quedan %(count)s."
+
+#: views_two_factor.py
+msgid "Two-step verification is already on."
+msgstr "La verificación en dos pasos ya está activada."
+
+#: views_two_factor.py
+msgid "Start the setup again."
+msgstr "Empieza la configuración de nuevo."
+
+#: views_two_factor.py
+msgid "Two-step verification is on."
+msgstr "Verificación en dos pasos activada."
+
+#: views_two_factor.py
+msgid "Too many attempts. Try again later."
+msgstr "Demasiados intentos. Inténtalo más tarde."
+
+#: views_two_factor.py
+msgid "Two-step verification is off."
+msgstr "Verificación en dos pasos desactivada."
+
+#: views_two_factor.py
+msgid "New recovery codes created. The old ones no longer work."
+msgstr "Códigos de respaldo nuevos creados. Los anteriores ya no sirven."
 
 #~ msgid "Password updated. Sign in with your new password."
 #~ msgstr "Contraseña actualizada. Inicia sesión con tu nueva contraseña."

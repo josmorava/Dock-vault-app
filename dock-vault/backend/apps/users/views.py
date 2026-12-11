@@ -10,7 +10,7 @@ from django.core.exceptions import ValidationError as DjangoValidationError
 from django.http import Http404
 from django.shortcuts import redirect
 from django.urls import reverse
-from django.utils import translation
+from django.utils import timezone, translation
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 from django.utils.translation import ngettext
@@ -18,19 +18,31 @@ from django.views.decorators.http import require_http_methods, require_POST
 from inertia import location
 from marshmallow import ValidationError
 
-from apps.core import push, reminders
+from apps.core import push, reminders, turnstile
 from apps.core.decorators import admin_required, json_format_required
 from apps.core.logs import log_error, log_ok, log_rejected
+from apps.core.models import SiteSettings
 from apps.core.navigation import back_to
 from apps.core.schemas import flatten_errors
 from apps.documents.organization import organization_props
 from utils.inertia_compat import render_inertia, share_flash
 
-from . import activity, devices, password_reset, serializers
+from . import (
+    activity,
+    antiabuse,
+    devices,
+    password_reset,
+    security,
+    serializers,
+    signup,
+    two_factor,
+)
 from .models import PushSubscription, User
 
 # Prefijos de errores por formulario (la página de Ajustes tiene varios formularios)
 EMAIL, PASSWORD, SESSION, NEW_USER = "email_change.", "password_change.", "session.", "new_user."
+REGISTER = "register."
+PENDING_TWO_FACTOR = "two_factor_pending"  # clave de sesión: contraseña acertada, falta el código
 
 
 def _settings(request):
@@ -66,6 +78,10 @@ def login_view(request):
                 "next": request.GET.get("next", ""),
                 # tras restablecer la contraseña: aviso fijo en la tarjeta (un aviso de 7 s se puede perder)
                 "password_updated": request.GET.get("password_updated") == "1",
+                "allow_signup": signup.is_open(),
+                "turnstile_site_key": turnstile.site_key(),
+                "terms_version": settings.TERMS_VERSION,
+                "side": "login",
             },
         )
 
@@ -79,12 +95,32 @@ def login_view(request):
         return _fail(request, "login", {}, _("Invalid credentials."))
 
     page_language = translation.get_language()  # el de la página de login (aún sin sesión)
-    login(request, user)
-    request.session["last_activity"] = time.time()
-    _notify_pending(request, user)
     target = request.GET.get("next") or request.POST.get("next") or ""
     if not (target and url_has_allowed_host_and_scheme(target, allowed_hosts={request.get_host()})):
         target = reverse("documents:index")
+    if user.totp_enabled and not two_factor.is_trusted(request, user):
+        # Contraseña correcta, pero falta el segundo paso: la sesión aún no se abre
+        request.session[PENDING_TWO_FACTOR] = {
+            "uid": str(user.pk),
+            "next": target,
+            "lang": page_language,
+            "at": time.time(),
+            "fails": 0,
+        }
+        return redirect("two_factor")
+    return complete_login(request, user, target, page_language)
+
+
+def complete_login(request, user, target, page_language):
+    """Abre la sesión y deja todo lo que acompaña a un inicio de sesión correcto."""
+    login(request, user, backend="django.contrib.auth.backends.ModelBackend")
+    request.session["last_activity"] = time.time()
+    _notify_pending(request, user)
+    if user.deletion_scheduled_at:
+        user.deletion_scheduled_at = None
+        user.save(update_fields=["deletion_scheduled_at"])
+        activity.record(request, "deletion_cancelled")
+        share_flash(request, success=_("Welcome back. The deletion of your account was cancelled."))
     if user.language and user.language != page_language:
         # La página de login se cargó en otro idioma (cookie o navegador): recarga completa para que
         # también el catálogo de traducciones del frontend pase al idioma del perfil.
@@ -96,8 +132,100 @@ def login_view(request):
             samesite="Lax",
             secure=not settings.DEBUG,
         )
-        return response
-    return redirect(target)
+    else:
+        response = redirect(target)
+    security.remember_device(request, response, user)
+    return response
+
+
+@require_http_methods(["GET", "POST"])
+@json_format_required
+def register(request):
+    """Crear una cuenta propia. Solo existe mientras el registro está abierto (`ALLOW_SIGNUP` y sin pausa); si no, 404."""
+    if not signup.is_open():
+        raise Http404
+    if request.method == "GET":
+        if request.user.is_authenticated:
+            return redirect("documents:index")
+        return render_inertia(
+            request,
+            "Auth/Login",
+            {
+                "next": "",
+                "password_updated": False,
+                "allow_signup": True,
+                "turnstile_site_key": turnstile.site_key(),
+                "terms_version": settings.TERMS_VERSION,
+                "side": "register",
+            },
+        )
+
+    ip = activity.client_ip(request)
+    if not signup.allowed(ip):
+        log_rejected("users", "signup", None, "demasiadas altas", causa="rate_limit", ip=ip)
+        return _fail(
+            request,
+            "register",
+            {},
+            _("Too many accounts created from this connection. Try again later."),
+        )
+    try:
+        data = serializers.RegisterSchema().loads(request.body)
+    except ValidationError as err:
+        return _fail(request, "register", flatten_errors(err, REGISTER))
+    email = data["email"].strip()
+    if antiabuse.honeypot_tripped(data["website"]):
+        log_rejected("users", "signup", None, "campo trampa", causa="honeypot", ip=ip)
+        return redirect("login")  # un robot no debe saber que lo descubrimos
+    if not turnstile.verify(data["turnstile"], ip):
+        log_rejected("users", "signup", None, "comprobación anti-robots", causa="turnstile", ip=ip)
+        return _fail(request, "register", {}, _("We could not verify you are a person. Try again."))
+    if not data["accept_terms"]:
+        return _fail(
+            request,
+            "register",
+            {f"{REGISTER}accept_terms": _("You must accept the terms and the privacy policy.")},
+        )
+    if antiabuse.is_disposable(email):
+        log_rejected("users", "signup", None, "correo desechable", causa="disposable", ip=ip)
+        return _fail(
+            request,
+            "register",
+            {f"{REGISTER}email": _("Temporary email addresses are not allowed. Use your own.")},
+        )
+    if not signup.email_allowed(email):
+        return _fail(
+            request, "register", {}, _("Too many attempts with this email. Try again later.")
+        )
+    if User.objects.filter(email__iexact=email).exists():
+        return _fail(
+            request, "register", {f"{REGISTER}email": _("That email is already registered.")}
+        )
+    candidate = User(username=email, email=email, name=data["name"].strip())
+    try:
+        validate_password(data["password"], user=candidate)
+    except DjangoValidationError as exc:
+        return _fail(request, "register", {f"{REGISTER}password": " ".join(exc.messages)})
+    language = translation.get_language() or settings.LANGUAGE_CODE
+    codes = [code for code, _name in settings.LANGUAGES]
+    user = User.objects.create_user(
+        username=email,
+        email=email,
+        name=candidate.name,
+        password=data["password"],
+        language=language if language in codes else settings.LANGUAGE_CODE,
+        email_verified=False,
+        terms_version=settings.TERMS_VERSION,
+        terms_accepted_at=timezone.now(),
+    )
+    login(request, user, backend="django.contrib.auth.backends.ModelBackend")
+    request.session["last_activity"] = time.time()
+    activity.record(request, "signed_up", user=user)
+    log_ok("users", "signup", user, "cuenta creada", ip=ip)
+    security.send_verification(request, user)
+    response = redirect("verify_email")
+    security.remember_device(request, response, user)
+    return response
 
 
 @require_POST
@@ -122,6 +250,7 @@ def forgot_password(request):
             "Auth/ForgotPassword",
             {
                 "sent": request.GET.get("sent") == "1",
+                "turnstile_site_key": turnstile.site_key(),
                 "expires_minutes": settings.PASSWORD_RESET_TIMEOUT // 60,
             },
         )
@@ -131,7 +260,9 @@ def forgot_password(request):
     except ValidationError as err:
         return _fail(request, "forgot_password", flatten_errors(err))
     email, ip = data["email"], activity.client_ip(request)
-    if not password_reset.allowed(email, ip):
+    if antiabuse.honeypot_tripped(data["website"]) or not turnstile.verify(data["turnstile"], ip):
+        log_rejected("users", "password-reset-request", None, "anti-robots", causa="bot", ip=ip)
+    elif not password_reset.allowed(email, ip):
         log_rejected(
             "users",
             "password-reset-request",
@@ -217,7 +348,19 @@ def settings_page(request):
                 "id", "email", "name", "is_admin", "is_superuser"
             )
         ]
+    if request.user.is_admin or request.user.is_superuser:
+        props["signup"] = signup.state()  # interruptor «Registro de cuentas nuevas»
     props["admin_password_reset"] = settings.ALLOW_ADMIN_PASSWORD_RESET  # temporal
+    props["account"] = {  # Ajustes → Seguridad
+        "pending_email": request.user.pending_email,
+        "notify_new_device": request.user.notify_new_device,
+        "deletion_scheduled_at": request.user.deletion_scheduled_at.isoformat()
+        if request.user.deletion_scheduled_at
+        else None,
+        "terms_version": request.user.terms_version,
+        "notify_expiry_email": request.user.notify_expiry_email,
+    }
+    props["two_factor"] = two_factor.settings_props(request)  # Ajustes → Seguridad
     props["devices"] = devices.connected(request)  # Ajustes → Actividad
     props["activity"] = activity.recent(request.user)
     props["push"] = {  # Ajustes → Notificaciones
@@ -262,10 +405,25 @@ def update_email(request):
     email = data["email"].strip()
     if User.objects.exclude(pk=user.pk).filter(email__iexact=email).exists():
         return _fail(request, "settings", {f"{EMAIL}email": _("That email is already in use.")})
-    user.email = user.username = email
-    user.save(update_fields=["email", "username"])
-    activity.record(request, "email_changed")
-    share_flash(request, success=_("Email updated."))
+    if email.lower() == user.email.lower():
+        return _fail(request, "settings", {f"{EMAIL}email": _("That is already your email.")})
+    if antiabuse.is_disposable(email):
+        return _fail(
+            request,
+            "settings",
+            {f"{EMAIL}email": _("Temporary email addresses are not allowed. Use your own.")},
+        )
+    sent = security.start_email_change(request, user, email)
+    activity.record(request, "email_change_requested")
+    if sent:
+        share_flash(
+            request,
+            success=_(
+                "We sent a confirmation link to the new email. Until you open it, your email does not change."
+            ),
+        )
+    else:
+        share_flash(request, error=_("We could not send the email. Try again later."))
     return _settings(request)
 
 
@@ -333,6 +491,31 @@ def create_user(request):
         username=email, email=email, name=data["name"].strip(), password=data["password"]
     )
     share_flash(request, success=_("User created."))
+    return _settings(request)
+
+
+@login_required
+@admin_required
+@require_http_methods(["PUT"])
+@json_format_required
+def update_signup(request):
+    """Pausar o reanudar el registro de cuentas nuevas. No cambia la configuración del servidor: si esta lo tiene
+    cerrado, el registro sigue cerrado aunque aquí se reanude."""
+    try:
+        paused = serializers.SignupPauseSchema().loads(request.body)["paused"]
+    except ValidationError as err:
+        return _fail(request, "settings", flatten_errors(err))
+    row = SiteSettings.load()
+    row.signup_paused = paused
+    row.save(update_fields=["signup_paused"])
+    activity.record(request, "signup_paused" if paused else "signup_resumed")
+    log_ok(
+        "users",
+        "signup-switch",
+        request.user,
+        "registro pausado" if paused else "registro reanudado",
+    )
+    share_flash(request, success=_("Sign-ups paused.") if paused else _("Sign-ups resumed."))
     return _settings(request)
 
 

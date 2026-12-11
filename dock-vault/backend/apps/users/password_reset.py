@@ -6,35 +6,25 @@ siempre la misma exista o no la cuenta, para no revelar qué correos están regi
 """
 
 import hashlib
-from email.mime.image import MIMEImage
-from pathlib import Path
 
 from django.conf import settings
 from django.contrib.auth.tokens import default_token_generator
-from django.core.cache import cache
-from django.core.mail import EmailMultiAlternatives
-from django.template.loader import render_to_string
 from django.urls import reverse
-from django.utils import translation
 from django.utils.encoding import force_bytes, force_str
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 from django.utils.translation import gettext as _
 
+from apps.core import ratelimit
+
+from . import mailer
 from .models import User
 
-LOGO_PATH = Path(settings.BASE_DIR) / "static" / "favicon" / "icon-192.png"  # el icono de la app
-LOGO_CID = "docvault-logo"
 WINDOW = 3600  # segundos que dura el contador de solicitudes
 
 
 def _hit(key: str, limit: int) -> bool:
     """Cuenta una solicitud; `True` si todavía está dentro del límite de la última hora."""
-    cache.add(key, 0, WINDOW)
-    try:
-        return cache.incr(key) <= limit
-    except ValueError:  # la clave caducó justo ahora
-        cache.set(key, 1, WINDOW)
-        return True
+    return ratelimit.hit(key, limit, WINDOW)
 
 
 def allowed(email: str, ip: str | None) -> bool:
@@ -74,52 +64,29 @@ def reset_url(request, user: User) -> str:
 
 
 def send_reset_email(request, user: User) -> None:
-    """Envía el correo (texto + HTML con la plantilla `templates/emails/password_reset.html`) en el idioma de la cuenta."""
+    """Envía el correo de «Olvidé mi contraseña» con la plantilla general de los correos, en el idioma de la cuenta."""
     url = reset_url(request, user)
     minutes = settings.PASSWORD_RESET_TIMEOUT // 60
-    lang = user.language or settings.LANGUAGE_CODE
-    with translation.override(lang):
-        subject = _("Reset your DocVault password")
-        name = (user.name or "").strip()
-        greeting = _("Hello, %(name)s,") % {"name": name} if name else _("Hello,")
-        intro = _(
-            "We received a request to reset the password of your DocVault account. Open this link to choose a new one:"
-        )
-        expiry = _("The link works once and expires in %(minutes)s minutes.") % {"minutes": minutes}
-        ignore = _(
-            "If you did not ask for this, ignore this message: your password stays the same."
-        )
+    with mailer.in_language(user) as lang:
         button = _("Choose a new password")
-        fallback = _("If the button does not work, copy this address into your browser:")
-        footer = _(
-            "You received this email because someone asked to reset the password of a DocVault account."
-        )
-    text = f"{greeting}\n\n{intro}\n\n{url}\n\n{expiry}\n{ignore}\n"
-    html = render_to_string(
-        "emails/password_reset.html",
-        {
-            "lang": lang,
-            "subject": subject,
-            "preheader": expiry,
+        content = {
+            "subject": _("Reset your DocVault password"),
             "heading": button,
-            "greeting": greeting,
-            "intro": intro,
+            "lines": [
+                _(
+                    "We received a request to reset the password of your DocVault account. Open this link to choose a new one:"
+                )
+            ],
             "button": button,
             "url": url,
-            "expiry": expiry,
-            "ignore": ignore,
-            "fallback": fallback,
-            "footer": footer,
-            "logo_cid": LOGO_CID,
-        },
-    )
-    message = EmailMultiAlternatives(subject, text, settings.DEFAULT_FROM_EMAIL, [user.email])
-    message.attach_alternative(html, "text/html")
-    # El icono va dentro del propio correo (adjunto en línea, `cid:`): no depende de una URL pública, así que se ve
-    # igual en local, en pruebas y en producción, y los clientes no piden permiso para «cargar imágenes».
-    message.mixed_subtype = "related"
-    logo = MIMEImage(LOGO_PATH.read_bytes(), _subtype="png")
-    logo.add_header("Content-ID", f"<{LOGO_CID}>")
-    logo.add_header("Content-Disposition", "inline", filename="docvault.png")
-    message.attach(logo)
-    message.send(fail_silently=False)
+            "notes": [
+                _("The link works once and expires in %(minutes)s minutes.") % {"minutes": minutes},
+                _(
+                    "If you did not ask for this, ignore this message: your password stays the same."
+                ),
+            ],
+            "footer": _(
+                "You received this email because someone asked to reset the password of a DocVault account."
+            ),
+        }
+    mailer.send_notice(to=user.email, lang=lang, name=user.name, **content)

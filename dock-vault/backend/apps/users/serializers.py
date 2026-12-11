@@ -32,6 +32,37 @@ class LoginSchema(BaseSchema):
     password = text(required=True)
 
 
+class TwoFactorCodeSchema(BaseSchema):
+    code = text(required=True)
+
+
+class TwoFactorChallengeSchema(BaseSchema):
+    code = text(required=True)
+    remember = fields.Bool(load_default=False)
+
+
+class TwoFactorDisableSchema(BaseSchema):
+    password = text(required=True)
+    code = text(required=True)
+
+
+class TwoFactorPasswordSchema(BaseSchema):
+    password = text(required=True)
+
+
+class RegisterSchema(BaseSchema):
+    name = person_name(required=True)
+    email = email(required=True)
+    password = text(required=True)
+    accept_terms = fields.Bool(load_default=False)
+    website = fields.Str(load_default="")  # campo trampa para robots
+    turnstile = fields.Str(load_default="")
+
+
+class SignupPauseSchema(BaseSchema):
+    paused = fields.Bool(required=True)
+
+
 class ProfileSchema(BaseSchema):
     name = person_name(required=True)
     language = fields.Str(load_default=None, validate=validate.OneOf(LANGUAGE_CODES))
@@ -58,6 +89,17 @@ class PasswordChangeSchema(BaseSchema):
 
 class ForgotPasswordSchema(BaseSchema):
     email = email(required=True)
+    website = fields.Str(load_default="")
+    turnstile = fields.Str(load_default="")
+
+
+class AlertsSchema(BaseSchema):
+    notify_new_device = fields.Bool()
+    notify_expiry_email = fields.Bool()
+
+
+class DeleteAccountSchema(BaseSchema):
+    password = text(required=True)
 
 
 class ResetPasswordSchema(BaseSchema):
