@@ -1,6 +1,6 @@
 """Configuración de DocVault.
 
-Valores sensibles y por entorno: variables de entorno (nunca versionadas). Detalle: `.docs/02-TRD.md`.
+Valores sensibles y por entorno: variables de entorno (nunca versionadas). Detalle: `docs/02-TRD.md`.
 """
 
 from datetime import timedelta
@@ -247,9 +247,18 @@ ACTIVITY_RETENTION_DAYS = env.int("ACTIVITY_RETENTION_DAYS", default=180)
 USE_X_FORWARDED_FOR = env.bool(
     "USE_X_FORWARDED_FOR", default=False
 )  # solo detrás de un proxy de confianza
-# Botón «Contraseña temporal» del admin en Ajustes → Usuarios. TEMPORAL: en producción queda apagado
-# salvo que se active a propósito (ocultarlo antes de salir a producción).
-ALLOW_ADMIN_PASSWORD_RESET = env.bool("ALLOW_ADMIN_PASSWORD_RESET", default=DEBUG)
+# Botón «Contraseña temporal» del admin en Ajustes → Usuarios. Solo existe con DEBUG=True: con DEBUG=False queda
+# apagado aunque la variable diga lo contrario (el restablecimiento por correo lo reemplaza en producción).
+ALLOW_ADMIN_PASSWORD_RESET = DEBUG and env.bool("ALLOW_ADMIN_PASSWORD_RESET", default=True)
+
+# Caché compartida entre procesos (tabla `django_cache` en PostgreSQL): el límite de solicitudes de contraseña
+# cuenta igual con varios workers de gunicorn. La tabla la crea la migración `core.0002_cache_table`.
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+        "LOCATION": "django_cache",
+    }
+}
 
 # ─── Correo (restablecer contraseña) ───────────────────────────────────────────────────
 # Con EMAIL_HOST (p. ej. smtp.resend.com) se envía por SMTP; sin él, el correo se imprime en la consola del servidor
@@ -300,7 +309,7 @@ AXES_IPWARE_PROXY_COUNT = env.int("AXES_PROXY_COUNT", default=0)
 if AXES_IPWARE_PROXY_COUNT:
     AXES_IPWARE_META_PRECEDENCE_ORDER = ["HTTP_X_FORWARDED_FOR", "REMOTE_ADDR"]
 
-# ─── Registro en consola (formato de Legalys: ver apps/core/logs.py y .docs/02-TRD.md §12) ───
+# ─── Registro en consola (formato de Legalys: ver apps/core/logs.py y docs/02-TRD.md §12) ───
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,

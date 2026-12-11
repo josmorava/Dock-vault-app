@@ -253,3 +253,11 @@ def test_link_lifetime_is_short_and_shown_consistently(client_for, user, inertia
     assert page["props"]["expires_minutes"] == 15
     ask(client_for(), user.email)
     assert "15 minutos" in mail.outbox[0].body
+
+
+def test_rate_limit_uses_a_cache_shared_between_processes(settings):
+    from django.core.cache import cache as default_cache
+
+    assert settings.CACHES["default"]["BACKEND"].endswith("DatabaseCache")
+    default_cache.set("probe", 1, 30)
+    assert default_cache.get("probe") == 1  # la tabla `django_cache` existe y responde
