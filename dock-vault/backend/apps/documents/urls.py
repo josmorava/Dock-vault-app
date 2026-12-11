@@ -5,5 +5,13 @@ from . import views
 app_name = "documents"
 
 urlpatterns = [
-    path("", views.index, name="index"),
+    path("", views.documents, name="index"),
+    path("bulk-trash", views.bulk_remove, name="bulk_trash"),
+    path("<uuid:pk>/", views.document, name="detail"),
+    path("<uuid:pk>/replace", views.replace, name="replace"),
+    path("<uuid:pk>/favorite", views.favorite, name="favorite"),
+    path("<uuid:pk>/download", views.download, name="download"),
+    path("<uuid:pk>/file", views.view_file, name="file"),
+    path("<uuid:pk>/thumbnail", views.thumbnail, name="thumbnail"),
+    path("<uuid:pk>/back", views.back_side, name="back"),
 ]

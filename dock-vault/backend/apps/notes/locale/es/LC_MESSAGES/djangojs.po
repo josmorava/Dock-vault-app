@@ -1,0 +1,214 @@
+# DocVault — traducciones.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: DocVault\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 13:46-0500\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DocVault\n"
+"Language-Team: es\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: frontend/src/Components/Notes/NoteCard.vue
+#, javascript-format
+msgid "Edited %s"
+msgstr "Editada el %s"
+
+#: frontend/src/Components/Notes/NoteCard.vue
+msgid "Reminder"
+msgstr "Recordatorio"
+
+#: frontend/src/Components/Notes/NoteModal.vue
+msgid "Please fix the errors below."
+msgstr "Corrige los errores indicados abajo."
+
+#: frontend/src/Components/Notes/NoteModal.vue
+msgid "Edit note"
+msgstr "Editar nota"
+
+#: frontend/src/Components/Notes/NoteModal.vue
+#: frontend/src/Pages/Notes/Index.vue
+msgid "New note"
+msgstr "Nueva nota"
+
+#: frontend/src/Components/Notes/NoteModal.vue
+msgid "Title"
+msgstr "Título"
+
+#: frontend/src/Components/Notes/NoteModal.vue
+msgid "Content (optional)"
+msgstr "Contenido (opcional)"
+
+#: frontend/src/Components/Notes/NoteModal.vue
+msgid "Due date (optional)"
+msgstr "Fecha de vencimiento (opcional)"
+
+#: frontend/src/Components/Notes/NoteModal.vue
+msgid "Remind me on (optional)"
+msgstr "Recordarme el (opcional)"
+
+#: frontend/src/Components/Notes/NoteModal.vue
+msgid ""
+"You will get a notice in the app and, if you turn them on in Settings, a "
+"notification on this device."
+msgstr ""
+"Recibirás un aviso en la app y, si las activas en Ajustes, una notificación "
+"en este dispositivo."
+
+#: frontend/src/Components/Notes/NoteModal.vue
+msgid "Delete"
+msgstr "Eliminar"
+
+#: frontend/src/Components/Notes/NoteModal.vue
+#: frontend/src/Pages/Notes/Index.vue
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: frontend/src/Components/Notes/NoteModal.vue
+msgid "Saving…"
+msgstr "Guardando…"
+
+#: frontend/src/Components/Notes/NoteModal.vue
+msgid "Save changes"
+msgstr "Guardar cambios"
+
+#: frontend/src/Components/Notes/NoteModal.vue
+msgid "Create note"
+msgstr "Crear nota"
+
+#: frontend/src/Components/Notes/NoteModal.vue
+#: frontend/src/Pages/Notes/Index.vue
+msgid "Move to the trash?"
+msgstr "¿Mover a la papelera?"
+
+#: frontend/src/Components/Notes/NoteModal.vue
+msgid "The note will go to the trash. You can restore it for 30 days."
+msgstr "La nota irá a la papelera. Puedes restaurarla durante 30 días."
+
+#: frontend/src/Components/Notes/NoteModal.vue
+#: frontend/src/Pages/Notes/Index.vue
+msgid "Move to trash"
+msgstr "Mover a la papelera"
+
+#: frontend/src/Components/Notes/NoteModal.vue
+msgid "Discard changes?"
+msgstr "¿Descartar los cambios?"
+
+#: frontend/src/Components/Notes/NoteModal.vue
+msgid "You have unsaved changes. If you close this window, they will be lost."
+msgstr "Tienes cambios sin guardar. Si cierras esta ventana, se perderán."
+
+#: frontend/src/Components/Notes/NoteModal.vue
+msgid "Discard"
+msgstr "Descartar"
+
+#: frontend/src/Pages/Notes/Index.vue
+#, javascript-format
+msgid "%s result"
+msgid_plural "%s results"
+msgstr[0] "%s resultado"
+msgstr[1] "%s resultados"
+
+#: frontend/src/Pages/Notes/Index.vue
+#, javascript-format
+msgid "%s note"
+msgid_plural "%s notes"
+msgstr[0] "%s nota"
+msgstr[1] "%s notas"
+
+#: frontend/src/Pages/Notes/Index.vue
+msgid "Last edited"
+msgstr "Última edición"
+
+#: frontend/src/Pages/Notes/Index.vue
+msgid "Title (A-Z)"
+msgstr "Título (A-Z)"
+
+#: frontend/src/Pages/Notes/Index.vue
+msgid "Due date"
+msgstr "Fecha de vencimiento"
+
+#: frontend/src/Pages/Notes/Index.vue
+msgid "Notes"
+msgstr "Notas"
+
+#: frontend/src/Pages/Notes/Index.vue
+msgid "Select"
+msgstr "Seleccionar"
+
+#: frontend/src/Pages/Notes/Index.vue
+msgid "Search and sort notes"
+msgstr "Buscar y ordenar notas"
+
+#: frontend/src/Pages/Notes/Index.vue
+msgid "Search notes…"
+msgstr "Buscar notas…"
+
+#: frontend/src/Pages/Notes/Index.vue
+msgid "Search notes"
+msgstr "Buscar notas"
+
+#: frontend/src/Pages/Notes/Index.vue
+msgid "Clear search"
+msgstr "Borrar búsqueda"
+
+#: frontend/src/Pages/Notes/Index.vue
+msgid "Sort by"
+msgstr "Ordenar por"
+
+#: frontend/src/Pages/Notes/Index.vue
+msgid "We found no notes with that search."
+msgstr "No encontramos notas con esa búsqueda."
+
+#: frontend/src/Pages/Notes/Index.vue
+msgid "Try different words or clear the search."
+msgstr "Prueba con otras palabras o borra la búsqueda."
+
+#: frontend/src/Pages/Notes/Index.vue
+msgid "You do not have any notes yet."
+msgstr "Aún no tienes notas."
+
+#: frontend/src/Pages/Notes/Index.vue
+msgid "Write down reminders, numbers and anything you want at hand."
+msgstr "Anota recordatorios, números y todo lo que quieras tener a mano."
+
+#: frontend/src/Pages/Notes/Index.vue
+msgid "Loading…"
+msgstr "Cargando…"
+
+#: frontend/src/Pages/Notes/Index.vue
+msgid "Load more"
+msgstr "Cargar más"
+
+#: frontend/src/Pages/Notes/Index.vue
+msgid "That is everything."
+msgstr "Eso es todo."
+
+#: frontend/src/Pages/Notes/Index.vue
+msgid "Trash"
+msgstr "Papelera"
+
+#: frontend/src/Pages/Notes/Index.vue
+#, javascript-format
+msgid "%s note will go to the trash. You can restore it for 30 days."
+msgid_plural ""
+"%s notes will go to the trash. You can restore them for 30 days."
+msgstr[0] "%s nota irá a la papelera. Puedes restaurarla durante 30 días."
+msgstr[1] "%s notas irán a la papelera. Puedes restaurarlas durante 30 días."
+
+#~ msgid "Delete this note?"
+#~ msgstr "¿Eliminar esta nota?"
+
+#~ msgid "This note will be deleted for good. This cannot be undone."
+#~ msgstr "Esta nota se eliminará para siempre. No se puede deshacer."
+
+#~ msgid "Deleting…"
+#~ msgstr "Eliminando…"
+
+#~ msgid "Your notes will show up here."
+#~ msgstr "Tus notas aparecerán aquí."

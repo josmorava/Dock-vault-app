@@ -1,0 +1,830 @@
+{
+ "version": 2,
+ "brand": "DocVault",
+ "title": "DocVault · funcionalidades básicas",
+ "boardId": "dockvault-funcionalidades",
+ "flows": [
+  {
+   "id": "arranque",
+   "title": "Puesta en marcha (backend + frontend)",
+   "desc": "Cómo se levanta la app en cualquier computadora con Git y Docker. Leyenda: ✅ hecho · 🟡 parcial · ⬜ pendiente · ⏸ pospuesto.",
+   "foot": "Spec 01 §6 (Work/Specs/doc-vault) · README del repo. Puerto de la app: 8010.",
+   "steps": [
+    {
+     "id": "arr-clonar",
+     "title": "1 · Clonar el repositorio",
+     "copy": "git clone de la rama develop",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>git clone -b develop …/Dock-vault-app.git</span></li><li class=\"ok\"><b>✅</b><span>cd Dock-vault-app/dock-vault</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "Spec 01 §6 paso 1",
+     "tag": "Hecho"
+    },
+    {
+     "id": "arr-env",
+     "title": "2 · Crear el .env",
+     "copy": "Cada computadora crea el suyo; no se versiona",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>cp .env.example .env</span></li><li class=\"ok\"><b>✅</b><span>Rellenar DJANGO_SECRET_KEY</span></li><li class=\"ok\"><b>✅</b><span>DJANGO_ADMIN_URL_PATH: URL secreta del admin (hexadecimal)</span></li><li class=\"ok\"><b>✅</b><span>Usuario de pruebas: DJANGO_SUPERUSER_*</span></li><li class=\"ok\"><b>✅</b><span>Ningún .env sube a git (.gitignore)</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "Spec 01 §6 paso 2 · .gitignore",
+     "tag": "Hecho"
+    },
+    {
+     "id": "arr-up",
+     "title": "3 · Levantar contenedores",
+     "copy": "docker compose up --build -d",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>db · PostgreSQL 16 · 5432</span></li><li class=\"ok\"><b>✅</b><span>backend · Django · 8010</span></li><li class=\"ok\"><b>✅</b><span>frontend · Vite · 5173</span></li><li class=\"ok\"><b>✅</b><span>Proyecto «dock-vault» visible en Docker Desktop</span></li><li class=\"ok\"><b>✅</b><span>Atajo: make up</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "docker-compose.yml",
+     "tag": "Hecho"
+    },
+    {
+     "id": "arr-migrate",
+     "title": "4 · Crear las tablas",
+     "copy": "manage.py migrate",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Migraciones de users, documents, notes, axes</span></li><li class=\"ok\"><b>✅</b><span>makemigrations --check sin cambios</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "Spec 01 §6 paso 4",
+     "tag": "Hecho"
+    },
+    {
+     "id": "arr-superuser",
+     "title": "5 · Usuario de pruebas",
+     "copy": "createsuperuser --noinput",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Lee DJANGO_SUPERUSER_* del .env</span></li><li class=\"ok\"><b>✅</b><span>Contraseña con Argon2</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "Spec 01 §6 paso 5",
+     "tag": "Hecho"
+    },
+    {
+     "id": "arr-abrir",
+     "title": "6 · Abrir la app",
+     "copy": "http://localhost:8010",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Pantalla de login</span></li><li class=\"ok\"><b>✅</b><span>Panel de administración en la URL secreta (/admin/ da 404)</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "Spec 01 §6 paso 6",
+     "tag": "Hecho"
+    }
+   ]
+  },
+  {
+   "id": "acceso",
+   "title": "Acceso y sesión",
+   "desc": "Entrar con usuario y contraseña, protección contra intentos y expiración por inactividad.",
+   "foot": "PRD §4.1 · Flujo §2 · Esquema §5.",
+   "steps": [
+    {
+     "id": "login",
+     "title": "Iniciar sesión",
+     "copy": "Email + contraseña",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Login con email y contraseña (Argon2) y botón para ver/ocultar la contraseña</span></li><li class=\"ok\"><b>✅</b><span>Error «Credenciales inválidas» con redirección (recargar no da 405)</span></li><li class=\"ok\"><b>✅</b><span>Modo claro / oscuro (por defecto, el del navegador)</span></li><li class=\"ok\"><b>✅</b><span>Selector de idioma ES/EN (recarga completa)</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "frontend/src/Pages/Auth/Login.vue · Flujo §2",
+     "tag": "Hecho"
+    },
+    {
+     "id": "olvide",
+     "title": "Olvidé mi contraseña",
+     "copy": "/forgot-password",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Enlace «¿Olvidaste tu contraseña?» en el login</span></li><li class=\"ok\"><b>✅</b><span>Se escribe el correo (validación en línea) y llega un enlace de un solo uso que caduca en 1 hora</span></li><li class=\"ok\"><b>✅</b><span>La respuesta es siempre la misma exista o no la cuenta; límite de solicitudes por correo e IP</span></li><li class=\"ok\"><b>✅</b><span>El correo sale en el idioma de la cuenta, con plantilla HTML de marca y botón (SMTP con Resend; probado con el correo real)</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "frontend/src/Pages/Auth/ForgotPassword.vue · Flujo §2b · Spec 04 4.18",
+     "tag": "Hecho"
+    },
+    {
+     "id": "nueva-contrasena",
+     "title": "Nueva contraseña",
+     "copy": "/reset-password/…",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Nueva contraseña + confirmación, con ojo, pista y validación en línea</span></li><li class=\"ok\"><b>✅</b><span>Enlace usado o caducado: aviso y «Pedir un enlace nuevo»</span></li><li class=\"ok\"><b>✅</b><span>Al guardar: cierra las sesiones, levanta el bloqueo por intentos y vuelve al login con un aviso fijo en la tarjeta</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "frontend/src/Pages/Auth/ResetPassword.vue · Spec 04 4.18",
+     "tag": "Hecho"
+    },
+    {
+     "id": "bloqueo",
+     "title": "Bloqueo por intentos",
+     "copy": "5 fallos → 1 hora",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>django-axes bloquea tras 5 fallos (usuario + IP)</span></li><li class=\"ok\"><b>✅</b><span>Página «Demasiados intentos» traducida</span></li><li class=\"ok\"><b>✅</b><span>IP real detrás de proxy (AXES_PROXY_COUNT)</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "Esquema §3 · Flujo §7b",
+     "tag": "Hecho"
+    },
+    {
+     "id": "sesion-expirada",
+     "title": "Sesión expirada",
+     "copy": "30 min de inactividad",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Cierre de sesión por inactividad</span></li><li class=\"ok\"><b>✅</b><span>Mensaje «Tu sesión expiró» en el login</span></li><li class=\"ok\"><b>✅</b><span>Última actividad en la sesión (máx. 1 escritura por minuto)</span></li><li class=\"ok\"><b>✅</b><span>Tiempo editable en Ajustes → Seguridad (5-480 min)</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "apps/core/middleware.py · Esquema §5",
+     "tag": "Hecho"
+    }
+   ]
+  },
+  {
+   "id": "documentos",
+   "title": "Documentos (núcleo)",
+   "desc": "Subir, ver, buscar, editar y borrar documentos importantes.",
+   "foot": "PRD §4.2 · Flujo §3-5 · Esquema §2 y §6.",
+   "steps": [
+    {
+     "id": "doc-lista",
+     "title": "Lista de documentos",
+     "copy": "Buscar, filtrar y ordenar",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Tarjetas con miniatura (imagen, PDF y Word/Excel fiel con LibreOffice, también .doc/.xls), extensión, sticker de categoría, estrella y aviso de vencimiento; la lista no carga miniaturas</span></li><li class=\"ok\"><b>✅</b><span>Búsqueda sin acentos (nombre, archivo, nota y tags) con espera de 300 ms y atajo ⌘K</span></li><li class=\"ok\"><b>✅</b><span>Filtros: categoría y etiqueta (chips en carrusel con flechas), favoritos y por vencer (se combinan y viajan en la URL)</span></li><li class=\"ok\"><b>✅</b><span>Avisos (toast) compactos que se cierran a los 7 s y se pausan con el ratón</span></li><li class=\"ok\"><b>✅</b><span>Orden (recientes, nombre sin acentos, vencimiento) y vista cuadrícula/lista que se recuerda</span></li><li class=\"ok\"><b>✅</b><span>15 documentos por carga + botón «Cargar más» (con los mismos filtros) y contador; la URL guarda las páginas cargadas (`?page=N`)</span></li><li class=\"ok\"><b>✅</b><span>Estado «sin resultados» con «Limpiar filtros» y lista vacía con botón de subir</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "frontend/src/Pages/Documents/Index.vue · FilterBar.vue · Flujo §4",
+     "tag": "Hecho"
+    },
+    {
+     "id": "doc-subir",
+     "title": "Subir documento",
+     "copy": "Modal con arrastrar y soltar",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Elegir o arrastrar el archivo (la cámara llega con la app móvil)</span></li><li class=\"ok\"><b>✅</b><span>Nombre automático, categoría (stickers), tags (chips), nota y vencimiento</span></li><li class=\"ok\"><b>✅</b><span>Validar tipo real, 25 MB, HEIC→JPEG (navegador y servidor)</span></li><li class=\"ok\"><b>✅</b><span>Reverso opcional siempre visible; bloqueado si el archivo no es foto</span></li><li class=\"ok\"><b>✅</b><span>Miniatura y sha256 al subir</span></li><li class=\"ok\"><b>✅</b><span>Barra de progreso, aviso y registro de éxito/causa en la consola (navegador y servidor)</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "frontend/src/Components/Documents/UploadModal.vue · Flujo §3 · Esquema §6",
+     "tag": "Hecho"
+    },
+    {
+     "id": "doc-detalle",
+     "title": "Detalle del documento",
+     "copy": "Vista previa y acciones",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Vista previa: imagen, PDF incrustado (móvil: botón «Abrir PDF»), HEIC como JPEG</span></li><li class=\"ok\"><b>✅</b><span>Descarga autenticada (siempre adjunto) y «Abrir en una pestaña nueva»</span></li><li class=\"ok\"><b>✅</b><span>Categoría, tags, vencimiento, tamaño, fecha y archivo original; huella sha256 en «Detalles técnicos»</span></li><li class=\"ok\"><b>✅</b><span>Marcar / quitar favorito</span></li><li class=\"ok\"><b>✅</b><span>Documento ajeno o inexistente → 404 (con aviso en el log)</span></li><li class=\"ok\"><b>✅</b><span>Reverso de una foto: se voltea con un toque o deslizando (pista tenue «Toca para ver el reverso»); añadir, cambiar, descargar y quitar</span></li><li class=\"ok\"><b>✅</b><span>Animación de carga (destello + anillo «Cargando documento…») mientras llega la imagen</span></li><li class=\"ok\"><b>✅</b><span>Pantalla completa con botón abajo a la derecha (imagen, reverso y PDF), con una View Transition leve al abrir y cerrar</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "frontend/src/Pages/Documents/Show.vue · Flujo §5",
+     "tag": "Hecho"
+    },
+    {
+     "id": "doc-editar",
+     "title": "Editar y reemplazar",
+     "copy": "Metadatos o archivo",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Editar nombre, categoría, tags, nota y vencimiento (errores junto a cada campo)</span></li><li class=\"ok\"><b>✅</b><span>Reemplazar archivo: mismas validaciones que la subida; conserva nombre, categoría, tags y nota</span></li><li class=\"ok\"><b>✅</b><span>El archivo anterior se borra solo al confirmar la operación</span></li><li class=\"ok\"><b>✅</b><span>Registro en consola de cada edición y reemplazo (éxito o causa)</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "frontend/src/Components/Documents/EditDocumentModal.vue · ReplaceFileModal.vue · Flujo §5",
+     "tag": "Hecho"
+    },
+    {
+     "id": "doc-eliminar",
+     "title": "Mover a la papelera",
+     "copy": "«¿Mover a la papelera?»",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Selección múltiple en la lista (cuadrícula y lista): «Seleccionar», casillas, barra inferior y confirmación en bloque</span></li><li class=\"ok\"><b>✅</b><span>Diálogo de confirmación con el nombre del documento</span></li><li class=\"ok\"><b>✅</b><span>Va a la papelera con archivos y etiquetas (30 días para restaurarlo)</span></li><li class=\"ok\"><b>✅</b><span>Aviso «Documento movido a la papelera…» con botón «Deshacer» y registro en consola</span></li><li class=\"ok\"><b>✅</b><span>Menú «⋯» en cada tarjeta (abrir, favorito, editar, papelera) y Mayús+clic para elegir un rango</span></li><li class=\"ok\"><b>✅</b><span>Notas: selección múltiple y «Papelera» en bloque (también con «Deshacer»)</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "frontend/src/Components/Ui/ConfirmDialog.vue · Flujo §5 · Spec 04",
+     "tag": "Hecho"
+    },
+    {
+     "id": "papelera",
+     "title": "Papelera",
+     "copy": "/trash/ · 30 días",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Documentos y notas borrados, con «En la papelera desde…» y días que faltan</span></li><li class=\"ok\"><b>✅</b><span>Restaurar · Eliminar definitivamente · Vaciar papelera (cada uno con confirmación, claro y oscuro)</span></li><li class=\"ok\"><b>✅</b><span>A los 30 días se elimina solo (`make purge`, cron diario; también al abrir la papelera)</span></li><li class=\"ok\"><b>✅</b><span>Selección múltiple: casillas, «Seleccionar todos» y barra para restaurar o eliminar en bloque</span></li><li class=\"ok\"><b>✅</b><span>Enlace en el menú lateral y en la barra inferior del móvil</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "frontend/src/Pages/Trash/Index.vue · Spec 04 D1-D5 · 4.7",
+     "tag": "Hecho"
+    }
+   ]
+  },
+  {
+   "id": "organizacion",
+   "title": "Organizar y dividir",
+   "desc": "Categorías por usuario (8 base con candado + propias) y etiquetas libres. Se gestionan en Ajustes → Organización.",
+   "foot": "PRD §4.4 · Flujo §7 · Esquema §2.",
+   "steps": [
+    {
+     "id": "org-categorias",
+     "title": "Categorías",
+     "copy": "Por usuario, con candado",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Cada cuenta tiene sus 8 categorías base (bloqueadas) y su número de documentos</span></li><li class=\"ok\"><b>✅</b><span>Candado: cerrado = no se puede eliminar; se abre y se cierra con un clic</span></li><li class=\"ok\"><b>✅</b><span>Las base eliminadas se restauran (una o todas) y vuelven bloqueadas</span></li><li class=\"ok\"><b>✅</b><span>Crear, renombrar y cambiar el color de cualquier categoría (8 colores pastel)</span></li><li class=\"ok\"><b>✅</b><span>No admite nombres repetidos (compara también con la traducción)</span></li><li class=\"ok\"><b>✅</b><span>Borrar con confirmación; con candado el botón se desactiva; con documentos pide «Mover sus documentos a…» y lo hace en un paso</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "frontend/src/Components/Documents/OrganizationTab.vue · Esquema §2 Category",
+     "tag": "Hecho"
+    },
+    {
+     "id": "org-tags",
+     "title": "Etiquetas",
+     "copy": "Libres, por usuario",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Lista con el número de documentos de cada una</span></li><li class=\"ok\"><b>✅</b><span>Renombrar (sin repetir nombres) y borrar con confirmación (no borra documentos)</span></li><li class=\"ok\"><b>✅</b><span>«Eliminar N etiquetas sin uso» de una vez</span></li><li class=\"ok\"><b>✅</b><span>Filtro por etiqueta en la lista de documentos</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "Esquema §2 Tag",
+     "tag": "Hecho"
+    }
+   ]
+  },
+  {
+   "id": "notas",
+   "title": "Notas",
+   "desc": "Notas independientes (con vencimiento y recordatorio), avisos y nota asociada a cada documento.",
+   "foot": "PRD §4.3 · Flujo §6 · Spec 03 §11.",
+   "steps": [
+    {
+     "id": "notas-lista",
+     "title": "Lista de notas",
+     "copy": "Tarjetas, búsqueda y orden",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Tarjetas con título, primeras líneas y fecha de edición; «Cargar más» (15 por carga)</span></li><li class=\"ok\"><b>✅</b><span>Búsqueda sin acentos en título y contenido (300 ms, ⌘K); orden por última edición o título A-Z</span></li><li class=\"ok\"><b>✅</b><span>Estados vacío y «sin resultados» con «Borrar búsqueda»; la URL guarda búsqueda y orden</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "frontend/src/Pages/Notes/Index.vue · Spec 03 §5",
+     "tag": "Hecho"
+    },
+    {
+     "id": "notas-editor",
+     "title": "Crear / editar nota",
+     "copy": "Modal: título + contenido",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>«Nueva nota» y tocar una tarjeta abren el mismo modal; título obligatorio, contenido opcional (20 000 caracteres, con contador)</span></li><li class=\"ok\"><b>✅</b><span>Errores junto al campo que se borran al corregir, sin toast de error repetido; aviso «Nota creada» / «Cambios guardados» (7 s)</span></li><li class=\"ok\"><b>✅</b><span>Cerrar con cambios sin guardar pregunta «¿Descartar los cambios?»</span></li><li class=\"ok\"><b>✅</b><span>Eliminar con confirmación: va a la papelera (30 días)</span></li><li class=\"ok\"><b>✅</b><span>El texto se muestra siempre como texto (nada de HTML); los logs no guardan título ni contenido</span></li><li class=\"ok\"><b>✅</b><span>Fecha de vencimiento y «Recordarme el» (fecha y hora) opcionales; un recordatorio pasado se rechaza; orden por vencimiento</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "frontend/src/Components/Notes/NoteModal.vue · Spec 03 D1-D8",
+     "tag": "Hecho"
+    },
+    {
+     "id": "notas-avisos",
+     "title": "Avisos",
+     "copy": "Campana + /reminders/",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Campana en la cabecera con el número de avisos pendientes (notas y documentos)</span></li><li class=\"ok\"><b>✅</b><span>Recordatorios (con «Entendido» y «Marcar todos»), Vencidos, Por vencer (≤ 30 días) y Próximos</span></li><li class=\"ok\"><b>✅</b><span>Cada aviso abre su nota (modal) o su documento; al entrar, «Tienes N avisos pendientes»</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "frontend/src/Pages/Reminders/Index.vue · Spec 03 D9-D11",
+     "tag": "Hecho"
+    },
+    {
+     "id": "nota-documento",
+     "title": "Nota del documento",
+     "copy": "Dentro del detalle",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Se edita desde «Editar» en el detalle del documento (campo «Nota»)</span></li><li class=\"ok\"><b>✅</b><span>No aparece en /notes; sí en la búsqueda de documentos</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "Flujo §6 punto 3",
+     "tag": "Hecho"
+    }
+   ]
+  },
+  {
+   "id": "ajustes",
+   "title": "Ajustes y cuenta",
+   "desc": "Perfil, seguridad y administración de usuarios.",
+   "foot": "PRD §4.1 · Flujo §7.",
+   "steps": [
+    {
+     "id": "aj-perfil",
+     "title": "Perfil",
+     "copy": "Nombre, idioma y tema",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Editar nombre</span></li><li class=\"ok\"><b>✅</b><span>Idioma de la interfaz (ES/EN, guardado en el perfil)</span></li><li class=\"ok\"><b>✅</b><span>Tema: Claro / Oscuro (perfil + navegador); sin elegir, el del navegador</span></li><li class=\"ok\"><b>✅</b><span>«Instalar la app» (PWA): botón del navegador, pasos de iPhone o del menú; página «Sin conexión»</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "frontend/src/Pages/Settings/Index.vue",
+     "tag": "Hecho"
+    },
+    {
+     "id": "aj-notificaciones",
+     "title": "Notificaciones",
+     "copy": "Push en este dispositivo",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-wip\">🟡 Parcial</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Activar / desactivar / enviar una prueba; explica navegador no compatible, bloqueado o iPhone sin instalar</span></li><li class=\"ok\"><b>✅</b><span>`send_reminders` envía «Recordatorio» / «Por vencer» una sola vez (cron cada 15 min; `make reminders`)</span></li><li class=\"wip\"><b>🟡</b><span>Entrega real sin probar fuera de la herramienta (spec 03 R6); falta el cron de producción (R7)</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "frontend/src/Components/Settings/NotificationsTab.vue · Spec 03 D12-D15",
+     "tag": "Parcial"
+    },
+    {
+     "id": "aj-seguridad",
+     "title": "Seguridad",
+     "copy": "Email, contraseña, sesión",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Cambiar email (pide contraseña actual)</span></li><li class=\"ok\"><b>✅</b><span>Cambiar contraseña con validadores</span></li><li class=\"ok\"><b>✅</b><span>Elegir minutos de inactividad</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "frontend/src/Pages/Settings/Index.vue",
+     "tag": "Hecho"
+    },
+    {
+     "id": "aj-apariencia",
+     "title": "Apariencia",
+     "copy": "Letra, contraste, animaciones",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Tema Automático / Claro / Oscuro (en Perfil)</span></li><li class=\"ok\"><b>✅</b><span>Tamaño de letra normal, grande o muy grande</span></li><li class=\"ok\"><b>✅</b><span>Alto contraste y animaciones activadas o desactivadas (se guardan en el navegador)</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "frontend/src/Pages/Settings/Index.vue · composables/useAppearance.ts · Spec 04 4.17",
+     "tag": "Hecho"
+    },
+    {
+     "id": "aj-actividad",
+     "title": "Actividad",
+     "copy": "Dispositivos e historial",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Dispositivos conectados («Este dispositivo»); cerrar uno o todos los demás, con confirmación</span></li><li class=\"ok\"><b>✅</b><span>Historial: últimas 100 acciones (inicios de sesión, intentos fallidos, subidas, papelera…); 180 días</span></li><li class=\"ok\"><b>✅</b><span>Enlace al documento o la nota si sigue existiendo</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "frontend/src/Components/Settings/ActivityTab.vue · Spec 04 D6-D7",
+     "tag": "Hecho"
+    },
+    {
+     "id": "aj-usuarios",
+     "title": "Usuarios (admin)",
+     "copy": "Crear cuentas",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Crear usuario con contraseña temporal</span></li><li class=\"ok\"><b>✅</b><span>Lista de usuarios</span></li><li class=\"ok\"><b>✅</b><span>Solo visible para admin</span></li><li class=\"wip\"><b>🟡</b><span>Contraseña temporal para otra cuenta: TEMPORAL, solo en desarrollo; ocultar antes de producción (spec 04 D8)</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "apps/users/views.py",
+     "tag": "Hecho"
+    }
+   ]
+  },
+  {
+   "id": "transversal",
+   "title": "Transversal",
+   "desc": "Lo que atraviesa todas las pantallas: navegación, idioma/tema y estados del sistema.",
+   "foot": "Flujo §7b y §8 · UI/UX §5-6.",
+   "steps": [
+    {
+     "id": "trans-nav",
+     "title": "Navegación",
+     "copy": "Sidebar y barra inferior",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Sidebar (escritorio) y barra inferior (móvil)</span></li><li class=\"ok\"><b>✅</b><span>Documentos · Notas · Ajustes</span></li><li class=\"ok\"><b>✅</b><span>Estilo híbrido: ítem activo amarillo con sombra dura</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "frontend/src/Layouts/AppLayout.vue",
+     "tag": "Hecho"
+    },
+    {
+     "id": "trans-idioma-tema",
+     "title": "Idioma y tema",
+     "copy": "Traducciones .po + claro/oscuro",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Interruptor solo Claro / Oscuro; arranca con el tema del navegador</span></li><li class=\"ok\"><b>✅</b><span>.po por app (core, users, documents, notes) y $_() en Vue</span></li><li class=\"ok\"><b>✅</b><span>Tokens claro/oscuro del estilo híbrido</span></li><li class=\"ok\"><b>✅</b><span>Fuentes Space Grotesk e Inter empaquetadas</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "TRD §6 · UI/UX §2 y §6",
+     "tag": "Hecho"
+    },
+    {
+     "id": "trans-errores",
+     "title": "Estados del sistema",
+     "copy": "403 · 404 · 500 · vacíos",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-wip\">🟡 Parcial</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Páginas 403/404/500 con botón «Volver a Documentos» (la 404 también se ve en desarrollo)</span></li><li class=\"ok\"><b>✅</b><span>Raíz «/»: al login sin sesión, a Documentos con sesión</span></li><li class=\"ok\"><b>✅</b><span>Avisos de éxito y error (flash)</span></li><li class=\"ok\"><b>✅</b><span>Estados vacíos de Documentos con botón de acción («Subir documento», «Limpiar filtros»)</span></li><li class=\"ok\"><b>✅</b><span>Estado vacío de Notas con botón «Nueva nota»</span></li><li class=\"ok\"><b>✅</b><span>Responsive revisado: todas las pantallas a 375, 768 y 1280 px, claro y oscuro (falta la pasada en inglés)</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "Flujo §7b",
+     "tag": "Parcial"
+    }
+   ]
+  },
+  {
+   "id": "cimientos",
+   "title": "Cimientos técnicos (Fase 0.5)",
+   "desc": "Primer bloque de código: la base sobre la que se construye todo lo demás.",
+   "foot": "Spec 01 §7 · Plan Fase 0.5.",
+   "steps": [
+    {
+     "id": "cim-convenciones",
+     "title": "Convenciones y CI",
+     "copy": "Calidad desde el inicio",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-wip\">🟡 Parcial</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>CLAUDE.md</span></li><li class=\"ok\"><b>✅</b><span>Makefile (make up, test, check, translations…)</span></li><li class=\"ok\"><b>✅</b><span>ruff</span></li><li class=\"todo\"><b>⬜</b><span>ESLint</span></li><li class=\"ok\"><b>✅</b><span>pytest + conftest.py</span></li><li class=\"ok\"><b>✅</b><span>GitHub Actions (archivo creado; aún no ejecutado en GitHub)</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "Spec 01 §7.1",
+     "tag": "Parcial"
+    },
+    {
+     "id": "cim-build",
+     "title": "Versiones y build",
+     "copy": "Producción segura",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Django 5.2 LTS · Inertia v2</span></li><li class=\"ok\"><b>✅</b><span>django-vite + WhiteNoise (build de producción verificado con gunicorn)</span></li><li class=\"ok\"><b>✅</b><span>Seguridad: DEBUG, SECRET_KEY, cookies, HSTS</span></li><li class=\"ok\"><b>✅</b><span>ATOMIC_REQUESTS · axes por usuario + IP</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "Spec 01 §7.2",
+     "tag": "Hecho"
+    },
+    {
+     "id": "cim-i18n",
+     "title": "Traducciones por app",
+     "copy": "gettext + .po",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>locale/ en core, users, documents, notes</span></li><li class=\"ok\"><b>✅</b><span>LOCALE_PATHS · APP_LOCALES · JS_INFO_DICT</span></li><li class=\"ok\"><b>✅</b><span>Middleware de idioma + User.language</span></li><li class=\"ok\"><b>✅</b><span>generate_i18n_js y extract_translations</span></li><li class=\"ok\"><b>✅</b><span>vue-i18n retirado</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "TRD §6 · Spec 01 §7.3",
+     "tag": "Hecho"
+    },
+    {
+     "id": "cim-estilo",
+     "title": "Estilo híbrido",
+     "copy": "Quiet Archive × DocuPunk",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-wip\">🟡 Parcial</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Tokens claro/oscuro en variables CSS + Tailwind</span></li><li class=\"ok\"><b>✅</b><span>useTheme: Claro/Oscuro y, sin elección, el del navegador</span></li><li class=\"wip\"><b>🟡</b><span>Componentes base: botón, tarjeta, sticker, input y select listos; chip y modal se crean al usarse</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "UI/UX v3 · Spec 01 §7.4",
+     "tag": "Parcial"
+    },
+    {
+     "id": "cim-app",
+     "title": "Capa de aplicación",
+     "copy": "Patrón Corpus",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>inertia_compat (flash de un solo uso)</span></li><li class=\"ok\"><b>✅</b><span>Marshmallow para validar</span></li><li class=\"ok\"><b>✅</b><span>Middleware de sesión corregido</span></li><li class=\"ok\"><b>✅</b><span>POST /login unificado y páginas de error</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "Spec 01 §7.5",
+     "tag": "Hecho"
+    },
+    {
+     "id": "cim-archivos",
+     "title": "Archivos y tests",
+     "copy": "Dependencias y pruebas",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-ok\">✅ Hecho</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>pillow, pillow-heif, pypdfium2 instaladas (se usan en la Fase 2)</span></li><li class=\"ok\"><b>✅</b><span>unaccent: migración + búsqueda con prueba</span></li><li class=\"ok\"><b>✅</b><span>Tests: 37 backend + 8 frontend</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "Spec 01 §7.6-7.7",
+     "tag": "Hecho"
+    }
+   ]
+  },
+  {
+   "id": "despues",
+   "title": "Después (móvil y mejoras)",
+   "desc": "Pospuesto hasta cerrar la arquitectura base y que la app funcione bien en local.",
+   "foot": "Plan Fase 5 · Futuras mejoras.",
+   "steps": [
+    {
+     "id": "des-movil",
+     "title": "App móvil (Capacitor)",
+     "copy": "Android / iOS",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-later\">⏸ Pospuesto</div><ul class=\"dv-ul\"><li class=\"later\"><b>⏸</b><span>Cámara nativa para subir</span></li><li class=\"later\"><b>⏸</b><span>Pull-to-refresh y swipe actions</span></li><li class=\"later\"><b>⏸</b><span>Haptics y safe areas</span></li><li class=\"later\"><b>⏸</b><span>Carpeta mobile/</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "Plan Fase 5",
+     "tag": "Pospuesto"
+    },
+    {
+     "id": "des-recordatorios",
+     "title": "Recordatorios de vencimiento",
+     "copy": "Email / push",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-later\">⏸ Pospuesto</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Aviso push al vencer y en /reminders/ (spec 03)</span></li><li class=\"later\"><b>⏸</b><span>Email 30/15/7 días antes</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "Futuras mejoras",
+     "tag": "Pospuesto"
+    },
+    {
+     "id": "des-papelera",
+     "title": "Exportar y versiones",
+     "copy": "No perder documentos",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-later\">⏸ Pospuesto</div><ul class=\"dv-ul\"><li class=\"ok\"><b>✅</b><span>Papelera con retención de 30 días (hecha, spec 04)</span></li><li class=\"ok\"><b>✅</b><span>Copias de seguridad: `make backup` (pg_dump → bucket de respaldo en R2, retención 30 días) y `make restore`</span></li><li class=\"later\"><b>⏸</b><span>Programar el cron y ensayar con el bucket real</span></li><li class=\"later\"><b>⏸</b><span>Exportar todo en ZIP</span></li><li class=\"later\"><b>⏸</b><span>Versionado de reemplazos</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "Futuras mejoras",
+     "tag": "Pospuesto"
+    },
+    {
+     "id": "des-seguridad",
+     "title": "Seguridad extra",
+     "copy": "2FA, biometría, cifrado",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-later\">⏸ Pospuesto</div><ul class=\"dv-ul\"><li class=\"later\"><b>⏸</b><span>2FA (TOTP)</span></li><li class=\"later\"><b>⏸</b><span>Biometría en móvil</span></li><li class=\"later\"><b>⏸</b><span>Cifrado propio de la aplicación</span></li><li class=\"later\"><b>⏸</b><span>Auditoría de accesos</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "Futuras mejoras · TRD §5",
+     "tag": "Pospuesto"
+    },
+    {
+     "id": "des-mejoras",
+     "title": "Ronda de mejoras (tras la etapa visual)",
+     "copy": "Revisar con pantallas reales",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-later\">⏸ Pospuesto</div><ul class=\"dv-ul\"><li class=\"later\"><b>⏸</b><span>Probar la interfaz con datos reales y pulir diseño y experiencia</span></li><li class=\"later\"><b>⏸</b><span>Añadir capturas reales a este tablero</span></li><li class=\"later\"><b>⏸</b><span>Registrar los cambios en el brief de UI/UX</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "Plan Fase 4.5",
+     "tag": "Pospuesto"
+    },
+    {
+     "id": "des-comercial",
+     "title": "Versión comercial",
+     "copy": "Si el uso personal funciona bien",
+     "body": "<div class=\"dv\"><div class=\"dv-st dv-later\">⏸ Pospuesto</div><ul class=\"dv-ul\"><li class=\"later\"><b>⏸</b><span>Registro y recuperación de contraseña</span></li><li class=\"later\"><b>⏸</b><span>Planes, cuotas y cobro</span></li><li class=\"later\"><b>⏸</b><span>Términos, privacidad, eliminar cuenta</span></li></ul><div class=\"dv-ph\">📷 Captura pendiente · aún no existe el frontend de esta pantalla</div></div>",
+     "caption": "Futuras mejoras",
+     "tag": "Pospuesto"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "arr-clonar",
+   "to": "arr-env",
+   "type": "sequence",
+   "label": ""
+  },
+  {
+   "from": "arr-env",
+   "to": "arr-up",
+   "type": "sequence",
+   "label": ""
+  },
+  {
+   "from": "arr-up",
+   "to": "arr-migrate",
+   "type": "sequence",
+   "label": ""
+  },
+  {
+   "from": "arr-migrate",
+   "to": "arr-superuser",
+   "type": "sequence",
+   "label": ""
+  },
+  {
+   "from": "arr-superuser",
+   "to": "arr-abrir",
+   "type": "sequence",
+   "label": ""
+  },
+  {
+   "from": "cim-convenciones",
+   "to": "cim-build",
+   "type": "sequence",
+   "label": ""
+  },
+  {
+   "from": "cim-build",
+   "to": "cim-i18n",
+   "type": "sequence",
+   "label": ""
+  },
+  {
+   "from": "cim-i18n",
+   "to": "cim-estilo",
+   "type": "sequence",
+   "label": ""
+  },
+  {
+   "from": "cim-estilo",
+   "to": "cim-app",
+   "type": "sequence",
+   "label": ""
+  },
+  {
+   "from": "cim-app",
+   "to": "cim-archivos",
+   "type": "sequence",
+   "label": ""
+  },
+  {
+   "from": "login",
+   "to": "bloqueo",
+   "type": "sequence",
+   "label": "5 fallos"
+  },
+  {
+   "from": "login",
+   "to": "olvide",
+   "type": "branch",
+   "label": "olvidé mi contraseña"
+  },
+  {
+   "from": "olvide",
+   "to": "nueva-contrasena",
+   "type": "sequence",
+   "label": "enlace del correo"
+  },
+  {
+   "from": "nueva-contrasena",
+   "to": "login",
+   "type": "branch",
+   "label": "contraseña nueva"
+  },
+  {
+   "from": "doc-lista",
+   "to": "doc-subir",
+   "type": "sequence",
+   "label": "+ Subir"
+  },
+  {
+   "from": "doc-subir",
+   "to": "doc-detalle",
+   "type": "sequence",
+   "label": "se guarda"
+  },
+  {
+   "from": "doc-detalle",
+   "to": "doc-editar",
+   "type": "sequence",
+   "label": "Editar"
+  },
+  {
+   "from": "doc-detalle",
+   "to": "doc-eliminar",
+   "type": "branch",
+   "label": "Eliminar"
+  },
+  {
+   "from": "doc-eliminar",
+   "to": "papelera",
+   "type": "sequence",
+   "label": "a la papelera"
+  },
+  {
+   "from": "org-categorias",
+   "to": "org-tags",
+   "type": "sequence",
+   "label": ""
+  },
+  {
+   "from": "notas-lista",
+   "to": "notas-editor",
+   "type": "sequence",
+   "label": "+ Nueva"
+  },
+  {
+   "from": "aj-perfil",
+   "to": "aj-seguridad",
+   "type": "sequence",
+   "label": ""
+  },
+  {
+   "from": "aj-seguridad",
+   "to": "aj-actividad",
+   "type": "sequence",
+   "label": ""
+  },
+  {
+   "from": "aj-actividad",
+   "to": "aj-usuarios",
+   "type": "sequence",
+   "label": "admin"
+  },
+  {
+   "from": "arr-abrir",
+   "to": "login",
+   "type": "branch",
+   "label": "abrir la app"
+  },
+  {
+   "from": "login",
+   "to": "doc-lista",
+   "type": "branch",
+   "label": "login correcto"
+  },
+  {
+   "from": "sesion-expirada",
+   "to": "login",
+   "type": "branch",
+   "label": "vuelve a entrar"
+  },
+  {
+   "from": "doc-lista",
+   "to": "org-categorias",
+   "type": "branch",
+   "label": "gestionar"
+  },
+  {
+   "from": "doc-detalle",
+   "to": "nota-documento",
+   "type": "branch",
+   "label": "nota"
+  }
+ ],
+ "positions": {
+  "arr-clonar": {
+   "x": 420,
+   "y": 260,
+   "w": 504
+  },
+  "arr-env": {
+   "x": 1040,
+   "y": 260,
+   "w": 504
+  },
+  "arr-up": {
+   "x": 1660,
+   "y": 260,
+   "w": 504
+  },
+  "arr-migrate": {
+   "x": 2280,
+   "y": 260,
+   "w": 504
+  },
+  "arr-superuser": {
+   "x": 2900,
+   "y": 260,
+   "w": 504
+  },
+  "arr-abrir": {
+   "x": 3520,
+   "y": 260,
+   "w": 504
+  },
+  "login": {
+   "x": 420,
+   "y": 950,
+   "w": 504
+  },
+  "olvide": {
+   "x": 1040,
+   "y": 950,
+   "w": 504
+  },
+  "nueva-contrasena": {
+   "x": 1660,
+   "y": 950,
+   "w": 504
+  },
+  "bloqueo": {
+   "x": 2280,
+   "y": 950,
+   "w": 504
+  },
+  "sesion-expirada": {
+   "x": 2900,
+   "y": 950,
+   "w": 504
+  },
+  "doc-lista": {
+   "x": 420,
+   "y": 1640,
+   "w": 504
+  },
+  "doc-subir": {
+   "x": 1040,
+   "y": 1640,
+   "w": 504
+  },
+  "doc-detalle": {
+   "x": 1660,
+   "y": 1640,
+   "w": 504
+  },
+  "doc-editar": {
+   "x": 2280,
+   "y": 1640,
+   "w": 504
+  },
+  "doc-eliminar": {
+   "x": 2900,
+   "y": 1640,
+   "w": 504
+  },
+  "papelera": {
+   "x": 3520,
+   "y": 1640,
+   "w": 504
+  },
+  "org-categorias": {
+   "x": 420,
+   "y": 2330,
+   "w": 504
+  },
+  "org-tags": {
+   "x": 1040,
+   "y": 2330,
+   "w": 504
+  },
+  "notas-lista": {
+   "x": 420,
+   "y": 3020,
+   "w": 504
+  },
+  "notas-editor": {
+   "x": 1040,
+   "y": 3020,
+   "w": 504
+  },
+  "notas-avisos": {
+   "x": 1660,
+   "y": 3020,
+   "w": 504
+  },
+  "nota-documento": {
+   "x": 2280,
+   "y": 3020,
+   "w": 504
+  },
+  "aj-perfil": {
+   "x": 420,
+   "y": 3710,
+   "w": 504
+  },
+  "aj-notificaciones": {
+   "x": 1040,
+   "y": 3710,
+   "w": 504
+  },
+  "aj-seguridad": {
+   "x": 1660,
+   "y": 3710,
+   "w": 504
+  },
+  "aj-apariencia": {
+   "x": 2280,
+   "y": 3710,
+   "w": 504
+  },
+  "aj-actividad": {
+   "x": 2900,
+   "y": 3710,
+   "w": 504
+  },
+  "aj-usuarios": {
+   "x": 3520,
+   "y": 3710,
+   "w": 504
+  },
+  "trans-nav": {
+   "x": 420,
+   "y": 4400,
+   "w": 504
+  },
+  "trans-idioma-tema": {
+   "x": 1040,
+   "y": 4400,
+   "w": 504
+  },
+  "trans-errores": {
+   "x": 1660,
+   "y": 4400,
+   "w": 504
+  },
+  "cim-convenciones": {
+   "x": 420,
+   "y": 5090,
+   "w": 504
+  },
+  "cim-build": {
+   "x": 1040,
+   "y": 5090,
+   "w": 504
+  },
+  "cim-i18n": {
+   "x": 1660,
+   "y": 5090,
+   "w": 504
+  },
+  "cim-estilo": {
+   "x": 2280,
+   "y": 5090,
+   "w": 504
+  },
+  "cim-app": {
+   "x": 2900,
+   "y": 5090,
+   "w": 504
+  },
+  "cim-archivos": {
+   "x": 3520,
+   "y": 5090,
+   "w": 504
+  },
+  "des-movil": {
+   "x": 420,
+   "y": 5780,
+   "w": 504
+  },
+  "des-recordatorios": {
+   "x": 1040,
+   "y": 5780,
+   "w": 504
+  },
+  "des-papelera": {
+   "x": 1660,
+   "y": 5780,
+   "w": 504
+  },
+  "des-seguridad": {
+   "x": 2280,
+   "y": 5780,
+   "w": 504
+  },
+  "des-mejoras": {
+   "x": 2900,
+   "y": 5780,
+   "w": 504
+  },
+  "des-comercial": {
+   "x": 3520,
+   "y": 5780,
+   "w": 504
+  }
+ }
+}

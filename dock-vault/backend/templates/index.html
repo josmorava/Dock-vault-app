@@ -1,24 +1,34 @@
-<!doctype html>
-<html lang="es">
+{% load static django_vite js_translation_tags %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE|slice:':2' }}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>DocVault</title>
+    <link rel="icon" href="{% static 'favicon/favicon.ico' %}" sizes="48x48" />
+    <link rel="icon" href="{% static 'favicon/favicon.svg' %}" type="image/svg+xml" />
+    <link rel="icon" href="{% static 'favicon/favicon-32.png' %}" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="{% static 'favicon/apple-touch-icon.png' %}" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#F7F7F6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111213" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="DocVault" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <script>
+      // Aplica el tema antes de pintar para evitar el parpadeo: la elección guardada (light | dark) y, si no hay
+      // ninguna, la preferencia del navegador
       (function () {
-        var stored = localStorage.getItem("docvault-theme");
-        var dark = stored ? stored === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var mode = "";
+        try { mode = localStorage.getItem("docvault-theme") || ""; } catch (e) {}
+        var dark = mode === "dark" || (mode !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
         document.documentElement.classList.toggle("dark", dark);
       })();
     </script>
-    {% if debug %}
-      <script type="module" src="http://localhost:5173/@vite/client"></script>
-      <script type="module" src="http://localhost:5173/src/main.ts"></script>
-    {% else %}
-      {% load static %}
-      <link rel="stylesheet" href="{% static 'assets/main.css' %}" />
-      <script type="module" src="{% static 'assets/main.js' %}"></script>
-    {% endif %}
+    <script>window.__DJANGO_LANG__ = "{{ LANGUAGE_CODE|escapejs }}";</script>
+    {% js_translation %}
+    {% vite_hmr_client %}
+    {% vite_asset 'src/main.ts' %}
   </head>
   <body>
     {% block inertia %}{% endblock %}

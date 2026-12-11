@@ -1,0 +1,159 @@
+# DocVault — traducciones.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: DocVault\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 13:05-0500\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DocVault\n"
+"Language-Team: es\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: decorators.py
+msgid "A valid JSON body is required."
+msgstr "Se requiere un cuerpo JSON válido."
+
+#: middleware.py
+msgid "Your session expired. Please sign in again."
+msgstr "Tu sesión expiró. Inicia sesión de nuevo."
+
+#: push.py
+msgid "Reminder"
+msgstr "Recordatorio"
+
+#: push.py
+msgid "Expired"
+msgstr "Vencido"
+
+#: push.py
+msgid "Expiring soon"
+msgstr "Por vencer"
+
+#: schemas.py
+msgid "This field is required."
+msgstr "Este campo es obligatorio."
+
+#: schemas.py
+msgid "Enter a valid email address."
+msgstr "Escribe un email válido."
+
+#: storage.py
+msgid "The file is empty."
+msgstr "El archivo está vacío."
+
+#: storage.py
+#, python-format
+msgid "The file is too large (maximum %(max)s MB)."
+msgstr "El archivo es demasiado grande (máximo %(max)s MB)."
+
+#: storage.py
+#, python-format
+msgid "File type not allowed. Allowed types: %(types)s."
+msgstr "Tipo de archivo no permitido. Tipos permitidos: %(types)s."
+
+#: storage.py
+msgid "The file content does not match its extension."
+msgstr "El contenido del archivo no coincide con su extensión."
+
+#: storage.py
+msgid "The image is damaged or not supported."
+msgstr "La imagen está dañada o no es compatible."
+
+#: templates/offline.html
+msgid "No connection"
+msgstr "Sin conexión"
+
+#: templates/offline.html
+msgid ""
+"DocVault needs the internet to show your documents. Your files are safe; try"
+" again when you are back online."
+msgstr ""
+"DocVault necesita internet para mostrar tus documentos. Tus archivos están a"
+" salvo; vuelve a intentarlo cuando tengas conexión."
+
+#: templates/offline.html
+msgid "Try again"
+msgstr "Reintentar"
+
+#: trash.py
+msgid "Document restored."
+msgstr "Documento restaurado."
+
+#: trash.py
+msgid "Note restored."
+msgstr "Nota restaurada."
+
+#: trash.py
+msgid "Permanently deleted."
+msgstr "Eliminado para siempre."
+
+#: trash.py
+#, python-format
+msgid "%(count)s item permanently deleted."
+msgid_plural "%(count)s items permanently deleted."
+msgstr[0] "%(count)s elemento eliminado para siempre."
+msgstr[1] "%(count)s elementos eliminados para siempre."
+
+#: trash.py
+#, python-format
+msgid "%(count)s item restored."
+msgid_plural "%(count)s items restored."
+msgstr[0] "%(count)s elemento restaurado."
+msgstr[1] "%(count)s elementos restaurados."
+
+#: views.py
+msgid "Bad request"
+msgstr "Solicitud no válida"
+
+#: views.py
+msgid "We could not understand that request."
+msgstr "No pudimos entender esa solicitud."
+
+#: views.py
+msgid "Access denied"
+msgstr "Acceso denegado"
+
+#: views.py
+msgid "You do not have permission to see this page."
+msgstr "No tienes permiso para ver esta página."
+
+#: views.py
+msgid "Page not found"
+msgstr "Página no encontrada"
+
+#: views.py
+msgid "The page you are looking for does not exist."
+msgstr "La página que buscas no existe."
+
+#: views.py
+msgid "Something went wrong"
+msgstr "Algo salió mal"
+
+#: views.py
+msgid "Please try again in a moment."
+msgstr "Inténtalo de nuevo en un momento."
+
+#: views.py
+msgid "Your important documents and notes, safe and at hand."
+msgstr "Tus documentos y notas importantes, seguros y a mano."
+
+#: views.py
+msgid "Documents"
+msgstr "Documentos"
+
+#: views.py
+msgid "Notes"
+msgstr "Notas"
+
+#: views.py
+msgid "Notices"
+msgstr "Avisos"
+
+#: views.py
+msgid "Done."
+msgstr "Listo."

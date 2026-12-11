@@ -1,0 +1,12 @@
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["migrations", "staticfiles", "static", "mediafiles"]
+
+[tool.ruff.lint]
+# E/W = pycodestyle · F = pyflakes · I = isort · B = bugbear · UP = pyupgrade
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["apps", "config", "utils"]

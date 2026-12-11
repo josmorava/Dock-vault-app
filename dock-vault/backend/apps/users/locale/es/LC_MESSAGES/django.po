@@ -1,0 +1,286 @@
+# DocVault — traducciones.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: DocVault\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 02:19-0500\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DocVault\n"
+"Language-Team: es\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: activity.py
+msgid "Signed in"
+msgstr "Inició sesión"
+
+#: activity.py
+msgid "Failed sign-in attempt"
+msgstr "Intento fallido de inicio de sesión"
+
+#: activity.py
+msgid "Signed out"
+msgstr "Cerró sesión"
+
+#: activity.py
+msgid "Changed the password"
+msgstr "Cambió la contraseña"
+
+#: activity.py
+msgid "Asked to reset the password by email"
+msgstr "Pidió restablecer la contraseña por correo"
+
+#: activity.py
+msgid "Reset the password with the email link"
+msgstr "Restableció la contraseña con el enlace del correo"
+
+#: activity.py
+msgid "An administrator set a temporary password"
+msgstr "Un administrador puso una contraseña temporal"
+
+#: activity.py
+msgid "Set a temporary password for a user"
+msgstr "Puso una contraseña temporal a un usuario"
+
+#: activity.py
+msgid "Changed the email"
+msgstr "Cambió el email"
+
+#: activity.py
+msgid "Signed out a device"
+msgstr "Cerró la sesión en un dispositivo"
+
+#: activity.py
+msgid "Uploaded a document"
+msgstr "Subió un documento"
+
+#: activity.py
+msgid "Edited a document"
+msgstr "Editó un documento"
+
+#: activity.py
+msgid "Replaced the file of a document"
+msgstr "Reemplazó el archivo de un documento"
+
+#: activity.py
+msgid "Downloaded a document"
+msgstr "Descargó un documento"
+
+#: activity.py
+msgid "Saved the back side of a document"
+msgstr "Guardó el reverso de un documento"
+
+#: activity.py
+msgid "Removed the back side of a document"
+msgstr "Quitó el reverso de un documento"
+
+#: activity.py
+msgid "Moved a document to the trash"
+msgstr "Movió un documento a la papelera"
+
+#: activity.py
+msgid "Restored a document from the trash"
+msgstr "Restauró un documento de la papelera"
+
+#: activity.py
+msgid "Permanently deleted a document"
+msgstr "Eliminó un documento para siempre"
+
+#: activity.py
+msgid "Created a note"
+msgstr "Creó una nota"
+
+#: activity.py
+msgid "Edited a note"
+msgstr "Editó una nota"
+
+#: activity.py
+msgid "Moved a note to the trash"
+msgstr "Movió una nota a la papelera"
+
+#: activity.py
+msgid "Restored a note from the trash"
+msgstr "Restauró una nota de la papelera"
+
+#: activity.py
+msgid "Permanently deleted a note"
+msgstr "Eliminó una nota para siempre"
+
+#: activity.py
+msgid "Emptied the trash"
+msgstr "Vació la papelera"
+
+#: devices.py
+msgid "Unknown browser"
+msgstr "Navegador desconocido"
+
+#: models.py
+msgid "System"
+msgstr "Sistema"
+
+#: models.py
+msgid "Light"
+msgstr "Claro"
+
+#: models.py
+msgid "Dark"
+msgstr "Oscuro"
+
+#: password_reset.py
+msgid "Reset your DocVault password"
+msgstr "Restablece tu contraseña de DocVault"
+
+#: password_reset.py
+#, python-format
+msgid "Hello, %(name)s,"
+msgstr "Hola, %(name)s,"
+
+#: password_reset.py
+msgid "Hello,"
+msgstr "Hola,"
+
+#: password_reset.py
+msgid ""
+"We received a request to reset the password of your DocVault account. Open "
+"this link to choose a new one:"
+msgstr ""
+"Recibimos una solicitud para restablecer la contraseña de tu cuenta de "
+"DocVault. Abre este enlace para elegir una nueva:"
+
+#: password_reset.py
+#, python-format
+msgid "The link works once and expires in %(minutes)s minutes."
+msgstr "El enlace funciona una sola vez y caduca en %(minutes)s minutos."
+
+#: password_reset.py
+msgid ""
+"If you did not ask for this, ignore this message: your password stays the "
+"same."
+msgstr "Si no lo pediste, ignora este mensaje: tu contraseña no cambia."
+
+#: password_reset.py
+msgid "Choose a new password"
+msgstr "Elige una nueva contraseña"
+
+#: password_reset.py
+msgid "If the button does not work, copy this address into your browser:"
+msgstr "Si el botón no funciona, copia esta dirección en tu navegador:"
+
+#: password_reset.py
+msgid ""
+"You received this email because someone asked to reset the password of a "
+"DocVault account."
+msgstr ""
+"Recibiste este correo porque alguien pidió restablecer la contraseña de una "
+"cuenta de DocVault."
+
+#: serializers.py
+msgid "Too long (150 characters max)."
+msgstr "Demasiado largo (máximo 150 caracteres)."
+
+#: serializers.py
+msgid "The new passwords do not match."
+msgstr "Las contraseñas nuevas no coinciden."
+
+#: serializers.py
+msgid "Choose between 5 and 480 minutes."
+msgstr "Elige entre 5 y 480 minutos."
+
+#: serializers.py
+msgid "Enter a number."
+msgstr "Escribe un número."
+
+#: views.py
+msgid "Please fix the errors below."
+msgstr "Corrige los errores indicados."
+
+#: views.py
+#, python-format
+msgid "You have %(count)s pending notice."
+msgid_plural "You have %(count)s pending notices."
+msgstr[0] "Tienes %(count)s aviso pendiente."
+msgstr[1] "Tienes %(count)s avisos pendientes."
+
+#: views.py
+msgid "Invalid credentials."
+msgstr "Credenciales inválidas."
+
+#: views.py
+msgid "Saved."
+msgstr "Guardado."
+
+#: views.py
+msgid "Current password is incorrect."
+msgstr "La contraseña actual no es correcta."
+
+#: views.py
+msgid "That email is already in use."
+msgstr "Ese email ya está en uso."
+
+#: views.py
+msgid "Email updated."
+msgstr "Email actualizado."
+
+#: views.py
+msgid "Password updated."
+msgstr "Contraseña actualizada."
+
+#: views.py
+msgid "That email is already registered."
+msgstr "Ese email ya está registrado."
+
+#: views.py
+msgid "User created."
+msgstr "Usuario creado."
+
+#: views.py
+msgid "Enter a temporary password."
+msgstr "Escribe una contraseña temporal."
+
+#: views.py
+msgid ""
+"Temporary password set. Give it to the person and ask them to change it."
+msgstr ""
+"Contraseña temporal puesta. Dásela a la persona y pídele que la cambie."
+
+#: views.py
+msgid "That device was signed out."
+msgstr "Se cerró la sesión en ese dispositivo."
+
+#: views.py
+#, python-format
+msgid "%(count)s device signed out."
+msgid_plural "%(count)s devices signed out."
+msgstr[0] "%(count)s dispositivo desconectado."
+msgstr[1] "%(count)s dispositivos desconectados."
+
+#: views.py
+msgid "Notifications could not be turned on."
+msgstr "No se pudieron activar las notificaciones."
+
+#: views.py
+msgid "Notifications are on for this device."
+msgstr "Notificaciones activadas en este dispositivo."
+
+#: views.py
+msgid "Notifications are off for this device."
+msgstr "Notificaciones desactivadas en este dispositivo."
+
+#: views.py
+msgid "Notifications work on this device."
+msgstr "Las notificaciones funcionan en este dispositivo."
+
+#: views.py
+msgid "Test notification sent."
+msgstr "Notificación de prueba enviada."
+
+#: views.py
+msgid "There is no device with notifications turned on."
+msgstr "No hay ningún dispositivo con las notificaciones activadas."
+
+#~ msgid "Password updated. Sign in with your new password."
+#~ msgstr "Contraseña actualizada. Inicia sesión con tu nueva contraseña."

@@ -1,10 +1,24 @@
+# Variables de entorno: cada computadora crea las suyas (solo se sube .env.example)
 .env
+.env.*
+*.env
+!.env.example
+
 __pycache__/
 *.pyc
 backend/staticfiles/
 backend/mediafiles/
-backend/static/assets/
+backend/backups/
+backend/static/vite/
+backend/static/js/translation/
+backend/translation-stats.json
+*.mo
 frontend/node_modules/
 frontend/dist/
 .DS_Store
 *.sqlite3
+
+# Credenciales: nunca versionar
+.docs/Access.md
+.docs/Access*
+.docs/*.secret*

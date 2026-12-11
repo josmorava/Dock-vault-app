@@ -1,0 +1,235 @@
+# DocVault — traducciones.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: DocVault\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 13:05-0500\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DocVault\n"
+"Language-Team: es\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: categories.py
+msgid "Identity"
+msgstr "Identidad"
+
+#: categories.py
+msgid "Education"
+msgstr "Educación"
+
+#: categories.py
+msgid "Health"
+msgstr "Salud"
+
+#: categories.py
+msgid "Legal"
+msgstr "Legal"
+
+#: categories.py
+msgid "Finance"
+msgstr "Finanzas"
+
+#: categories.py
+msgid "Vehicles"
+msgstr "Vehículos"
+
+#: categories.py
+msgid "Housing"
+msgstr "Vivienda"
+
+#: categories.py
+msgid "Other"
+msgstr "Otros"
+
+#: organization.py
+msgid "You already have a category with that name."
+msgstr "Ya tienes una categoría con ese nombre."
+
+#: organization.py views.py
+msgid "Please fix the errors below."
+msgstr "Corrige los errores indicados."
+
+#: organization.py
+msgid "Category created."
+msgstr "Categoría creada."
+
+#: organization.py
+msgid "Category saved."
+msgstr "Categoría guardada."
+
+#: organization.py
+msgid "This category is locked. Unlock it to delete it."
+msgstr "Esta categoría está bloqueada. Desbloquéala para eliminarla."
+
+#: organization.py
+msgid "Its documents in the trash need another category. Create one first."
+msgstr ""
+"Sus documentos en la papelera necesitan otra categoría. Crea una primero."
+
+#: organization.py
+#, python-format
+msgid "Category deleted; its document is now in “%(target)s”."
+msgid_plural ""
+"Category deleted; its %(count)s documents are now in “%(target)s”."
+msgstr[0] "Categoría eliminada; su documento ahora está en «%(target)s»."
+msgstr[1] ""
+"Categoría eliminada; sus %(count)s documentos ahora están en «%(target)s»."
+
+#: organization.py
+#, python-format
+msgid "It has %(count)s document; move it to another category first."
+msgid_plural ""
+"It has %(count)s documents; move them to another category first."
+msgstr[0] "Tiene %(count)s documento; muévelo a otra categoría primero."
+msgstr[1] "Tiene %(count)s documentos; muévelos a otra categoría primero."
+
+#: organization.py
+msgid "Category deleted."
+msgstr "Categoría eliminada."
+
+#: organization.py
+msgid "There is nothing to restore."
+msgstr "No hay nada que restaurar."
+
+#: organization.py
+#, python-format
+msgid "Category restored."
+msgid_plural "%(count)s categories restored."
+msgstr[0] "Categoría restaurada."
+msgstr[1] "%(count)s categorías restauradas."
+
+#: organization.py
+msgid "You already have a tag with that name."
+msgstr "Ya tienes una etiqueta con ese nombre."
+
+#: organization.py
+msgid "Tag saved."
+msgstr "Etiqueta guardada."
+
+#: organization.py
+msgid "Tag deleted."
+msgstr "Etiqueta eliminada."
+
+#: organization.py
+#, python-format
+msgid "%(count)s unused tag deleted."
+msgid_plural "%(count)s unused tags deleted."
+msgstr[0] "%(count)s etiqueta sin uso eliminada."
+msgstr[1] "%(count)s etiquetas sin uso eliminadas."
+
+#: serializers.py views.py
+msgid "Choose a valid category."
+msgstr "Elige una categoría válida."
+
+#: serializers.py
+msgid "Use at most 10 tags."
+msgstr "Usa como máximo 10 etiquetas."
+
+#: serializers.py
+msgid "The note is too long."
+msgstr "La nota es demasiado larga."
+
+#: serializers.py
+msgid "Enter a valid date."
+msgstr "Escribe una fecha válida."
+
+#: serializers.py
+msgid "Choose one of the colors."
+msgstr "Elige uno de los colores."
+
+#: serializers.py
+msgid "A tag can have at most 50 characters."
+msgstr "Una etiqueta puede tener como máximo 50 caracteres."
+
+#: views.py
+msgid "The back side must be a photo (JPG, PNG or HEIC)."
+msgstr "El reverso tiene que ser una foto (JPG, PNG o HEIC)."
+
+#: views.py
+msgid "Choose a file to upload."
+msgstr "Elige un archivo para subir."
+
+#: views.py
+msgid "Only photos can have a back side."
+msgstr "Solo las fotos pueden tener reverso."
+
+#: views.py
+msgid "The document could not be saved. Please try again."
+msgstr "No se pudo guardar el documento. Inténtalo de nuevo."
+
+#: views.py
+#, python-format
+msgid "Document uploaded. You already had this file as “%(name)s”."
+msgstr "Documento subido. Ya tenías este archivo como «%(name)s»."
+
+#: views.py
+msgid "Document uploaded."
+msgstr "Documento subido."
+
+#: views.py
+msgid "Changes saved."
+msgstr "Cambios guardados."
+
+#: views.py
+msgid "This is the same file the document already has."
+msgstr "Es el mismo archivo que ya tiene el documento."
+
+#: views.py
+msgid "The file could not be replaced. Please try again."
+msgstr "No se pudo reemplazar el archivo. Inténtalo de nuevo."
+
+#: views.py
+#, python-format
+msgid "File replaced. You already had this file as “%(name)s”."
+msgstr "Archivo reemplazado. Ya tenías este archivo como «%(name)s»."
+
+#: views.py
+msgid "File replaced."
+msgstr "Archivo reemplazado."
+
+#: views.py
+msgid "Document moved to the trash. You can restore it for 30 days."
+msgstr "Documento movido a la papelera. Puedes restaurarlo durante 30 días."
+
+#: views.py
+msgid "Select at least one document."
+msgstr "Selecciona al menos un documento."
+
+#: views.py
+#, python-format
+msgid "%(count)s document moved to the trash. You can restore it for 30 days."
+msgid_plural ""
+"%(count)s documents moved to the trash. You can restore them for 30 days."
+msgstr[0] ""
+"%(count)s documento movido a la papelera. Puedes restaurarlo durante 30 "
+"días."
+msgstr[1] ""
+"%(count)s documentos movidos a la papelera. Puedes restaurarlos durante 30 "
+"días."
+
+#: views.py
+msgid "back"
+msgstr "reverso"
+
+#: views.py
+msgid "The back side could not be saved. Please try again."
+msgstr "No se pudo guardar el reverso. Inténtalo de nuevo."
+
+#: views.py
+msgid "Back side saved."
+msgstr "Reverso guardado."
+
+#: views.py
+msgid "Back side removed."
+msgstr "Reverso quitado."
+
+#~ msgid "Document deleted."
+#~ msgstr "Documento eliminado."
+
+#~ msgid "That name is used by a predefined category."
+#~ msgstr "Ese nombre lo usa una categoría predefinida."

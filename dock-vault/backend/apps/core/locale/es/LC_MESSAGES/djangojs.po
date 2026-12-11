@@ -1,0 +1,559 @@
+# DocVault — traducciones.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: DocVault\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 13:46-0500\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DocVault\n"
+"Language-Team: es\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: frontend/src/Components/FlashMessage.vue
+msgid "Undo"
+msgstr "Deshacer"
+
+#: frontend/src/Components/FlashMessage.vue
+#: frontend/src/Components/Ui/AppModal.vue
+msgid "Close"
+msgstr "Cerrar"
+
+#: frontend/src/Components/LanguageSwitcher.vue
+msgid "Language"
+msgstr "Idioma"
+
+#: frontend/src/Components/ReminderBell.vue
+#, javascript-format
+msgid "Notices: %s pending"
+msgid_plural "Notices: %s pending"
+msgstr[0] "Avisos: %s pendiente"
+msgstr[1] "Avisos: %s pendientes"
+
+#: frontend/src/Components/ReminderBell.vue
+#: frontend/src/Pages/Reminders/Index.vue
+msgid "Notices"
+msgstr "Avisos"
+
+#: frontend/src/Components/Settings/ActivityTab.vue
+msgid "Connected devices"
+msgstr "Dispositivos conectados"
+
+#: frontend/src/Components/Settings/ActivityTab.vue
+msgid ""
+"Browsers where your account is open. Sign out the ones you do not recognize."
+msgstr ""
+"Navegadores con tu cuenta abierta. Cierra la sesión en los que no "
+"reconozcas."
+
+#: frontend/src/Components/Settings/ActivityTab.vue
+msgid "This device"
+msgstr "Este dispositivo"
+
+#: frontend/src/Components/Settings/ActivityTab.vue
+msgid "Last active %(when)s"
+msgstr "Última actividad: %(when)s"
+
+#: frontend/src/Components/Settings/ActivityTab.vue
+#: frontend/src/Layouts/AppLayout.vue
+msgid "Sign out"
+msgstr "Cerrar sesión"
+
+#: frontend/src/Components/Settings/ActivityTab.vue
+msgid "Sign out all other devices"
+msgstr "Cerrar sesión en los demás dispositivos"
+
+#: frontend/src/Components/Settings/ActivityTab.vue
+msgid "Activity history"
+msgstr "Historial de actividad"
+
+#: frontend/src/Components/Settings/ActivityTab.vue
+msgid ""
+"The latest 100 actions on your account. Older entries are removed after 180 "
+"days."
+msgstr ""
+"Las últimas 100 acciones de tu cuenta. Las de hace más de 180 días se "
+"borran."
+
+#: frontend/src/Components/Settings/ActivityTab.vue
+msgid "Nothing yet."
+msgstr "Todavía nada."
+
+#: frontend/src/Components/Settings/ActivityTab.vue
+msgid "Sign out this device?"
+msgstr "¿Cerrar la sesión en este dispositivo?"
+
+#: frontend/src/Components/Settings/ActivityTab.vue
+msgid "%(device)s will go back to the sign-in page."
+msgstr "%(device)s volverá a la página de inicio de sesión."
+
+#: frontend/src/Components/Settings/ActivityTab.vue
+msgid "Sign out all other devices?"
+msgstr "¿Cerrar la sesión en los demás dispositivos?"
+
+#: frontend/src/Components/Settings/ActivityTab.vue
+msgid ""
+"%(count)s device will go back to the sign-in page. This one stays signed in."
+msgid_plural ""
+"%(count)s devices will go back to the sign-in page. This one stays signed "
+"in."
+msgstr[0] ""
+"%(count)s dispositivo volverá a la página de inicio de sesión. Este sigue "
+"con la sesión abierta."
+msgstr[1] ""
+"%(count)s dispositivos volverán a la página de inicio de sesión. Este sigue "
+"con la sesión abierta."
+
+#: frontend/src/Components/Settings/ActivityTab.vue
+msgid "Sign out all"
+msgstr "Cerrar todas"
+
+#: frontend/src/Components/Settings/InstallAppCard.vue
+msgid "Install the app"
+msgstr "Instalar la app"
+
+#: frontend/src/Components/Settings/InstallAppCard.vue
+msgid "DocVault is installed on this device."
+msgstr "DocVault está instalada en este dispositivo."
+
+#: frontend/src/Components/Settings/InstallAppCard.vue
+msgid ""
+"Open DocVault from your home screen or dock, in its own window, like any "
+"other app."
+msgstr ""
+"Abre DocVault desde la pantalla de inicio o el dock, en su propia ventana, "
+"como cualquier otra app."
+
+#: frontend/src/Components/Settings/InstallAppCard.vue
+msgid "Install DocVault"
+msgstr "Instalar DocVault"
+
+#: frontend/src/Components/Settings/InstallAppCard.vue
+msgid "Open this page in Safari."
+msgstr "Abre esta página en Safari."
+
+#: frontend/src/Components/Settings/InstallAppCard.vue
+msgid "Tap the Share button (the square with an arrow)."
+msgstr "Toca el botón Compartir (el cuadrado con una flecha)."
+
+#: frontend/src/Components/Settings/InstallAppCard.vue
+msgid "Choose “Add to Home Screen” and tap “Add”."
+msgstr "Elige «Añadir a pantalla de inicio» y toca «Añadir»."
+
+#: frontend/src/Components/Settings/InstallAppCard.vue
+msgid ""
+"Use the install icon in the address bar or the browser menu (“Install app” "
+"or “Add to dock”). Some browsers, like Firefox, cannot install apps."
+msgstr ""
+"Usa el icono de instalar de la barra de direcciones o el menú del navegador "
+"(«Instalar app» o «Añadir al Dock»). Algunos navegadores, como Firefox, no "
+"pueden instalar apps."
+
+#: frontend/src/Components/Settings/NotificationsTab.vue
+#, javascript-format
+msgid "%s device has notifications turned on."
+msgid_plural "%s devices have notifications turned on."
+msgstr[0] "%s dispositivo tiene las notificaciones activadas."
+msgstr[1] "%s dispositivos tienen las notificaciones activadas."
+
+#: frontend/src/Components/Settings/NotificationsTab.vue
+msgid "Notifications on this device"
+msgstr "Notificaciones en este dispositivo"
+
+#: frontend/src/Components/Settings/NotificationsTab.vue
+msgid ""
+"Get a notice when a reminder arrives or when a note or document is about to "
+"expire, even with the app closed."
+msgstr ""
+"Recibe un aviso cuando llegue un recordatorio o cuando una nota o un "
+"documento esté por vencer, aunque la app esté cerrada."
+
+#: frontend/src/Components/Settings/NotificationsTab.vue
+msgid "Notifications are not set up on this server yet."
+msgstr "Las notificaciones aún no están configuradas en este servidor."
+
+#: frontend/src/Components/Settings/NotificationsTab.vue
+msgid ""
+"On iPhone and iPad, first add DocVault to the home screen (Share → Add to "
+"Home Screen) and open it from there."
+msgstr ""
+"En iPhone y iPad, primero añade DocVault a la pantalla de inicio (Compartir "
+"→ Añadir a pantalla de inicio) y ábrela desde ahí."
+
+#: frontend/src/Components/Settings/NotificationsTab.vue
+msgid "This browser cannot receive notifications."
+msgstr "Este navegador no puede recibir notificaciones."
+
+#: frontend/src/Components/Settings/NotificationsTab.vue
+msgid ""
+"Notifications are blocked for this site. Allow them in the browser settings "
+"and try again."
+msgstr ""
+"Las notificaciones están bloqueadas para este sitio. Permítelas en los "
+"ajustes del navegador y vuelve a intentarlo."
+
+#: frontend/src/Components/Settings/NotificationsTab.vue
+msgid "On for this device."
+msgstr "Activadas en este dispositivo."
+
+#: frontend/src/Components/Settings/NotificationsTab.vue
+msgid "Off for this device."
+msgstr "Desactivadas en este dispositivo."
+
+#: frontend/src/Components/Settings/NotificationsTab.vue
+msgid "Turn on"
+msgstr "Activar"
+
+#: frontend/src/Components/Settings/NotificationsTab.vue
+msgid "Send a test"
+msgstr "Enviar una prueba"
+
+#: frontend/src/Components/Settings/NotificationsTab.vue
+msgid "Turn off"
+msgstr "Desactivar"
+
+#: frontend/src/Components/Settings/NotificationsTab.vue
+msgid "Notifications could not be turned on."
+msgstr "No se pudieron activar las notificaciones."
+
+#: frontend/src/Components/ThemeToggle.vue
+msgid "Theme: dark"
+msgstr "Tema: oscuro"
+
+#: frontend/src/Components/ThemeToggle.vue
+msgid "Theme: light"
+msgstr "Tema: claro"
+
+#: frontend/src/Components/Ui/AppChip.vue
+msgid "Remove"
+msgstr "Quitar"
+
+#: frontend/src/Components/Ui/AppInput.vue
+msgid "Hide password"
+msgstr "Ocultar contraseña"
+
+#: frontend/src/Components/Ui/AppInput.vue
+msgid "Show password"
+msgstr "Mostrar contraseña"
+
+#: frontend/src/Components/Ui/BackLink.vue frontend/src/Pages/Errors/Error.vue
+msgid "Back to Documents"
+msgstr "Volver a Documentos"
+
+#: frontend/src/Components/Ui/ChipScroller.vue
+msgid "Scroll left"
+msgstr "Desplazar a la izquierda"
+
+#: frontend/src/Components/Ui/ChipScroller.vue
+msgid "Scroll right"
+msgstr "Desplazar a la derecha"
+
+#: frontend/src/Components/Ui/ColorPicker.vue
+#, javascript-format
+msgid "Color %s"
+msgstr "Color %s"
+
+#: frontend/src/Components/Ui/ConfirmDialog.vue
+#: frontend/src/Components/Ui/SelectionBar.vue
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: frontend/src/Components/Ui/DatePicker.vue
+msgid "Choose a date"
+msgstr "Elige una fecha"
+
+#: frontend/src/Components/Ui/DatePicker.vue
+msgid "Previous month"
+msgstr "Mes anterior"
+
+#: frontend/src/Components/Ui/DatePicker.vue
+msgid "Next month"
+msgstr "Mes siguiente"
+
+#: frontend/src/Components/Ui/DatePicker.vue
+msgid "Clear"
+msgstr "Borrar"
+
+#: frontend/src/Components/Ui/DatePicker.vue
+msgid "Today"
+msgstr "Hoy"
+
+#: frontend/src/Components/Ui/DirtyHint.vue
+msgid "Unsaved changes"
+msgstr "Cambios sin guardar"
+
+#: frontend/src/Components/Ui/DirtyHint.vue
+msgid "Saved"
+msgstr "Guardado"
+
+#: frontend/src/Components/Ui/ListSkeleton.vue
+msgid "Loading…"
+msgstr "Cargando…"
+
+#: frontend/src/Components/Ui/LoadingShimmer.vue
+msgid "Loading document…"
+msgstr "Cargando documento…"
+
+#: frontend/src/Components/Ui/SelectionBar.vue
+#, javascript-format
+msgid "%s selected"
+msgid_plural "%s selected"
+msgstr[0] "%s seleccionado"
+msgstr[1] "%s seleccionados"
+
+#: frontend/src/Components/Ui/SelectionBar.vue
+msgid "Selection"
+msgstr "Selección"
+
+#: frontend/src/Components/Ui/SelectionBar.vue
+#: frontend/src/Pages/Trash/Index.vue
+msgid "Clear selection"
+msgstr "Quitar selección"
+
+#: frontend/src/Components/Ui/SelectionBar.vue
+#: frontend/src/Pages/Trash/Index.vue
+msgid "Select all"
+msgstr "Seleccionar todos"
+
+#: frontend/src/Components/Ui/UploadProgress.vue
+msgid "Processing…"
+msgstr "Procesando…"
+
+#: frontend/src/Components/Ui/UploadProgress.vue
+msgid "Uploading… %s%"
+msgstr "Subiendo… %s%"
+
+#: frontend/src/Components/Ui/UploadProgress.vue
+msgid "Cancel upload"
+msgstr "Cancelar subida"
+
+#: frontend/src/Layouts/AppLayout.vue
+msgid "Documents"
+msgstr "Documentos"
+
+#: frontend/src/Layouts/AppLayout.vue
+msgid "Notes"
+msgstr "Notas"
+
+#: frontend/src/Layouts/AppLayout.vue frontend/src/Pages/Trash/Index.vue
+msgid "Trash"
+msgstr "Papelera"
+
+#: frontend/src/Layouts/AppLayout.vue
+msgid "Settings"
+msgstr "Ajustes"
+
+#: frontend/src/Pages/Errors/Locked.vue
+msgid "Too many attempts"
+msgstr "Demasiados intentos"
+
+#: frontend/src/Pages/Errors/Locked.vue
+msgid "Too many failed sign-in attempts. Try again in 1 hour."
+msgstr ""
+"Demasiados intentos fallidos de inicio de sesión. Vuelve a intentarlo en 1 "
+"hora.Demasiados intentos fallidos de inicio de sesión. Inténtalo de nuevo en"
+" 1 hora."
+
+#: frontend/src/Pages/Errors/Locked.vue
+msgid "Back to sign in"
+msgstr "Volver al inicio de sesión"
+
+#: frontend/src/Pages/Reminders/Index.vue
+msgid "Reminders"
+msgstr "Recordatorios"
+
+#: frontend/src/Pages/Reminders/Index.vue
+msgid "They already arrived. Mark them as done when you have dealt with them."
+msgstr "Ya llegaron. Márcalos como vistos cuando te hayas ocupado de ellos."
+
+#: frontend/src/Pages/Reminders/Index.vue
+msgid "Expired"
+msgstr "Vencido"
+
+#: frontend/src/Pages/Reminders/Index.vue
+msgid "Update the date once you renew it."
+msgstr "Actualiza la fecha cuando lo renueves."
+
+#: frontend/src/Pages/Reminders/Index.vue
+msgid "Expiring soon"
+msgstr "Por vencer"
+
+#: frontend/src/Pages/Reminders/Index.vue
+msgid "In the next 30 days."
+msgstr "En los próximos 30 días."
+
+#: frontend/src/Pages/Reminders/Index.vue
+msgid "Upcoming reminders"
+msgstr "Próximos recordatorios"
+
+#: frontend/src/Pages/Reminders/Index.vue frontend/src/Pages/Trash/Index.vue
+msgid "Note"
+msgstr "Nota"
+
+#: frontend/src/Pages/Reminders/Index.vue frontend/src/Pages/Trash/Index.vue
+msgid "Document"
+msgstr "Documento"
+
+#: frontend/src/Pages/Reminders/Index.vue
+msgid "Note reminders and the expiration dates of your notes and documents."
+msgstr ""
+"Los recordatorios de tus notas y los vencimientos de tus notas y documentos."
+
+#: frontend/src/Pages/Reminders/Index.vue
+msgid "You are up to date."
+msgstr "Estás al día."
+
+#: frontend/src/Pages/Reminders/Index.vue
+msgid ""
+"Add a due date or a reminder to a note, or an expiration date to a document,"
+" and it will show up here."
+msgstr ""
+"Ponle a una nota una fecha de vencimiento o un recordatorio, o a un "
+"documento una fecha de vencimiento, y aparecerá aquí."
+
+#: frontend/src/Pages/Reminders/Index.vue
+msgid "Mark all as done"
+msgstr "Marcar todos como vistos"
+
+#: frontend/src/Pages/Reminders/Index.vue
+msgid "Got it"
+msgstr "Entendido"
+
+#: frontend/src/Pages/Trash/Index.vue
+msgid "Deleted for good today"
+msgstr "Se elimina para siempre hoy"
+
+#: frontend/src/Pages/Trash/Index.vue
+msgid "Deleted for good in %(days)s day"
+msgid_plural "Deleted for good in %(days)s days"
+msgstr[0] "Se elimina para siempre en %(days)s día"
+msgstr[1] "Se elimina para siempre en %(days)s días"
+
+#: frontend/src/Pages/Trash/Index.vue
+msgid ""
+"Deleted documents and notes stay here for %(days)s days. After that they are"
+" deleted for good."
+msgstr ""
+"Los documentos y notas que borras se quedan aquí %(days)s días. Después se "
+"eliminan para siempre."
+
+#: frontend/src/Pages/Trash/Index.vue
+msgid "Empty trash"
+msgstr "Vaciar papelera"
+
+#: frontend/src/Pages/Trash/Index.vue
+msgid "The trash is empty."
+msgstr "La papelera está vacía."
+
+#: frontend/src/Pages/Trash/Index.vue
+msgid "What you delete comes here first, so you can still get it back."
+msgstr ""
+"Lo que borras llega primero aquí, para que todavía puedas recuperarlo."
+
+#: frontend/src/Pages/Trash/Index.vue
+msgid "Select “%(name)s”"
+msgstr "Seleccionar «%(name)s»"
+
+#: frontend/src/Pages/Trash/Index.vue
+msgid "In the trash since %(date)s"
+msgstr "En la papelera desde el %(date)s"
+
+#: frontend/src/Pages/Trash/Index.vue
+msgid "Restore"
+msgstr "Restaurar"
+
+#: frontend/src/Pages/Trash/Index.vue
+msgid "Delete “%(name)s” for good"
+msgstr "Eliminar «%(name)s» para siempre"
+
+#: frontend/src/Pages/Trash/Index.vue
+msgid "Delete"
+msgstr "Eliminar"
+
+#: frontend/src/Pages/Trash/Index.vue
+msgid "Delete for good"
+msgstr "Eliminar definitivamente"
+
+#: frontend/src/Pages/Trash/Index.vue
+msgid "Delete for good?"
+msgstr "¿Eliminar definitivamente?"
+
+#: frontend/src/Pages/Trash/Index.vue
+#, javascript-format
+msgid ""
+"%s item will be deleted for good, with its files. This cannot be undone."
+msgid_plural ""
+"%s items will be deleted for good, with their files. This cannot be undone."
+msgstr[0] ""
+"%s elemento se eliminará para siempre, con sus archivos. No se puede "
+"deshacer."
+msgstr[1] ""
+"%s elementos se eliminarán para siempre, con sus archivos. No se puede "
+"deshacer."
+
+#: frontend/src/Pages/Trash/Index.vue
+msgid ""
+"“%(name)s” will be deleted for good, with its files. This cannot be undone."
+msgstr ""
+"«%(name)s» se eliminará para siempre, con sus archivos. No se puede "
+"deshacer."
+
+#: frontend/src/Pages/Trash/Index.vue
+msgid "Empty the trash?"
+msgstr "¿Vaciar la papelera?"
+
+#: frontend/src/Pages/Trash/Index.vue
+msgid "%(count)s item will be deleted for good. This cannot be undone."
+msgid_plural ""
+"%(count)s items will be deleted for good. This cannot be undone."
+msgstr[0] ""
+"%(count)s elemento se eliminará para siempre. No se puede deshacer."
+msgstr[1] ""
+"%(count)s elementos se eliminarán para siempre. No se puede deshacer."
+
+#: frontend/src/composables/useDocumentMenu.ts
+msgid "Open"
+msgstr "Abrir"
+
+#: frontend/src/composables/useDocumentMenu.ts
+msgid "Remove from favorites"
+msgstr "Quitar de favoritos"
+
+#: frontend/src/composables/useDocumentMenu.ts
+msgid "Add to favorites"
+msgstr "Añadir a favoritos"
+
+#: frontend/src/composables/useDocumentMenu.ts
+msgid "Edit"
+msgstr "Editar"
+
+#: frontend/src/composables/useDocumentMenu.ts
+msgid "Move to trash"
+msgstr "Mover a la papelera"
+
+#: frontend/src/utils/validation.ts
+msgid "This field is required."
+msgstr "Este campo es obligatorio."
+
+#: frontend/src/utils/validation.ts
+msgid "Enter a valid email address."
+msgstr "Escribe un correo válido."
+
+#: frontend/src/utils/validation.ts
+#, javascript-format
+msgid "Use at least %s characters."
+msgstr "Usa al menos %s caracteres."
+
+#: frontend/src/utils/validation.ts
+msgid "The two values do not match."
+msgstr "Los dos valores no coinciden."
+
+#~ msgid "Deleted on %(date)s"
+#~ msgstr "Borrado el %(date)s"
+
+#~ msgid "Theme: system"
+#~ msgstr "Tema: sistema"

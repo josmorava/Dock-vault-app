@@ -1,10 +1,236 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Tokens del estilo híbrido (RGB sin comas para poder usar opacidad). Mismos nombres que tailwind.config.js */
+:root {
+  --canvas: 247 247 246;
+  --surface: 255 255 255;
+  --raised: 255 255 255;
+  --sunken: 242 242 240;
+  --thumb: 238 238 237;
+  --line: 229 229 227;
+  --line-strong: 220 220 217;
+  --ink: 24 26 27;
+  --ink-2: 94 100 106;
+  --ink-3: 102 108 114;
+  --ctrl: 140 146 152;
+  --edge: 24 26 27;
+  --shadow: 24 26 27;
+  --brand: 255 230 0;
+  --on-brand: 24 26 27;
+  --pop: 124 58 237;
+  --on-pop: 255 255 255;
+  --fav: 255 46 147;
+  --ok: 74 222 128;
+  --danger: 146 64 64;
+  --scrim: 24 26 27 / 0.18;
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: 17 18 19;
+  --surface: 26 28 29;
+  --raised: 35 38 39;
+  --sunken: 32 35 36;
+  --thumb: 35 38 39;
+  --line: 44 47 49;
+  --line-strong: 58 62 65;
+  --ink: 236 236 234;
+  --ink-2: 165 170 175;
+  --ink-3: 138 144 150;
+  --ctrl: 126 132 138;
+  --edge: 236 236 234;
+  --shadow: 236 236 234;
+  --brand: 255 230 0;
+  --on-brand: 17 18 19;
+  --pop: 167 139 250;
+  --on-pop: 17 18 19;
+  --fav: 255 95 169;
+  --ok: 74 222 128;
+  --danger: 227 154 151;
+  --scrim: 0 0 0 / 0.6;
+  color-scheme: dark;
+}
+
 html,
 body {
-  @apply bg-base-light text-gray-900 dark:bg-base-dark dark:text-gray-100;
+  @apply bg-canvas font-sans text-ink antialiased;
+}
+
+/* Zonas seguras: arriba (notch) en el contenedor de la app; abajo la gestiona la barra de navegación móvil */
+#app {
   padding-top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Foco de teclado visible en todo (además del efecto de foco de los inputs): botones, enlaces, chips, casillas
+   y tarjetas pulsables llevan el mismo anillo grueso del color «pop», separado del borde para que no se pierda */
+:focus-visible {
+  outline: 3px solid rgb(var(--pop));
+  outline-offset: 3px;
+}
+/* Quien pulsa con el ratón no ve el anillo; solo el teclado */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ── Carga del documento (spec 04): destello suave + anillo mientras llega el archivo ── */
+@keyframes dv-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes dv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.dv-shimmer {
+  overflow: hidden;
+}
+.dv-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(var(--surface) / 0.55), transparent);
+  animation: dv-shimmer 1.4s ease-in-out infinite;
+}
+.dv-ring {
+  animation: dv-spin 0.8s linear infinite;
+}
+
+/* ── View Transitions (spec 04): la vista previa «crece» a pantalla completa y vuelve, leve y rápida ── */
+::view-transition-group(doc-preview) {
+  animation-duration: 0.32s;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+::view-transition-old(doc-preview),
+::view-transition-new(doc-preview) {
+  height: 100%;
+  object-fit: cover;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dv-shimmer::after {
+    animation: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Latido suave de la barra de subida mientras el servidor procesa el archivo */
+@keyframes dv-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+.dv-pulse {
+  animation: dv-pulse 1.1s ease-in-out infinite;
+}
+
+/* ── Casillas de la selección múltiple: aparecen con un «pop» y la marca rebota al elegir ── */
+@keyframes dv-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-12deg);
+  }
+  70% {
+    transform: scale(1.12) rotate(2deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+@keyframes dv-check-bounce {
+  from {
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.3);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.dv-pop-in {
+  animation: dv-pop-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.dv-check-bounce {
+  animation: dv-check-bounce 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+}
+
+/* ── Apariencia (Ajustes → Apariencia): tamaño de letra, alto contraste y sin animaciones ── */
+html[data-font="large"] {
+  font-size: 112.5%;
+}
+html[data-font="xlarge"] {
+  font-size: 125%;
+}
+/* Alto contraste: bordes y textos secundarios más marcados, sombras más duras */
+.hc {
+  --line: 140 146 152;
+  --line-strong: 94 100 106;
+  --ink-2: 40 44 48;
+  --ink-3: 56 60 64;
+  --edge: 0 0 0;
+  --danger: 160 24 24;
+}
+.hc.dark {
+  --line: 150 156 162;
+  --line-strong: 190 195 200;
+  --ink: 255 255 255;
+  --ink-2: 230 232 234;
+  --ink-3: 210 214 218;
+  --edge: 255 255 255;
+  --danger: 255 170 168;
+}
+.hc :focus-visible {
+  outline-width: 4px;
+}
+/* Sin animaciones (preferencia de la persona, además de «reducir movimiento» del sistema) */
+.no-motion *,
+.no-motion *::before,
+.no-motion *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+}
+.no-motion ::view-transition-group(*),
+.no-motion ::view-transition-old(*),
+.no-motion ::view-transition-new(*) {
+  animation: none !important;
+}
+
+/* ── Entrada escalonada de las tarjetas (leve; `--i` es la posición) ── */
+@keyframes dv-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.dv-rise {
+  animation: dv-rise 0.35s ease-out backwards;
+  animation-delay: calc(var(--i, 0) * 45ms);
 }

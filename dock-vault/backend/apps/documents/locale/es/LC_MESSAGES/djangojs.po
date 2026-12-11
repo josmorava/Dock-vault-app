@@ -1,0 +1,698 @@
+# DocVault — traducciones.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: DocVault\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 13:46-0500\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DocVault\n"
+"Language-Team: es\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: frontend/src/Components/Documents/BackSideModal.vue
+#: frontend/src/Components/Documents/ReplaceFileModal.vue
+#: frontend/src/Components/Documents/UploadModal.vue
+msgid "Choose a file to upload."
+msgstr "Elige un archivo para subir."
+
+#: frontend/src/Components/Documents/BackSideModal.vue
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Change back side"
+msgstr "Cambiar reverso"
+
+#: frontend/src/Components/Documents/BackSideModal.vue
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Add back side"
+msgstr "Añadir reverso"
+
+#: frontend/src/Components/Documents/BackSideModal.vue
+msgid ""
+"A photo of the back (for example, of an ID card). In the detail, tap the "
+"image to turn it over."
+msgstr ""
+"Una foto del reverso (por ejemplo, de una cédula). En el detalle, toca la "
+"imagen para voltearla."
+
+#: frontend/src/Components/Documents/BackSideModal.vue
+#: frontend/src/Components/Documents/EditDocumentModal.vue
+#: frontend/src/Components/Documents/OrganizationTab.vue
+#: frontend/src/Components/Documents/ReplaceFileModal.vue
+#: frontend/src/Components/Documents/UploadModal.vue
+#: frontend/src/Pages/Documents/Index.vue
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: frontend/src/Components/Documents/BackSideModal.vue
+#: frontend/src/Components/Documents/ReplaceFileModal.vue
+#: frontend/src/Components/Documents/UploadModal.vue
+msgid "Uploading…"
+msgstr "Subiendo…"
+
+#: frontend/src/Components/Documents/BackSideModal.vue
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid "Save"
+msgstr "Guardar"
+
+#: frontend/src/Components/Documents/DocumentCard.vue
+#: frontend/src/Components/Documents/DocumentRow.vue
+msgid "Has a back side"
+msgstr "Tiene reverso"
+
+#: frontend/src/Components/Documents/DocumentCard.vue
+#: frontend/src/Components/Documents/DocumentRow.vue
+msgid "2 sides"
+msgstr "2 caras"
+
+#: frontend/src/Components/Documents/DocumentCard.vue
+#: frontend/src/Components/Documents/DocumentRow.vue
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Favorite"
+msgstr "Favorito"
+
+#: frontend/src/Components/Documents/DocumentCard.vue
+#: frontend/src/Components/Documents/DocumentRow.vue
+msgid "Actions for this document"
+msgstr "Acciones de este documento"
+
+#: frontend/src/Components/Documents/DocumentFlip.vue
+msgid "Show the front"
+msgstr "Ver el frente"
+
+#: frontend/src/Components/Documents/DocumentFlip.vue
+msgid "Show the back"
+msgstr "Ver el reverso"
+
+#: frontend/src/Components/Documents/DocumentFlip.vue
+#: frontend/src/Components/Documents/FullscreenViewer.vue
+msgid "Front"
+msgstr "Frente"
+
+#: frontend/src/Components/Documents/DocumentFlip.vue
+#: frontend/src/Components/Documents/FullscreenViewer.vue
+msgid "Back"
+msgstr "Reverso"
+
+#: frontend/src/Components/Documents/DocumentFlip.vue
+msgid "Tap to see the front"
+msgstr "Toca para ver el frente"
+
+#: frontend/src/Components/Documents/DocumentFlip.vue
+msgid "Tap to see the back"
+msgstr "Toca para ver el reverso"
+
+#: frontend/src/Components/Documents/EditDocumentModal.vue
+#: frontend/src/Components/Documents/UploadModal.vue
+msgid "Please fix the errors below."
+msgstr "Corrige los errores indicados abajo."
+
+#: frontend/src/Components/Documents/EditDocumentModal.vue
+msgid "Edit document"
+msgstr "Editar documento"
+
+#: frontend/src/Components/Documents/EditDocumentModal.vue
+#: frontend/src/Components/Documents/OrganizationTab.vue
+#: frontend/src/Components/Documents/UploadModal.vue
+msgid "Name"
+msgstr "Nombre"
+
+#: frontend/src/Components/Documents/EditDocumentModal.vue
+#: frontend/src/Components/Documents/FilterBar.vue
+#: frontend/src/Components/Documents/UploadModal.vue
+msgid "Category"
+msgstr "Categoría"
+
+#: frontend/src/Components/Documents/EditDocumentModal.vue
+#: frontend/src/Components/Documents/FilterBar.vue
+#: frontend/src/Components/Documents/OrganizationTab.vue
+#: frontend/src/Components/Documents/UploadModal.vue
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Tags"
+msgstr "Etiquetas"
+
+#: frontend/src/Components/Documents/EditDocumentModal.vue
+#: frontend/src/Components/Documents/UploadModal.vue
+msgid "Expiration date (optional)"
+msgstr "Fecha de vencimiento (opcional)"
+
+#: frontend/src/Components/Documents/EditDocumentModal.vue
+#: frontend/src/Components/Documents/UploadModal.vue
+msgid "Note (optional)"
+msgstr "Nota (opcional)"
+
+#: frontend/src/Components/Documents/EditDocumentModal.vue
+msgid "Saving…"
+msgstr "Guardando…"
+
+#: frontend/src/Components/Documents/EditDocumentModal.vue
+msgid "Save changes"
+msgstr "Guardar cambios"
+
+#: frontend/src/Components/Documents/ExpiryBadge.vue
+msgid "Expired"
+msgstr "Vencido"
+
+#: frontend/src/Components/Documents/ExpiryBadge.vue
+msgid "Expires today"
+msgstr "Vence hoy"
+
+#: frontend/src/Components/Documents/ExpiryBadge.vue
+#, javascript-format
+msgid "Expires in %s day"
+msgid_plural "Expires in %s days"
+msgstr[0] "Vence en %s día"
+msgstr[1] "Vence en %s días"
+
+#: frontend/src/Components/Documents/FileDropzone.vue
+msgid "File type not allowed. Allowed types: %(types)s."
+msgstr "Tipo de archivo no permitido. Tipos permitidos: %(types)s."
+
+#: frontend/src/Components/Documents/FileDropzone.vue
+msgid "The file is too large (maximum %(max)s MB)."
+msgstr "El archivo es demasiado grande (máximo %(max)s MB)."
+
+#: frontend/src/Components/Documents/FileDropzone.vue
+msgid "Choose a file"
+msgstr "Elegir un archivo"
+
+#: frontend/src/Components/Documents/FileDropzone.vue
+msgid "Click or drop another file to replace it"
+msgstr "Haz clic o suelta otro archivo para cambiarlo"
+
+#: frontend/src/Components/Documents/FileDropzone.vue
+msgid "Drop a file here or click to choose one"
+msgstr "Suelta un archivo aquí o haz clic para elegirlo"
+
+#: frontend/src/Components/Documents/FileDropzone.vue
+msgid "Up to"
+msgstr "Hasta"
+
+#: frontend/src/Components/Documents/FilterBar.vue
+msgid "Most recent"
+msgstr "Más recientes"
+
+#: frontend/src/Components/Documents/FilterBar.vue
+msgid "Name (A-Z)"
+msgstr "Nombre (A-Z)"
+
+#: frontend/src/Components/Documents/FilterBar.vue
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Expiration date"
+msgstr "Fecha de vencimiento"
+
+#: frontend/src/Components/Documents/FilterBar.vue
+msgid "Search and filters"
+msgstr "Búsqueda y filtros"
+
+#: frontend/src/Components/Documents/FilterBar.vue
+msgid "Search documents…"
+msgstr "Buscar documentos…"
+
+#: frontend/src/Components/Documents/FilterBar.vue
+msgid "Search documents"
+msgstr "Buscar documentos"
+
+#: frontend/src/Components/Documents/FilterBar.vue
+msgid "Clear search"
+msgstr "Borrar búsqueda"
+
+#: frontend/src/Components/Documents/FilterBar.vue
+msgid "All"
+msgstr "Todas"
+
+#: frontend/src/Components/Documents/FilterBar.vue
+msgid "Favorites"
+msgstr "Favoritos"
+
+#: frontend/src/Components/Documents/FilterBar.vue
+msgid "Expiring soon"
+msgstr "Por vencer"
+
+#: frontend/src/Components/Documents/FilterBar.vue
+#: frontend/src/Pages/Documents/Index.vue
+msgid "Clear filters"
+msgstr "Limpiar filtros"
+
+#: frontend/src/Components/Documents/FilterBar.vue
+msgid "Sort by"
+msgstr "Ordenar por"
+
+#: frontend/src/Components/Documents/FilterBar.vue
+msgid "View"
+msgstr "Vista"
+
+#: frontend/src/Components/Documents/FilterBar.vue
+msgid "Grid view"
+msgstr "Vista de cuadrícula"
+
+#: frontend/src/Components/Documents/FilterBar.vue
+msgid "List view"
+msgstr "Vista de lista"
+
+#: frontend/src/Components/Documents/FullscreenViewer.vue
+msgid "Zoom out"
+msgstr "Alejar"
+
+#: frontend/src/Components/Documents/FullscreenViewer.vue
+msgid "Zoom in"
+msgstr "Acercar"
+
+#: frontend/src/Components/Documents/FullscreenViewer.vue
+msgid "Rotate"
+msgstr "Girar"
+
+#: frontend/src/Components/Documents/FullscreenViewer.vue
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Download"
+msgstr "Descargar"
+
+#: frontend/src/Components/Documents/FullscreenViewer.vue
+msgid "Share"
+msgstr "Compartir"
+
+#: frontend/src/Components/Documents/FullscreenViewer.vue
+msgid "Exit full screen"
+msgstr "Salir de pantalla completa"
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid "Choose a category…"
+msgstr "Elige una categoría…"
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid "Locked: open the padlock to delete it."
+msgstr "Bloqueada: abre el candado para poder eliminarla."
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid ""
+"Delete the category “%(name)s”? You can add it back later from this page."
+msgstr ""
+"¿Eliminar la categoría «%(name)s»? Podrás volver a añadirla más tarde desde "
+"esta página."
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid "Delete the category “%(name)s”? This cannot be undone."
+msgstr "¿Eliminar la categoría «%(name)s»? Esta acción no se puede deshacer."
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid ""
+"“%(name)s” has %(count)s document. Choose the category it moves to; then "
+"“%(name)s” is deleted."
+msgid_plural ""
+"“%(name)s” has %(count)s documents. Choose the category they move to; then "
+"“%(name)s” is deleted."
+msgstr[0] ""
+"«%(name)s» tiene %(count)s documento. Elige a qué categoría pasa; después se"
+" elimina «%(name)s»."
+msgstr[1] ""
+"«%(name)s» tiene %(count)s documentos. Elige a qué categoría pasan; después "
+"se elimina «%(name)s»."
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+#: frontend/src/Pages/Documents/Index.vue
+#, javascript-format
+msgid "%s document"
+msgid_plural "%s documents"
+msgstr[0] "%s documento"
+msgstr[1] "%s documentos"
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid "Categories"
+msgstr "Categorías"
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid ""
+"Your categories start from a predefined set. Rename, recolor, lock or delete"
+" them as you need. A locked category cannot be deleted."
+msgstr ""
+"Tus categorías parten de un conjunto predefinido. Renómbralas, cámbiales el "
+"color, bloquéalas o elimínalas según necesites. Una categoría bloqueada no "
+"se puede eliminar."
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid "Color"
+msgstr "Color"
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid "Locked. Click to unlock."
+msgstr "Bloqueada. Pulsa para desbloquear."
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid "Unlocked. Click to lock."
+msgstr "Desbloqueada. Pulsa para bloquear."
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Edit"
+msgstr "Editar"
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Delete"
+msgstr "Eliminar"
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid "You have not created your own categories yet."
+msgstr "Aún no has creado categorías propias."
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid "Removed predefined categories"
+msgstr "Categorías predefinidas eliminadas"
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid "Restore all"
+msgstr "Restaurar todas"
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid "Restore"
+msgstr "Restaurar"
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid "New category"
+msgstr "Nueva categoría"
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid "Add category"
+msgstr "Añadir categoría"
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid ""
+"Tags are created when you upload or edit a document. Deleting one only "
+"removes it from your documents."
+msgstr ""
+"Las etiquetas se crean al subir o editar un documento. Borrar una solo la "
+"quita de tus documentos."
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+#, javascript-format
+msgid "Delete %s unused tag"
+msgid_plural "Delete %s unused tags"
+msgstr[0] "Eliminar %s etiqueta sin uso"
+msgstr[1] "Eliminar %s etiquetas sin uso"
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid "You have no tags yet."
+msgstr "Aún no tienes etiquetas."
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid "Rename"
+msgstr "Renombrar"
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid "Delete category"
+msgstr "Eliminar categoría"
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid "Move and delete"
+msgstr "Mover y eliminar"
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid "Move its documents to"
+msgstr "Mover sus documentos a"
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid "Delete tag"
+msgstr "Eliminar etiqueta"
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid ""
+"Delete the tag “%(name)s”? It will be removed from %(count)s document, which"
+" stays in your library."
+msgid_plural ""
+"Delete the tag “%(name)s”? It will be removed from %(count)s documents, "
+"which stay in your library."
+msgstr[0] ""
+"¿Eliminar la etiqueta «%(name)s»? Se quitará de %(count)s documento, que se "
+"queda en tu biblioteca."
+msgstr[1] ""
+"¿Eliminar la etiqueta «%(name)s»? Se quitará de %(count)s documentos, que se"
+" quedan en tu biblioteca."
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+msgid "Delete unused tags"
+msgstr "Eliminar etiquetas sin uso"
+
+#: frontend/src/Components/Documents/OrganizationTab.vue
+#, javascript-format
+msgid "Delete %s tag that no document uses?"
+msgid_plural "Delete %s tags that no document uses?"
+msgstr[0] "¿Eliminar %s etiqueta que ningún documento usa?"
+msgstr[1] "¿Eliminar %s etiquetas que ningún documento usa?"
+
+#: frontend/src/Components/Documents/ReplaceFileModal.vue
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Replace file"
+msgstr "Reemplazar archivo"
+
+#: frontend/src/Components/Documents/ReplaceFileModal.vue
+msgid ""
+"The name, category, tags and note stay the same. The previous file is "
+"deleted."
+msgstr ""
+"El nombre, la categoría, las etiquetas y la nota se conservan. El archivo "
+"anterior se elimina."
+
+#: frontend/src/Components/Documents/ReplaceFileModal.vue
+msgid "If the new file is not a photo, the back side is removed."
+msgstr "Si el archivo nuevo no es una foto, se quita el reverso."
+
+#: frontend/src/Components/Documents/ReplaceFileModal.vue
+msgid "Current file"
+msgstr "Archivo actual"
+
+#: frontend/src/Components/Documents/TagInput.vue
+msgid "Tag limit reached"
+msgstr "Límite de etiquetas alcanzado"
+
+#: frontend/src/Components/Documents/TagInput.vue
+msgid "Type a tag and press Enter"
+msgstr "Escribe una etiqueta y pulsa Enter"
+
+#: frontend/src/Components/Documents/TagInput.vue
+msgid "Suggested tags"
+msgstr "Etiquetas sugeridas"
+
+#: frontend/src/Components/Documents/UploadModal.vue
+#: frontend/src/Pages/Documents/Index.vue
+msgid "Upload document"
+msgstr "Subir documento"
+
+#: frontend/src/Components/Documents/UploadModal.vue
+msgid "Back side (optional)"
+msgstr "Reverso (opcional)"
+
+#: frontend/src/Components/Documents/UploadModal.vue
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Remove"
+msgstr "Quitar"
+
+#: frontend/src/Components/Documents/UploadModal.vue
+msgid "Only photos (JPG, PNG or HEIC) can have a back side."
+msgstr "Solo las fotos (JPG, PNG o HEIC) pueden tener reverso."
+
+#: frontend/src/Components/Documents/UploadModal.vue
+msgid "Upload"
+msgstr "Subir"
+
+#: frontend/src/Pages/Documents/Index.vue
+#, javascript-format
+msgid "%s result"
+msgid_plural "%s results"
+msgstr[0] "%s resultado"
+msgstr[1] "%s resultados"
+
+#: frontend/src/Pages/Documents/Index.vue
+msgid "Documents"
+msgstr "Documentos"
+
+#: frontend/src/Pages/Documents/Index.vue
+msgid "Select"
+msgstr "Seleccionar"
+
+#: frontend/src/Pages/Documents/Index.vue
+msgid "We found no documents with those filters."
+msgstr "No encontramos documentos con esos filtros."
+
+#: frontend/src/Pages/Documents/Index.vue
+msgid "Try a different search or clear the filters."
+msgstr "Prueba otra búsqueda o limpia los filtros."
+
+#: frontend/src/Pages/Documents/Index.vue
+msgid "You do not have any documents yet."
+msgstr "Aún no tienes documentos."
+
+#: frontend/src/Pages/Documents/Index.vue
+msgid "Upload your first one to keep it safe and easy to find."
+msgstr "Sube el primero para tenerlo a salvo y fácil de encontrar."
+
+#: frontend/src/Pages/Documents/Index.vue
+msgid "Loading…"
+msgstr "Cargando…"
+
+#: frontend/src/Pages/Documents/Index.vue
+msgid "Load more"
+msgstr "Cargar más"
+
+#: frontend/src/Pages/Documents/Index.vue
+msgid "That is everything."
+msgstr "Eso es todo."
+
+#: frontend/src/Pages/Documents/Index.vue
+msgid "Trash"
+msgstr "Papelera"
+
+#: frontend/src/Pages/Documents/Index.vue
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Move to trash"
+msgstr "Mover a la papelera"
+
+#: frontend/src/Pages/Documents/Index.vue
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Move to the trash?"
+msgstr "¿Mover a la papelera?"
+
+#: frontend/src/Pages/Documents/Index.vue
+#, javascript-format
+msgid "%s document will go to the trash. You can restore it for 30 days."
+msgid_plural ""
+"%s documents will go to the trash. You can restore them for 30 days."
+msgstr[0] ""
+"%s documento irá a la papelera. Puedes restaurarlo durante 30 días."
+msgstr[1] ""
+"%s documentos irán a la papelera. Puedes restaurarlos durante 30 días."
+
+#: frontend/src/Pages/Documents/Index.vue
+#: frontend/src/Pages/Documents/Show.vue
+msgid "“%(name)s” will go to the trash. You can restore it for 30 days."
+msgstr "«%(name)s» irá a la papelera. Puedes restaurarlo durante 30 días."
+
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Back to Documents"
+msgstr "Volver a Documentos"
+
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Preview"
+msgstr "Vista previa"
+
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Open PDF"
+msgstr "Abrir PDF"
+
+#: frontend/src/Pages/Documents/Show.vue
+msgid "There is no preview for this file type. Download it to open it."
+msgstr "Este tipo de archivo no tiene vista previa. Descárgalo para abrirlo."
+
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Full screen"
+msgstr "Pantalla completa"
+
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Open in a new tab"
+msgstr "Abrir en una pestaña nueva"
+
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Remove from favorites"
+msgstr "Quitar de favoritos"
+
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Add to favorites"
+msgstr "Añadir a favoritos"
+
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Download back side"
+msgstr "Descargar reverso"
+
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Remove back side"
+msgstr "Quitar reverso"
+
+#: frontend/src/Pages/Documents/Show.vue
+msgid "No tags"
+msgstr "Sin etiquetas"
+
+#: frontend/src/Pages/Documents/Show.vue
+msgid "No expiration date"
+msgstr "Sin fecha de vencimiento"
+
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Size"
+msgstr "Tamaño"
+
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Uploaded"
+msgstr "Subido"
+
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Original file"
+msgstr "Archivo original"
+
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Technical details"
+msgstr "Detalles técnicos"
+
+#: frontend/src/Pages/Documents/Show.vue
+msgid "File type"
+msgstr "Tipo de archivo"
+
+#: frontend/src/Pages/Documents/Show.vue
+msgid "SHA-256 fingerprint"
+msgstr "Huella SHA-256"
+
+#: frontend/src/Pages/Documents/Show.vue
+msgid ""
+"A unique code calculated from the file's content: the same file always gives"
+" the same code. It is used to detect duplicates and to check that the file "
+"has not changed."
+msgstr ""
+"Un código único calculado a partir del contenido del archivo: el mismo "
+"archivo siempre da el mismo código. Sirve para detectar duplicados y "
+"comprobar que el archivo no ha cambiado."
+
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Note"
+msgstr "Nota"
+
+#: frontend/src/Pages/Documents/Show.vue
+msgid "No note"
+msgstr "Sin nota"
+
+#: frontend/src/Pages/Documents/Show.vue
+msgid "Remove the back side of this document? The front stays."
+msgstr "¿Quitar el reverso de este documento? El frente se conserva."
+
+#~ msgid "Delete document"
+#~ msgstr "Eliminar documento"
+
+#~ msgid "Delete “%(name)s”? This cannot be undone."
+#~ msgstr "¿Eliminar «%(name)s»? Esta acción no se puede deshacer."
+
+#, javascript-format
+#~ msgid "It has %s document; move it to another category first."
+#~ msgid_plural "It has %s documents; move them to another category first."
+#~ msgstr[0] "Tiene %s documento; muévelo a otra categoría primero."
+#~ msgstr[1] "Tiene %s documentos; muévelos a otra categoría primero."
+
+#~ msgid "Tag"
+#~ msgstr "Etiqueta"
+
+#~ msgid "All tags"
+#~ msgstr "Todas las etiquetas"
+
+#~ msgid ""
+#~ "The predefined ones cannot be changed. Create your own to organize documents"
+#~ " your way."
+#~ msgstr ""
+#~ "Las predefinidas no se pueden cambiar. Crea las tuyas para organizar los "
+#~ "documentos a tu manera."
+
+#~ msgid "Predefined"
+#~ msgstr "Predefinida"
+
+#~ msgid "Search by name, note, tag or file…"
+#~ msgstr "Buscar por nombre, nota, etiqueta o archivo…"
+
+#~ msgid "Your documents will show up here."
+#~ msgstr "Tus documentos aparecerán aquí."

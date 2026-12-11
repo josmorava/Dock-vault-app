@@ -3,20 +3,36 @@ Roadmap post-Fase 1, no bloqueante para el MVP.
 
 ## Seguridad
 - 2FA (TOTP) para el login, dado que hay documentos de identidad.
-- Cifrado de archivos en reposo a nivel de aplicación (cifrar antes de subir a B2, clave derivada del usuario).
+- Cifrado de archivos en reposo a nivel de aplicación (cifrar antes de subir a R2, clave derivada del usuario).
 - Log de auditoría (quién vio/descargó qué documento y cuándo).
 
+## Producto comercial (después de que la versión personal funcione sin problemas en local)
+- Registro público con verificación de email y recuperación de contraseña.
+- Planes y cuotas de almacenamiento (el medidor de espacio del diseño ya está previsto); cobro con Stripe en web y Google Play Billing en Android.
+- Términos, privacidad, eliminar cuenta y exportar todos los datos (obligatorios para publicar en Play Store).
+- 2FA, auditoría de accesos y límites de abuso antes de abrirla a terceros; decidir el cifrado propio de la aplicación.
+- Backups verificados, monitoreo (Sentry) y soporte.
+- Ideas de monetización y comparación con la competencia: ver el estudio local `analisis/00-estudio-legalys-app.md`.
+
 ## Documentos
-- Fecha de vencimiento por documento (pasaporte, permiso de trabajo, licencias) + recordatorios (email/push) 30/15/7 días antes.
+- Fecha de vencimiento por documento (el campo ya existe en el MVP): **recordatorios automáticos** (email/push) 30/15/7 días antes.
 - OCR para extraer texto y sugerir fecha de vencimiento automáticamente al subir.
 - Compartir un documento puntual vía link temporal firmado (para trámites con terceros).
-- Papelera con retención de 30 días antes del borrado definitivo (en vez de hard-delete inmediato).
+- Carpetas y subcarpetas para organizar documentos (hoy se organizan con categorías + etiquetas; decisión del 2026-11-24).
+- ~~Papelera con retención de 30 días~~ ✅ hecha el 2026-12-06 (spec 04).
+- ~~Restablecer la contraseña por email~~ ✅ hecho el 2026-12-09 (spec 04 4.18). La contraseña temporal del admin queda solo para desarrollo (apagada en producción).
+- Correos de aviso (vencimientos y recordatorios) usando el mismo envío SMTP, además de las notificaciones push.
+- Avisos de seguridad: email o push (ya hay envío de correo) al iniciar sesión en un dispositivo nuevo (los datos ya están en Ajustes → Actividad).
 - Exportar todo el archivo personal en un ZIP de respaldo descargable.
 - Versionado de documentos (historial de reemplazos, no solo el último archivo).
 
 ## Multiusuario
 - Roles más granulares (admin / miembro) y posible compartición selectiva entre miembros de una misma familia/cuenta.
 - Compartir una carpeta/categoría específica con otro usuario (ej. documentos de los hijos visibles para ambos padres).
+
+## Idiomas
+- Añadir italiano y portugués (ya existen como ejemplo en Corpus App): basta crear `locale/<idioma>/LC_MESSAGES/*.po` y registrarlos en `LANGUAGES`.
+- Correos y notificaciones traducidos según el idioma del usuario.
 
 ## Mobile / Capacitor
 - Notificaciones push para recordatorios de vencimiento.

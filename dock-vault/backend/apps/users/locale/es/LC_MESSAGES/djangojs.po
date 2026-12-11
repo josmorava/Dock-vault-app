@@ -1,0 +1,274 @@
+# DocVault — traducciones.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: DocVault\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 01:35-0500\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DocVault\n"
+"Language-Team: es\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: frontend/src/Pages/Auth/ForgotPassword.vue
+#: frontend/src/Pages/Auth/Login.vue
+msgid "Forgot your password?"
+msgstr "¿Olvidaste tu contraseña?"
+
+#: frontend/src/Pages/Auth/ForgotPassword.vue
+msgid ""
+"If there is an account with that email, we have sent a link to choose a new "
+"password. It works once and expires in 1 hour."
+msgstr ""
+"Si existe una cuenta con ese correo, te enviamos un enlace para elegir una "
+"nueva contraseña. Funciona una sola vez y caduca en 1 hora."
+
+#: frontend/src/Pages/Auth/ForgotPassword.vue
+msgid "Do not see it? Check your spam folder."
+msgstr "¿No lo ves? Revisa la carpeta de spam."
+
+#: frontend/src/Pages/Auth/ForgotPassword.vue
+msgid "Back to sign in"
+msgstr "Volver a iniciar sesión"
+
+#: frontend/src/Pages/Auth/ForgotPassword.vue
+msgid "Enter your email and we will send you a link to choose a new password."
+msgstr ""
+"Escribe tu correo y te enviaremos un enlace para elegir una nueva "
+"contraseña."
+
+#: frontend/src/Pages/Auth/ForgotPassword.vue
+#: frontend/src/Pages/Auth/Login.vue frontend/src/Pages/Settings/Index.vue
+msgid "Email"
+msgstr "Email"
+
+#: frontend/src/Pages/Auth/ForgotPassword.vue
+msgid "Send link"
+msgstr "Enviar enlace"
+
+#: frontend/src/Pages/Auth/Login.vue
+msgid "Your important documents, always at hand."
+msgstr "Tus documentos importantes, siempre a la mano."
+
+#: frontend/src/Pages/Auth/Login.vue
+msgid "Password updated. Sign in with your new password."
+msgstr "Contraseña actualizada. Inicia sesión con tu nueva contraseña."
+
+#: frontend/src/Pages/Auth/Login.vue
+msgid "Password"
+msgstr "Contraseña"
+
+#: frontend/src/Pages/Auth/Login.vue
+msgid "Sign in"
+msgstr "Entrar"
+
+#: frontend/src/Pages/Auth/ResetPassword.vue
+msgid "Choose a new password"
+msgstr "Elige una nueva contraseña"
+
+#: frontend/src/Pages/Auth/ResetPassword.vue
+msgid ""
+"This link is no longer valid. It may have expired or already been used."
+msgstr "Este enlace ya no es válido. Puede haber caducado o haberse usado ya."
+
+#: frontend/src/Pages/Auth/ResetPassword.vue
+msgid "Ask for a new link"
+msgstr "Pedir un enlace nuevo"
+
+#: frontend/src/Pages/Auth/ResetPassword.vue
+#: frontend/src/Pages/Settings/Index.vue
+msgid "New password"
+msgstr "Nueva contraseña"
+
+#: frontend/src/Pages/Auth/ResetPassword.vue
+#: frontend/src/Pages/Settings/Index.vue
+msgid "At least 8 characters."
+msgstr "Mínimo 8 caracteres."
+
+#: frontend/src/Pages/Auth/ResetPassword.vue
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Confirm new password"
+msgstr "Confirmar nueva contraseña"
+
+#: frontend/src/Pages/Auth/ResetPassword.vue
+msgid "Save new password"
+msgstr "Guardar la nueva contraseña"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Profile"
+msgstr "Perfil"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Organization"
+msgstr "Organización"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Notifications"
+msgstr "Notificaciones"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Security"
+msgstr "Seguridad"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Appearance"
+msgstr "Apariencia"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Activity"
+msgstr "Actividad"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Users"
+msgstr "Usuarios"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Automatic (follows your device)"
+msgstr "Automático (sigue a tu dispositivo)"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Light"
+msgstr "Claro"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Dark"
+msgstr "Oscuro"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Normal"
+msgstr "Normal"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Large"
+msgstr "Grande"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Extra large"
+msgstr "Muy grande"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "High"
+msgstr "Alto"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "On"
+msgstr "Activadas"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Off"
+msgstr "Desactivadas"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Settings"
+msgstr "Ajustes"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Signed in as"
+msgstr "Sesión iniciada como"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Name"
+msgstr "Nombre"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Language"
+msgstr "Idioma"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Theme"
+msgstr "Tema"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Save"
+msgstr "Guardar"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Change email"
+msgstr "Cambiar email"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "New email"
+msgstr "Nuevo email"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Current password"
+msgstr "Contraseña actual"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Change password"
+msgstr "Cambiar contraseña"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Session"
+msgstr "Sesión"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Sign out after (minutes of inactivity)"
+msgstr "Cerrar sesión tras (minutos de inactividad)"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "These preferences are saved in this browser only."
+msgstr "Estas preferencias se guardan solo en este navegador."
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Font size"
+msgstr "Tamaño de letra"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Contrast"
+msgstr "Contraste"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Animations"
+msgstr "Animaciones"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Create user"
+msgstr "Crear usuario"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Temporary password"
+msgstr "Contraseña temporal"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Existing users"
+msgstr "Usuarios existentes"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Admin"
+msgstr "Admin"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Set a temporary password"
+msgstr "Poner una contraseña temporal"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Set a temporary password for %(email)s"
+msgstr "Poner una contraseña temporal a %(email)s"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid ""
+"%(email)s will be signed out on all devices and will sign in with this "
+"password. Ask them to change it afterwards in Settings → Security."
+msgstr ""
+"Se cerrará la sesión de %(email)s en todos sus dispositivos y entrará con "
+"esta contraseña. Pídele que la cambie después en Ajustes → Seguridad."
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "New temporary password"
+msgstr "Nueva contraseña temporal"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: frontend/src/Pages/Settings/Index.vue
+msgid "Set password"
+msgstr "Poner contraseña"
+
+#~ msgid "System"
+#~ msgstr "Sistema"

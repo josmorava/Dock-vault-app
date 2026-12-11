@@ -1,0 +1,33 @@
+{% load i18n static %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE|slice:':2' }}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <title>{% translate "No connection" %} · DocVault</title>
+    <link rel="icon" href="{% static 'favicon/favicon.svg' %}" type="image/svg+xml" />
+    <style>
+      /* Página suelta (sin Vite): los colores son los tokens de main.css copiados, claro y oscuro */
+      :root { color-scheme: light dark; --canvas: #f7f7f6; --surface: #fff; --ink: #181a1b; --ink-2: #5e646a; --edge: #181a1b; --brand: #ffe600; }
+      @media (prefers-color-scheme: dark) { :root { --canvas: #111213; --surface: #1a1c1d; --ink: #ececea; --ink-2: #a5aaaf; --edge: #ececea; } }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; box-sizing: border-box;
+             background: var(--canvas); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+      main { max-width: 26rem; text-align: center; background: var(--surface); border: 2px solid var(--edge); border-radius: 1rem;
+             box-shadow: 4px 4px 0 var(--edge); padding: 2rem 1.5rem; }
+      img { width: 3.5rem; height: 3.5rem; }
+      h1 { font-size: 1.35rem; margin: 1rem 0 .5rem; }
+      p { color: var(--ink-2); margin: 0 0 1.5rem; }
+      button { font: inherit; font-weight: 700; color: #181a1b; background: var(--brand); border: 2px solid var(--edge);
+               border-radius: .5rem; box-shadow: 3px 3px 0 var(--edge); padding: .6rem 1.2rem; cursor: pointer; }
+      button:active { transform: translate(3px, 3px); box-shadow: none; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="{% static 'favicon/icon-192.png' %}" alt="" />
+      <h1>{% translate "No connection" %}</h1>
+      <p>{% translate "DocVault needs the internet to show your documents. Your files are safe; try again when you are back online." %}</p>
+      <button type="button" onclick="location.reload()">{% translate "Try again" %}</button>
+    </main>
+  </body>
+</html>
