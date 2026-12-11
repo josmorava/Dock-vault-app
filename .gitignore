@@ -1,13 +1,13 @@
 # ─────────────────────────────────────────────────────────────
 # Variables de entorno: cada computadora crea las suyas.
 # NUNCA se versionan (de ningún tipo ni en ninguna carpeta).
-# Lo único que se sube es la plantilla sin secretos: .env.example
+# Tampoco se sube ninguna plantilla (.env.example): el dueño copia su .env a mano a cada equipo.
 # ─────────────────────────────────────────────────────────────
 .env
 .env.*
 *.env
 .envrc
-!.env.example
+.env.example
 
 # Credenciales y secretos
 **/.docs/Access*

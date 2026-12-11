@@ -45,15 +45,13 @@ cd Dock-vault-app/dock-vault
 
 ### 2️⃣ 🔐 Crea tu archivo `.env`
 
-Cada computadora crea el suyo; **no se sube al repositorio**.
+Para usar `docker compose` necesitas un archivo llamado **`.env`** dentro de la carpeta `dock-vault/` (junto a `docker-compose.yml`). El repositorio **no lo incluye ni trae plantilla**: cada computadora tiene el suyo.
 
-```bash
-cp .env.example .env
-```
-
-Ábrelo y rellena, con tus propios valores:
+- **Si ya tienes el `.env` principal**, cópialo tal cual a `dock-vault/.env` y ya está.
+- **Si empiezas de cero**, crea ese archivo y añade tus propios valores:
 
 ```ini
+# Obligatorias para arrancar
 DJANGO_SECRET_KEY=
 DJANGO_ADMIN_URL_PATH=
 DJANGO_SUPERUSER_EMAIL=
@@ -61,11 +59,21 @@ DJANGO_SUPERUSER_USERNAME=
 DJANGO_SUPERUSER_PASSWORD=
 ```
 
+Estas otras son opcionales (sin ellas la app funciona en local; cada grupo activa una función):
+
+| Grupo | Variables |
+|---|---|
+| Archivos en Cloudflare R2 | `USE_S3_STORAGE`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_STORAGE_BUCKET_NAME`, `AWS_S3_ENDPOINT_URL` |
+| Copias de seguridad | `BACKUP_BUCKET_NAME`, `BACKUP_ACCESS_KEY_ID`, `BACKUP_SECRET_ACCESS_KEY`, `BACKUP_RETENTION_DAYS` |
+| Correo (restablecer contraseña) | `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS`, `DEFAULT_FROM_EMAIL`, `SITE_URL` |
+| Avisos push | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` |
+| Producción | `DEBUG`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `SECURE_SSL_REDIRECT`, `DATABASE_URL`, `SENTRY_DSN`, `ALLOW_ADMIN_PASSWORD_RESET` |
+
 > [!TIP]
 > 🕵️ `DJANGO_ADMIN_URL_PATH` es la **URL secreta del panel de administración**: una cadena hexadecimal que te inventas (`python -c "import secrets; print(secrets.token_hex(16))"`). El panel queda en `http://localhost:8010/<esa cadena>/` y `/admin/` da 404. En producción es obligatoria.
 
 > [!WARNING]
-> 🔒 Nunca subas el `.env` ni pongas contraseñas reales en otros archivos del repositorio.
+> 🔒 El `.env` **no debe subirse al repositorio**. Aunque Git ya lo ignora, recuerda no incluirlo en tus commits ni pegar contraseñas reales en otros archivos, para no exponer información sensible.
 
 ### 3️⃣ 🐳 Levanta los contenedores
 

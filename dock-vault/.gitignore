@@ -1,8 +1,9 @@
-# Variables de entorno: cada computadora crea las suyas (solo se sube .env.example)
+# Variables de entorno: cada computadora crea las suyas (no se sube ninguno, tampoco .env.example)
 .env
 .env.*
 *.env
-!.env.example
+# Ninguna plantilla: el dueño copia su .env a mano a cada equipo
+.env.example
 
 __pycache__/
 *.pyc
