@@ -196,13 +196,13 @@ const tool = "inline-flex h-11 w-11 items-center justify-center rounded-full bor
         <p class="min-w-0 truncate pt-2 font-display text-sm font-semibold text-white">{{ title }}</p>
         <div class="flex shrink-0 flex-wrap justify-end gap-2">
           <template v-if="kind === 'image'">
-            <button type="button" :class="tool" :aria-label="_('Zoom out')" :disabled="!zoomed" class="disabled:opacity-40" data-testid="viewer-zoom-out" @click="zoomBy(1 / 1.4)"><Icon name="zoom-out" /></button>
-            <button type="button" :class="tool" :aria-label="_('Zoom in')" data-testid="viewer-zoom-in" @click="zoomBy(1.4)"><Icon name="zoom-in" /></button>
-            <button type="button" :class="tool" :aria-label="_('Rotate')" data-testid="viewer-rotate" @click="rotate"><Icon name="rotate" /></button>
+            <button type="button" :class="tool" :aria-label="_('Zoom out')" :title="_('Zoom out')" :disabled="!zoomed" class="disabled:opacity-40" data-testid="viewer-zoom-out" @click="zoomBy(1 / 1.4)"><Icon name="zoom-out" /></button>
+            <button type="button" :class="tool" :aria-label="_('Zoom in')" :title="_('Zoom in')" data-testid="viewer-zoom-in" @click="zoomBy(1.4)"><Icon name="zoom-in" /></button>
+            <button type="button" :class="tool" :aria-label="_('Rotate')" :title="_('Rotate')" data-testid="viewer-rotate" @click="rotate"><Icon name="rotate" /></button>
           </template>
-          <a v-if="downloadHref" :href="downloadHref" :class="tool" :aria-label="_('Download')" data-testid="viewer-download"><Icon name="download" /></a>
-          <button v-if="canShare && kind === 'image'" type="button" :class="tool" :aria-label="_('Share')" data-testid="viewer-share" @click="share"><Icon name="share" /></button>
-          <button ref="closeButton" type="button" :class="tool" :aria-label="_('Exit full screen')" data-testid="fullscreen-close" @click="close"><Icon name="close" /></button>
+          <a v-if="downloadHref" :href="downloadHref" :class="tool" :aria-label="_('Download')" :title="_('Download')" data-testid="viewer-download"><Icon name="download" /></a>
+          <button v-if="canShare && kind === 'image'" type="button" :class="tool" :aria-label="_('Share')" :title="_('Share')" data-testid="viewer-share" @click="share"><Icon name="share" /></button>
+          <button ref="closeButton" type="button" :class="tool" :aria-label="_('Exit full screen')" :title="_('Exit full screen')" data-testid="fullscreen-close" @click="close"><Icon name="close" /></button>
         </div>
       </div>
 

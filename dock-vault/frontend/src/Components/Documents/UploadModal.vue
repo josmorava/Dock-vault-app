@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useForm, usePage } from "@inertiajs/vue3";
-import { computed, ref, watch } from "vue";
+import { computed, nextTick, ref, watch } from "vue";
 import { clearErrorsOnEdit } from "../../composables/useFieldError";
 import { useCancelUpload } from "../../composables/useCancelUpload";
 import { _ } from "../../gettext";
@@ -19,7 +19,7 @@ import CategoryPicker from "./CategoryPicker.vue";
 import FileDropzone from "./FileDropzone.vue";
 import TagInput from "./TagInput.vue";
 
-const props = defineProps<{ modelValue: boolean; categories: CategoryItem[]; tagSuggestions: string[]; limits: UploadLimits }>();
+const props = defineProps<{ modelValue: boolean; categories: CategoryItem[]; tagSuggestions: string[]; limits: UploadLimits; initialFile?: File | null }>();
 const upload = useCancelUpload();
 const emit = defineEmits<{ "update:modelValue": [open: boolean] }>();
 
@@ -50,7 +50,7 @@ const summaryError = computed(() => (form.hasErrors ? _("Please fix the errors b
 // Al abrir la ventana: formulario limpio y primera categoría elegida
 watch(
   () => props.modelValue,
-  (open) => {
+  async (open) => {
     if (!open) return;
     form.reset();
     form.clearErrors();
@@ -59,6 +59,11 @@ watch(
     backDropzone.value?.clear();
     saveError.value = "";
     form.category = props.categories[0]?.id ?? "";
+    // Soltado sobre la ventana: pasa por las mismas comprobaciones que si se hubiera elegido en la zona de soltar
+    if (props.initialFile) {
+      await nextTick();
+      dropzone.value?.choose(props.initialFile);
+    }
   },
 );
 

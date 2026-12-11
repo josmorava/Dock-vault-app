@@ -2,17 +2,24 @@
 import { usePage } from "@inertiajs/vue3";
 import { computed } from "vue";
 import { _, interpolate } from "../../gettext";
-import type { NoteItem, PageProps } from "../../types";
+import type { MenuItem, NoteItem, PageProps } from "../../types";
 import { formatDate } from "../../utils/format";
 import { formatReminder } from "../../utils/notes";
 import ExpiryBadge from "../Documents/ExpiryBadge.vue";
+import ActionMenu from "../Ui/ActionMenu.vue";
 import Icon from "../Ui/Icon.vue";
 import SelectBox from "../Ui/SelectBox.vue";
 
 // Tarjeta de una nota: título, primeras líneas y fecha de edición. Todo el recuadro abre la nota para editarla.
 // El texto se pinta con {{ }} (escapado) y `whitespace-pre-line`: nunca como HTML.
 const props = defineProps<{ note: NoteItem; selecting?: boolean; selected?: boolean }>();
-const emit = defineEmits<{ open: []; toggle: [shift: boolean] }>();
+const emit = defineEmits<{ open: []; toggle: [shift: boolean]; trash: [] }>();
+// Menú «⋯» como el de los documentos: editar y mover a la papelera
+const menu = computed<MenuItem[]>(() => [
+  { id: "edit", label: _("Edit"), icon: "edit" },
+  { id: "trash", label: _("Move to trash"), icon: "trash", danger: true },
+]);
+const onMenu = (id: string) => (id === "edit" ? emit("open") : emit("trash"));
 const locale = computed(() => usePage<PageProps>().props.locale);
 const edited = computed(() => interpolate(_("Edited %s"), [formatDate(props.note.updated_at, locale.value)]));
 const reminder = computed(() => (props.note.remind_at ? formatReminder(props.note.remind_at, locale.value) : ""));
@@ -41,6 +48,7 @@ const reminder = computed(() => (props.note.remind_at ? formatReminder(props.not
         <Icon name="bell" class="!h-3.5 !w-3.5" /><span class="sr-only">{{ _("Reminder") }}:</span>{{ reminder }}
       </span>
     </div>
-    <p class="mt-auto pt-3 text-xs text-ink-3">{{ edited }}</p>
+    <p class="mt-auto pt-3 text-xs text-ink-3" :class="selecting ? '' : 'pr-11'">{{ edited }}</p>
+    <ActionMenu v-if="!selecting" class="absolute bottom-1.5 right-1.5" :items="menu" :label="_('Actions for this note')" @select="onMenu" />
   </article>
 </template>

@@ -51,7 +51,7 @@ function onUp(event: PointerEvent) {
         <img :src="props.back" :alt="`${alt} · ${_('Back')}`" :class="imgClass" class="flip-face flip-back" draggable="false" loading="lazy" />
       </div>
     </div>
-    <p v-if="hint" class="pointer-events-none py-1.5 text-center text-[11px] text-ink-3 opacity-60" aria-hidden="true">
+    <p v-if="hint" class="pointer-events-none py-1.5 text-center text-[11px] text-ink-3" aria-hidden="true">
       {{ flipped ? _("Tap to see the front") : _("Tap to see the back") }}
     </p>
   </div>

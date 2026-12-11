@@ -16,7 +16,7 @@ import Icon from "../Ui/Icon.vue";
 
 // Ajustes → Organización: las categorías de cada persona (las 8 base vienen con el candado cerrado y se pueden
 // renombrar, bloquear, desbloquear o eliminar) y sus etiquetas.
-const props = defineProps<{ categories: OrgCategory[]; missing: OrgMissingCategory[]; tags: OrgTag[]; colors: string[] }>();
+const props = defineProps<{ categories: OrgCategory[]; missing: OrgMissingCategory[]; tags: OrgTag[]; colors: string[]; pinLimit: number }>();
 const page = usePage<PageProps>();
 
 // Los formularios no cambian de pestaña ni de posición al enviarse
@@ -84,6 +84,13 @@ function toggleLock(category: OrgCategory) {
   router.put(`/settings/categories/${category.id}/lock`, { locked: !category.locked }, track("category-lock", { id: category.id, locked: !category.locked }));
 }
 
+// Atajos del menú lateral: fijar o soltar una categoría o etiqueta (al llegar al máximo, el servidor avisa)
+function togglePin(kind: "categories" | "tags", item: OrgCategory | OrgTag) {
+  router.put(`/settings/${kind}/${item.id}/pin`, { pinned: !item.pinned }, track(kind === "categories" ? "category-pin" : "tag-pin", { id: item.id, pinned: !item.pinned }));
+}
+const pinLabel = (item: OrgCategory | OrgTag) => (item.pinned ? _("Pinned to the side menu. Click to unpin.") : _("Pin to the side menu"));
+const pinnedCount = computed(() => props.categories.filter((c) => c.pinned).length + props.tags.filter((t) => t.pinned).length);
+
 // Vuelve a añadir categorías base eliminadas: una (`code`) o todas
 function restore(code?: string) {
   router.post("/settings/categories/restore", code ? { code } : {}, track("category-restore", { code: code ?? "todas" }));
@@ -139,9 +146,11 @@ const countLabel = (count: number) => interpolate(n_("%s document", "%s document
         <h2 class="font-display text-lg font-bold">{{ _("Categories") }}</h2>
         <p class="mt-1 text-sm text-ink-2">{{ _("Your categories start from a predefined set. Rename, recolor, lock or delete them as you need. A locked category cannot be deleted.") }}</p>
 
+        <p class="mt-2 text-sm text-ink-2" data-testid="pin-hint">{{ interpolate(_("Pin up to %(max)s categories or tags to get them as shortcuts in the side menu (%(used)s used)."), { max: pinLimit, used: pinnedCount }, true) }}</p>
+
         <ul class="mt-4 divide-y divide-line">
           <li v-for="category in categories" :key="category.id" class="py-3">
-            <form v-if="editingCategory === category.id" class="space-y-3" @submit.prevent="saveCategory">
+            <form v-if="editingCategory === category.id" novalidate class="space-y-3" @submit.prevent="saveCategory">
               <AppInput v-model="editCategory.name" :label="_('Name')" :error="errorOf(editCategory, 'org_category.name')" required />
               <ColorPicker v-model="editCategory.color" :colors="colors" :label="_('Color')" />
               <p v-if="errorOf(editCategory, 'org_category.color')" class="text-sm text-danger" role="alert">{{ errorOf(editCategory, 'org_category.color') }}</p>
@@ -157,8 +166,19 @@ const countLabel = (count: number) => interpolate(n_("%s document", "%s document
               </div>
               <div class="flex gap-1.5">
                 <AppButton
+                  :variant="category.pinned ? 'primary' : 'secondary'"
+                  class="!h-9 !w-9 !px-0 max-md:!h-11 max-md:!w-11"
+                  data-testid="toggle-pin"
+                  :aria-pressed="category.pinned"
+                  :aria-label="pinLabel(category)"
+                  :title="pinLabel(category)"
+                  @click="togglePin('categories', category)"
+                >
+                  <Icon name="pin" class="!h-4 !w-4" />
+                </AppButton>
+                <AppButton
                   :variant="category.locked ? 'primary' : 'secondary'"
-                  class="!h-9 !w-9 !px-0"
+                  class="!h-9 !w-9 !px-0 max-md:!h-11 max-md:!w-11"
                   data-testid="toggle-lock"
                   :aria-pressed="category.locked"
                   :aria-label="category.locked ? _('Locked. Click to unlock.') : _('Unlocked. Click to lock.')"
@@ -167,10 +187,10 @@ const countLabel = (count: number) => interpolate(n_("%s document", "%s document
                 >
                   <Icon :name="category.locked ? 'lock' : 'lock-open'" class="!h-4 !w-4" />
                 </AppButton>
-                <AppButton class="!h-9 !px-3" data-testid="edit-category" @click="startEditCategory(category)"><Icon name="edit" class="!h-4 !w-4" />{{ _("Edit") }}</AppButton>
+                <AppButton class="!h-9 !px-3 max-md:!h-11" data-testid="edit-category" @click="startEditCategory(category)"><Icon name="edit" class="!h-4 !w-4" />{{ _("Edit") }}</AppButton>
                 <AppButton
                   variant="danger"
-                  class="!h-9 !px-3"
+                  class="!h-9 !px-3 max-md:!h-11"
                   data-testid="delete-category"
                   :disabled="category.locked"
                   :title="category.locked ? lockHint(category) : undefined"
@@ -188,18 +208,18 @@ const countLabel = (count: number) => interpolate(n_("%s document", "%s document
       <AppCard v-if="missing.length" data-testid="removed-categories">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="font-display text-base font-bold">{{ _("Removed predefined categories") }}</h3>
-          <AppButton v-if="missing.length > 1" class="!h-9 !px-3" data-testid="restore-all" @click="restore()">{{ _("Restore all") }}</AppButton>
+          <AppButton v-if="missing.length > 1" class="!h-9 !px-3 max-md:!h-11" data-testid="restore-all" @click="restore()">{{ _("Restore all") }}</AppButton>
         </div>
         <ul class="mt-3 space-y-2">
           <li v-for="item in missing" :key="item.code" class="flex flex-wrap items-center justify-between gap-2">
             <AppSticker :color="item.color">{{ item.name }}</AppSticker>
-            <AppButton class="!h-9 !px-3" data-testid="restore-one" @click="restore(item.code)"><Icon name="replace" class="!h-4 !w-4" />{{ _("Restore") }}</AppButton>
+            <AppButton class="!h-9 !px-3 max-md:!h-11" data-testid="restore-one" @click="restore(item.code)"><Icon name="replace" class="!h-4 !w-4" />{{ _("Restore") }}</AppButton>
           </li>
         </ul>
       </AppCard>
 
       <AppCard>
-        <form class="space-y-3" @submit.prevent="addCategory">
+        <form novalidate class="space-y-3" @submit.prevent="addCategory">
           <h3 class="font-display text-base font-bold">{{ _("New category") }}</h3>
           <AppInput v-model="newCategory.name" :label="_('Name')" :error="errorOf(newCategory, 'org_category.name')" data-testid="new-category-name" required />
           <ColorPicker v-model="newCategory.color" :colors="colors" :label="_('Color')" />
@@ -213,13 +233,13 @@ const countLabel = (count: number) => interpolate(n_("%s document", "%s document
       <AppCard>
         <h2 class="font-display text-lg font-bold">{{ _("Tags") }}</h2>
         <p class="mt-1 text-sm text-ink-2">{{ _("Tags are created when you upload or edit a document. Deleting one only removes it from your documents.") }}</p>
-        <AppButton v-if="unusedTags" variant="danger" class="mt-3 !h-9 !px-3" data-testid="delete-unused-tags" @click="deletingUnused = true">
+        <AppButton v-if="unusedTags" variant="danger" class="mt-3 !h-9 !px-3 max-md:!h-11" data-testid="delete-unused-tags" @click="deletingUnused = true">
           <Icon name="trash" class="!h-4 !w-4" />{{ interpolate(n_("Delete %s unused tag", "Delete %s unused tags", unusedTags), [unusedTags]) }}
         </AppButton>
         <p v-if="tags.length === 0" class="mt-4 text-sm text-ink-2">{{ _("You have no tags yet.") }}</p>
         <ul v-else class="mt-4 divide-y divide-line">
           <li v-for="tag in tags" :key="tag.id" class="py-3">
-            <form v-if="editingTag === tag.id" class="space-y-3" @submit.prevent="saveTag">
+            <form v-if="editingTag === tag.id" novalidate class="space-y-3" @submit.prevent="saveTag">
               <AppInput v-model="editTag.name" :label="_('Name')" :error="errorOf(editTag, 'org_tag.name')" required />
               <div class="flex gap-2">
                 <AppButton type="submit" variant="primary" :disabled="editTag.processing" :loading="editTag.processing">{{ _("Save") }}</AppButton>
@@ -233,8 +253,19 @@ const countLabel = (count: number) => interpolate(n_("%s document", "%s document
                 <span class="shrink-0 text-xs text-ink-2">{{ countLabel(tag.count) }}</span>
               </div>
               <div class="flex gap-1.5">
-                <AppButton class="!h-9 !px-3" data-testid="edit-tag" @click="startEditTag(tag)"><Icon name="edit" class="!h-4 !w-4" />{{ _("Rename") }}</AppButton>
-                <AppButton variant="danger" class="!h-9 !px-3" data-testid="delete-tag" @click="deletingTag = tag"><Icon name="trash" class="!h-4 !w-4" />{{ _("Delete") }}</AppButton>
+                <AppButton
+                  :variant="tag.pinned ? 'primary' : 'secondary'"
+                  class="!h-9 !w-9 !px-0 max-md:!h-11 max-md:!w-11"
+                  data-testid="toggle-pin-tag"
+                  :aria-pressed="tag.pinned"
+                  :aria-label="pinLabel(tag)"
+                  :title="pinLabel(tag)"
+                  @click="togglePin('tags', tag)"
+                >
+                  <Icon name="pin" class="!h-4 !w-4" />
+                </AppButton>
+                <AppButton class="!h-9 !px-3 max-md:!h-11" data-testid="edit-tag" @click="startEditTag(tag)"><Icon name="edit" class="!h-4 !w-4" />{{ _("Rename") }}</AppButton>
+                <AppButton variant="danger" class="!h-9 !px-3 max-md:!h-11" data-testid="delete-tag" @click="deletingTag = tag"><Icon name="trash" class="!h-4 !w-4" />{{ _("Delete") }}</AppButton>
               </div>
             </div>
           </li>

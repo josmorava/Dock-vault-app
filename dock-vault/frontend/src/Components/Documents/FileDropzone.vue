@@ -48,6 +48,7 @@ function onDrop(event: DragEvent) {
 }
 
 defineExpose({
+  choose,
   clear: () => (localError.value = ""),
   setError: (message: string) => (localError.value = message),
 });
@@ -64,7 +65,6 @@ defineExpose({
       role="button"
       :tabindex="disabled ? -1 : 0"
       :aria-disabled="disabled || undefined"
-      :aria-label="_('Choose a file')"
       @click="open"
       @keydown.enter.prevent="open"
       @keydown.space.prevent="open"

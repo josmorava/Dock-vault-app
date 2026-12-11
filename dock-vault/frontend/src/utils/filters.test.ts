@@ -37,3 +37,24 @@ describe("hasActiveFilters / clearedFilters", () => {
     expect(clearedFilters({ ...base, q: "x", favorite: true, sort: "name" })).toEqual({ ...DEFAULT_FILTERS, sort: "name" });
   });
 });
+
+describe("activeChips y withoutFilter", async () => {
+  const { activeChips, withoutFilter, DEFAULT_FILTERS } = await import("./filters");
+  const names = { categories: [{ id: "c1", name: "Salud" }], tags: [{ id: "t1", name: "viaje" }], favorites: "Favoritos", expiring: "Por vencer" };
+
+  it("sin filtros no hay chips", () => {
+    expect(activeChips(DEFAULT_FILTERS, names)).toEqual([]);
+  });
+  it("un chip por filtro activo, con su nombre", () => {
+    const chips = activeChips({ ...DEFAULT_FILTERS, q: " pasaporte ", category: "c1", tag: "t1", favorite: true, expiring: true }, names);
+    expect(chips.map((c) => c.key)).toEqual(["q", "category", "tag", "favorite", "expiring"]);
+    expect(chips.map((c) => c.label)).toEqual(["“pasaporte”", "Salud", "#viaje", "Favoritos", "Por vencer"]);
+  });
+  it("un id que ya no existe no genera chip", () => {
+    expect(activeChips({ ...DEFAULT_FILTERS, category: "zzz" }, names)).toEqual([]);
+  });
+  it("quitar un chip deja los demás y el orden", () => {
+    const filters = { ...DEFAULT_FILTERS, q: "a", favorite: true, sort: "name" as const };
+    expect(withoutFilter(filters, "favorite")).toEqual({ ...DEFAULT_FILTERS, q: "a", sort: "name" });
+  });
+});

@@ -38,6 +38,8 @@ const summaryError = computed(() => (form.hasErrors ? _("Please fix the errors b
 const dirty = computed(() => isDirty(initial.value, { title: form.title, content: form.content, due_date: form.due_date, remind_at: form.remind_at }));
 const counter = computed(() => formatCount(form.content.length, props.limits.content, locale.value));
 const busy = computed(() => form.processing || deleting.value);
+// «Guardado» tras editar una nota (se apaga solo al seguir escribiendo)
+const saved = computed(() => form.recentlySuccessful && !dirty.value);
 
 // Al abrir: el formulario parte de la nota (o en blanco si es nueva)
 watch(
@@ -88,7 +90,11 @@ function submit() {
         return;
       }
       log.ok("nota guardada", { mensaje: page.props.flash.success });
-      close();
+      if (!editing) return close();
+      // Al editar la ventana sigue abierta: queda «Guardado» y lo escrito pasa a ser lo nuevo de partida
+      initial.value = { title: form.title, content: form.content, due_date: form.due_date, remind_at: form.remind_at };
+      form.defaults({ ...initial.value });
+      form.reset();
     },
     onError: (errors: Record<string, string>) => {
       const causes = Object.entries(errors).map(([field, message]) => `${field.replace("note.", "")}: ${message}`);
@@ -141,7 +147,7 @@ function remove() {
       <p class="-mt-2 text-xs text-ink-3">{{ _("You will get a notice in the app and, if you turn them on in Settings, a notification on this device.") }}</p>
       <div class="flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:items-center">
         <AppButton v-if="note" variant="danger" class="sm:mr-auto" :disabled="busy" data-testid="note-delete" @click="confirmingDelete = true"><Icon name="trash" />{{ _("Delete") }}</AppButton>
-        <DirtyHint :class="note ? '' : 'sm:mr-auto'" :dirty="dirty" />
+        <DirtyHint :class="note ? '' : 'sm:mr-auto'" :dirty="dirty" :saved="saved" />
         <AppButton :disabled="busy" @click="requestClose">{{ _("Cancel") }}</AppButton>
         <AppButton type="submit" variant="primary" :disabled="busy" :loading="form.processing" data-testid="note-save">{{ form.processing ? _("Saving…") : note ? _("Save changes") : _("Create note") }}</AppButton>
       </div>

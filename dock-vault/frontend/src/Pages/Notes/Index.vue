@@ -17,6 +17,8 @@ import type { NoteFilters, NoteItem, NoteLimits, NoteSort, Pagination } from "..
 import { useBusyFlag } from "../../composables/useBusyFlag";
 import { allSelected as everySelected, applyToggle, pruned, toggledAll } from "../../utils/selection";
 import { buildNotesQuery, DEFAULT_NOTE_FILTERS, hasNoteSearch } from "../../utils/notes";
+import { SHORTCUT_EVENT } from "../../utils/shortcuts";
+import { loadNoteSort, saveNoteSort } from "../../utils/sortPreference";
 
 const props = defineProps<{ notes: NoteItem[]; pagination: Pagination; filters: NoteFilters; limits: NoteLimits; opened: NoteItem | null }>();
 
@@ -54,6 +56,7 @@ const selected = ref<Set<string>>(new Set());
 let anchor: string | null = null;
 const confirmingTrash = ref(false);
 const trashing = ref(false);
+const trashOne = ref<NoteItem | null>(null); // «Mover a la papelera» del menú «⋯» de una tarjeta
 const visibleIds = computed(() => props.notes.map((n) => n.id));
 const allChosen = computed(() => everySelected(selected.value, visibleIds.value));
 watch(visibleIds, (ids) => (selected.value = pruned(selected.value, ids)));
@@ -67,6 +70,20 @@ function toggle(id: string, shift = false) {
   const next = applyToggle(selected.value, visibleIds.value, anchor, id, shift);
   selected.value = next.selected;
   anchor = next.anchor;
+}
+function confirmTrashOne() {
+  const note = trashOne.value;
+  if (!note) return;
+  trashing.value = true;
+  router.delete(`/notes/${note.id}/`, {
+    preserveScroll: true,
+    only: CHANGE_PROPS,
+    reset: ["notes"],
+    onFinish: () => {
+      trashing.value = false;
+      trashOne.value = null;
+    },
+  });
 }
 function trashSelected() {
   trashing.value = true;
@@ -97,6 +114,7 @@ const CHANGE_PROPS = [...LIST_PROPS, "reminders_count", "flash", "errors"];
 // tenía en lugar de añadirle los resultados nuevos (así funciona «Cargar más»)
 const { busy: filtering, start: startFiltering, stop: stopFiltering } = useBusyFlag();
 function applyFilters(next: NoteFilters) {
+  saveNoteSort(next.sort);
   router.get("/notes/", buildNotesQuery(next), { onStart: startFiltering, onFinish: stopFiltering, only: LIST_PROPS, reset: ["notes"], preserveState: true, preserveScroll: true, replace: true });
 }
 
@@ -113,7 +131,7 @@ function loadMore() {
   });
 }
 
-// --- búsqueda: espera 300 ms sin teclear; Enter la pide al instante; ⌘K / Ctrl+K lleva el cursor aquí ---
+// --- búsqueda: espera 300 ms sin teclear; Enter la pide al instante; «/» lleva el cursor aquí ---
 const SEARCH_DELAY_MS = 300;
 const query = ref(props.filters.q);
 const searchInput = ref<HTMLInputElement | null>(null);
@@ -143,15 +161,31 @@ watch(
   },
 );
 
-function onShortcut(event: KeyboardEvent) {
-  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+function onShortcut(event: Event) {
+  const action = (event as CustomEvent<string>).detail;
+  if (action === "search") {
     event.preventDefault();
     searchInput.value?.focus();
     searchInput.value?.select();
+  } else if (action === "new-note") {
+    event.preventDefault();
+    openNew();
   }
 }
 onMounted(() => {
-  window.addEventListener("keydown", onShortcut);
+  window.addEventListener(SHORTCUT_EVENT, onShortcut);
+  // Sin orden en la URL se usa el último que se eligió en este navegador (como en Documentos)
+  const params = new URLSearchParams(window.location.search);
+  if (!params.has("sort") && !params.has("open") && !params.has("new") && loadNoteSort() !== props.filters.sort) {
+    applyFilters({ ...props.filters, sort: loadNoteSort() });
+  }
+  // /notes/?new=1 (paleta de comandos): abre la ventana de nota nueva y deja la URL limpia
+  if (new URLSearchParams(window.location.search).get("new") === "1") {
+    openNew();
+    const url = new URL(window.location.href);
+    url.searchParams.delete("new");
+    window.history.replaceState(window.history.state, "", url.pathname + url.search);
+  }
   // /notes/?open=<id> (desde la página de avisos): abre esa nota y deja la URL limpia
   if (props.opened) {
     openNote(props.opened);
@@ -162,7 +196,7 @@ onMounted(() => {
 });
 onBeforeUnmount(() => {
   clearTimeout(timer);
-  window.removeEventListener("keydown", onShortcut);
+  window.removeEventListener(SHORTCUT_EVENT, onShortcut);
 });
 
 const field = "h-9 rounded-lg border border-line-strong bg-surface px-2.5 text-sm text-ink focus:border-edge focus:shadow-hard-pop focus:outline-none";
@@ -196,7 +230,7 @@ const field = "h-9 rounded-lg border border-line-strong bg-surface px-2.5 text-s
           data-testid="notes-search"
           @input="onType"
         />
-        <button v-if="query" type="button" class="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-ink-2 hover:bg-sunken hover:text-ink" :aria-label="_('Clear search')" @click="clearSearch">
+        <button v-if="query" type="button" class="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-ink-2 hover:bg-sunken hover:text-ink" :aria-label="_('Clear search')" :title="_('Clear search')" @click="clearSearch">
           <Icon name="close" class="!h-4 !w-4" />
         </button>
       </form>
@@ -220,7 +254,7 @@ const field = "h-9 rounded-lg border border-line-strong bg-surface px-2.5 text-s
     <template v-else>
       <ListSkeleton v-if="filtering" view="notes" />
       <div v-else class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        <NoteCard v-for="(note, index) in notes" :key="note.id" class="dv-rise" :style="{ '--i': Math.min(index, 12) }" :note="note" :selecting="selecting" :selected="selected.has(note.id)" @open="openNote(note)" @toggle="toggle(note.id, $event)" />
+        <NoteCard v-for="(note, index) in notes" :key="note.id" class="dv-rise" :style="{ '--i': Math.min(index, 12) }" :note="note" :selecting="selecting" :selected="selected.has(note.id)" @open="openNote(note)" @toggle="toggle(note.id, $event)" @trash="trashOne = note" />
       </div>
       <div v-if="pagination.has_next" class="mt-6 flex justify-center">
         <AppButton :loading="loadingMore" @click="loadMore">{{ loadingMore ? _("Loading…") : _("Load more") }}</AppButton>
@@ -239,6 +273,16 @@ const field = "h-9 rounded-lg border border-line-strong bg-surface px-2.5 text-s
       :confirm-label="_('Move to trash')"
       :busy="trashing"
       @confirm="trashSelected"
+    />
+
+    <ConfirmDialog
+      :model-value="trashOne !== null"
+      :title="_('Move to the trash?')"
+      :message="_('The note will go to the trash. You can restore it for 30 days.')"
+      :confirm-label="_('Move to trash')"
+      :busy="trashing"
+      @update:model-value="trashOne = null"
+      @confirm="confirmTrashOne"
     />
 
     <NoteModal v-model="modalOpen" :note="editing" :limits="limits" />

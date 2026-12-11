@@ -20,7 +20,7 @@ const name = useId();
         <!-- Elegida: borde grueso, sombra dura, círculo con ✓ y color pleno. Sin elegir: borde fino y color atenuado -->
         <span
           class="inline-flex min-h-10 items-center gap-2 rounded-full border-2 px-3.5 py-1.5 font-display text-sm font-semibold text-sticker-ink transition duration-100 peer-focus-visible:ring-2 peer-focus-visible:ring-pop peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-surface"
-          :class="modelValue === category.id ? 'border-edge opacity-100 shadow-hard-sm' : 'border-line-strong opacity-60 hover:opacity-100'"
+          :class="modelValue === category.id ? 'border-edge opacity-100 shadow-hard-sm' : 'border-line-strong opacity-80 hover:opacity-100'"
           :style="{ backgroundColor: category.color || '#DADDE0' }"
         >
           <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-[1.5px] border-edge" :class="modelValue === category.id ? 'bg-edge text-surface' : 'bg-white/60'" aria-hidden="true">

@@ -27,3 +27,37 @@ export function hasActiveFilters(filters: DocFilters): boolean {
 export function clearedFilters(filters: DocFilters): DocFilters {
   return { ...DEFAULT_FILTERS, sort: filters.sort };
 }
+
+export type ChipKey = "q" | "category" | "tag" | "favorite" | "expiring";
+export interface FilterChip {
+  key: ChipKey;
+  label: string;
+}
+
+/** Un chip por cada filtro activo, para mostrarlos y quitarlos de uno en uno. Los textos de los fijos los pone quien llama. */
+export function activeChips(
+  filters: DocFilters,
+  names: { categories: { id: string; name: string }[]; tags: { id: string; name: string }[]; favorites: string; expiring: string },
+): FilterChip[] {
+  const chips: FilterChip[] = [];
+  if (filters.q.trim()) chips.push({ key: "q", label: `“${filters.q.trim()}”` });
+  const category = names.categories.find((c) => c.id === filters.category);
+  if (filters.category && category) chips.push({ key: "category", label: category.name });
+  const tag = names.tags.find((t) => t.id === filters.tag);
+  if (filters.tag && tag) chips.push({ key: "tag", label: `#${tag.name}` });
+  if (filters.favorite) chips.push({ key: "favorite", label: names.favorites });
+  if (filters.expiring) chips.push({ key: "expiring", label: names.expiring });
+  return chips;
+}
+
+/** Los mismos filtros sin el que se quitó. */
+export function withoutFilter(filters: DocFilters, key: ChipKey): DocFilters {
+  const reset: Record<ChipKey, Partial<DocFilters>> = {
+    q: { q: "" },
+    category: { category: "" },
+    tag: { tag: "" },
+    favorite: { favorite: false },
+    expiring: { expiring: false },
+  };
+  return { ...filters, ...reset[key] };
+}

@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import { router, usePage } from "@inertiajs/vue3";
-import { computed, ref, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import DocumentCard from "../../Components/Documents/DocumentCard.vue";
 import DocumentRow from "../../Components/Documents/DocumentRow.vue";
 import FilterBar from "../../Components/Documents/FilterBar.vue";
+import IntroSteps from "../../Components/Home/IntroSteps.vue";
+import BulkEditModal from "../../Components/Documents/BulkEditModal.vue";
+import QuickPreview from "../../Components/Documents/QuickPreview.vue";
 import UploadModal from "../../Components/Documents/UploadModal.vue";
+import WindowDropZone from "../../Components/Documents/WindowDropZone.vue";
 import AppButton from "../../Components/Ui/AppButton.vue";
 import AppCard from "../../Components/Ui/AppCard.vue";
 import EmptyState from "../../Components/Ui/EmptyState.vue";
@@ -16,9 +20,13 @@ import AppLayout from "../../Layouts/AppLayout.vue";
 import { _, interpolate, n_ } from "../../gettext";
 import type { CategoryItem, DocFilters, DocumentItem, Pagination, TagOption, UploadLimits } from "../../types";
 import { buildQuery, clearedFilters, hasActiveFilters } from "../../utils/filters";
+import { previewTargetId } from "../../utils/quickPreview";
+import { saveScroll, takeScroll } from "../../utils/scrollMemory";
 import { rememberList } from "../../utils/listMemory";
 import { allSelected as everySelected, applyToggle, pruned, toggledAll } from "../../utils/selection";
 import { useBusyFlag } from "../../composables/useBusyFlag";
+import { SHORTCUT_EVENT } from "../../utils/shortcuts";
+import { loadSort, saveSort } from "../../utils/sortPreference";
 import { type ListView, loadView, saveView } from "../../utils/viewPreference";
 
 const props = defineProps<{
@@ -36,6 +44,50 @@ const page = usePage();
 watch(() => page.url, (url) => rememberList(url), { immediate: true });
 
 const uploading = ref(false);
+const droppedFile = ref<File | null>(null);
+const bulkEditing = ref(false);
+function openUpload(file: File | null = null) {
+  droppedFile.value = file;
+  uploading.value = true;
+}
+
+// Atajo «U» y `?upload=1` (paleta de comandos): abren «Subir documento»
+function onShortcut(event: Event) {
+  if ((event as CustomEvent<string>).detail !== "upload") return;
+  event.preventDefault();
+  openUpload();
+}
+// Barra espaciadora sobre una tarjeta o fila (con el foco en su título): vista rápida sin salir de la lista
+const previewing = ref<string | null>(null);
+function onSpace(event: KeyboardEvent) {
+  if (selecting.value || previewing.value || event.defaultPrevented) return;
+  const id = previewTargetId(event);
+  if (!id) return;
+  event.preventDefault();
+  previewing.value = id;
+}
+// Al salir hacia un documento se guarda hasta dónde se había bajado; volviendo con la miga se recupera
+const stopTracking = router.on("before", () => saveScroll(page.url, window.scrollY));
+onMounted(() => {
+  const y = takeScroll(page.url);
+  if (y !== null) requestAnimationFrame(() => window.scrollTo(0, y));
+  window.addEventListener(SHORTCUT_EVENT, onShortcut);
+  window.addEventListener("keydown", onSpace);
+  const url = new URL(window.location.href);
+  if (url.searchParams.get("upload") === "1") {
+    openUpload();
+    url.searchParams.delete("upload");
+    window.history.replaceState(window.history.state, "", url.pathname + url.search);
+  } else if (!url.searchParams.has("sort") && loadSort() !== props.filters.sort) {
+    // Sin orden en la URL se usa el último que se eligió en este navegador
+    applyFilters({ ...props.filters, sort: loadSort() });
+  }
+});
+onBeforeUnmount(() => {
+  stopTracking();
+  window.removeEventListener(SHORTCUT_EVENT, onShortcut);
+  window.removeEventListener("keydown", onSpace);
+});
 const loadingMore = ref(false);
 const view = ref<ListView>(loadView());
 watch(view, (value) => saveView(value));
@@ -107,6 +159,7 @@ const CHANGE_PROPS = [...LIST_PROPS, "tags", "categories", "reminders_count", "f
 // lo que ya tenía en lugar de añadirle los resultados nuevos (así funciona «Cargar más»)
 const { busy: filtering, start: startFiltering, stop: stopFiltering } = useBusyFlag();
 function applyFilters(next: DocFilters) {
+  saveSort(next.sort);
   router.get("/documents/", buildQuery(next), {
     onStart: startFiltering,
     onFinish: stopFiltering,
@@ -141,7 +194,7 @@ function loadMore() {
       </div>
       <div class="flex flex-wrap gap-2">
         <AppButton v-if="documents.length" :aria-pressed="selecting" data-testid="toggle-select" @click="toggleSelecting"><Icon :name="selecting ? 'close' : 'check'" />{{ selecting ? _("Cancel") : _("Select") }}</AppButton>
-        <AppButton variant="primary" data-testid="open-upload" @click="uploading = true"><Icon name="plus" />{{ _("Upload document") }}</AppButton>
+        <AppButton variant="primary" data-testid="open-upload" @click="openUpload()"><Icon name="plus" />{{ _("Upload document") }}</AppButton>
       </div>
     </div>
 
@@ -153,19 +206,22 @@ function loadMore() {
       </EmptyState>
     </AppCard>
 
-    <AppCard v-else-if="documents.length === 0">
-      <EmptyState kind="documents" :title="_('You do not have any documents yet.')" :text="_('Upload your first one to keep it safe and easy to find.')">
-        <AppButton variant="primary" @click="uploading = true"><Icon name="plus" />{{ _("Upload document") }}</AppButton>
+    <template v-else-if="documents.length === 0">
+      <IntroSteps class="mb-4" @upload="openUpload()" />
+      <AppCard>
+      <EmptyState kind="documents" :title="_('You do not have any documents yet.')" :text="_('Upload your first one to keep it safe and easy to find. You can also drag a file anywhere on this window.')">
+        <AppButton variant="primary" @click="openUpload()"><Icon name="plus" />{{ _("Upload document") }}</AppButton>
       </EmptyState>
-    </AppCard>
+      </AppCard>
+    </template>
 
     <template v-else>
       <ListSkeleton v-if="filtering" :view="view" />
-      <div v-else-if="view === 'grid'" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        <DocumentCard v-for="(doc, index) in documents" :key="doc.id" class="dv-rise" :style="{ '--i': Math.min(index, 12) }" :doc="doc" :selecting="selecting" :selected="selected.has(doc.id)" @toggle="toggle(doc.id, $event)" @trash="trashOne = doc" />
+      <div v-else-if="view === 'grid'" class="dv-grid grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <DocumentCard v-for="(doc, index) in documents" :key="doc.id" class="dv-rise" :style="{ '--i': Math.min(index, 12) }" :doc="doc" :selecting="selecting" :selected="selected.has(doc.id)" @toggle="toggle(doc.id, $event)" @trash="trashOne = doc" @preview="previewing = doc.id" />
       </div>
-      <div v-else class="space-y-2.5">
-        <DocumentRow v-for="(doc, index) in documents" :key="doc.id" class="dv-rise" :style="{ '--i': Math.min(index, 12) }" :doc="doc" :selecting="selecting" :selected="selected.has(doc.id)" @toggle="toggle(doc.id, $event)" @trash="trashOne = doc" />
+      <div v-else class="dv-list space-y-2.5">
+        <DocumentRow v-for="(doc, index) in documents" :key="doc.id" class="dv-rise" :style="{ '--i': Math.min(index, 12) }" :doc="doc" :selecting="selecting" :selected="selected.has(doc.id)" @toggle="toggle(doc.id, $event)" @trash="trashOne = doc" @preview="previewing = doc.id" />
       </div>
       <div v-if="pagination.has_next" class="mt-6 flex justify-center">
         <AppButton :loading="loadingMore" @click="loadMore">{{ loadingMore ? _("Loading…") : _("Load more") }}</AppButton>
@@ -175,6 +231,7 @@ function loadMore() {
 
     <div v-if="selecting" class="h-24" aria-hidden="true"></div>
     <SelectionBar v-if="selecting" :count="selected.size" :all-selected="allChosen" @toggle-all="selected = toggledAll(selected, visibleIds)" @cancel="toggleSelecting">
+      <AppButton class="flex-1 sm:flex-none" :disabled="!selected.size" data-testid="selection-edit" @click="bulkEditing = true"><Icon name="edit" />{{ _("Edit") }}</AppButton>
       <AppButton class="flex-1 sm:flex-none" variant="danger" :disabled="!selected.size" data-testid="selection-trash" @click="confirmingTrash = true"><Icon name="trash" /><span class="sm:hidden">{{ _("Trash") }}</span><span class="hidden sm:inline">{{ _("Move to trash") }}</span></AppButton>
     </SelectionBar>
     <ConfirmDialog
@@ -196,6 +253,9 @@ function loadMore() {
       @confirm="confirmTrashOne"
     />
 
-    <UploadModal v-model="uploading" :categories="categories" :tag-suggestions="tag_suggestions" :limits="upload_limits" />
+    <UploadModal v-model="uploading" :categories="categories" :tag-suggestions="tag_suggestions" :limits="upload_limits" :initial-file="droppedFile" />
+    <QuickPreview v-model="previewing" :docs="documents" />
+    <BulkEditModal v-model="bulkEditing" :ids="[...selected]" :categories="categories" :tag-suggestions="tag_suggestions" @done="toggleSelecting" />
+    <WindowDropZone @drop="openUpload" />
   </AppLayout>
 </template>

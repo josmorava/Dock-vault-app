@@ -14,7 +14,7 @@ import ExpiryBadge from "./ExpiryBadge.vue";
 
 // `selecting`: modo selección múltiple (tocar la tarjeta la elige en vez de abrirla); `selected`: está elegida
 const props = defineProps<{ doc: DocumentItem; selecting?: boolean; selected?: boolean }>();
-const emit = defineEmits<{ toggle: [shift: boolean]; trash: [] }>();
+const emit = defineEmits<{ toggle: [shift: boolean]; trash: []; preview: [] }>();
 // La miniatura «vuela» hasta la vista previa del detalle (View Transition leve): se le pone el nombre compartido
 // justo antes de navegar y se quita al terminar. Con Ctrl/⌘/Mayús o sin miniatura, el enlace va normal.
 const shared = ref(false);
@@ -32,7 +32,7 @@ async function openWithTransition(event: MouseEvent) {
   );
   shared.value = false;
 }
-const menu = useDocumentMenu(() => props.doc, () => emit("trash"));
+const menu = useDocumentMenu(() => props.doc, () => emit("trash"), () => emit("preview"));
 const locale = computed(() => usePage<PageProps>().props.locale);
 const PHOTO_EXTENSIONS = ["JPG", "JPEG", "PNG", "HEIC"];
 const isPhoto = computed(() => PHOTO_EXTENSIONS.includes(props.doc.extension.toUpperCase()));
@@ -44,6 +44,7 @@ const meta = computed(() => `${formatBytes(props.doc.file_size, locale.value)} �
     class="relative overflow-hidden rounded-xl border bg-surface transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-edge hover:shadow-hard-lg hover:ring-1 hover:ring-edge motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0"
     :class="selected ? 'border-edge shadow-hard ring-2 ring-edge' : 'border-line'"
     :data-selected="selected ? 'true' : undefined"
+    :data-doc-id="doc.id"
   >
     <div class="relative aspect-[4/3] overflow-hidden bg-thumb" :style="shared ? { viewTransitionName: 'doc-preview' } : undefined">
       <!-- La miniatura solo la ve su dueño con la sesión iniciada (ruta autenticada). Las fotos se recortan al centro;

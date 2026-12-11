@@ -13,17 +13,18 @@ import ExpiryBadge from "./ExpiryBadge.vue";
 
 // La misma información que la tarjeta, en una fila compacta (vista «lista»).
 const props = defineProps<{ doc: DocumentItem; selecting?: boolean; selected?: boolean }>();
-const emit = defineEmits<{ toggle: [shift: boolean]; trash: [] }>();
-const menu = useDocumentMenu(() => props.doc, () => emit("trash"));
+const emit = defineEmits<{ toggle: [shift: boolean]; trash: []; preview: [] }>();
+const menu = useDocumentMenu(() => props.doc, () => emit("trash"), () => emit("preview"));
 const locale = computed(() => usePage<PageProps>().props.locale);
 const meta = computed(() => `${formatBytes(props.doc.file_size, locale.value)} · ${formatDate(props.doc.created_at, locale.value)}`);
 </script>
 
 <template>
   <article
-    class="relative flex items-center gap-3 rounded-xl border bg-surface p-2.5 transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-edge hover:shadow-hard-lg hover:ring-1 hover:ring-edge motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0"
+    class="dv-row relative flex items-center gap-3 rounded-xl border bg-surface p-2.5 transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-edge hover:shadow-hard-lg hover:ring-1 hover:ring-edge motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0"
     :class="selected ? 'border-edge shadow-hard ring-2 ring-edge' : 'border-line'"
     :data-selected="selected ? 'true' : undefined"
+    :data-doc-id="doc.id"
   >
     <SelectBox v-if="selecting" :checked="!!selected" />
     <!-- En la lista no se carga la miniatura (solo en la cuadrícula): un icono basta y la lista abre más rápido -->
