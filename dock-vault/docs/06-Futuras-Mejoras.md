@@ -14,9 +14,15 @@ Roadmap post-Fase 1, no bloqueante para el MVP.
 - Backups verificados, monitoreo (Sentry) y soporte.
 - Ideas de monetización y comparación con la competencia: ver el estudio local `analisis/00-estudio-legalys-app.md`.
 
+## Acceso y cuentas (decisiones y lista de tareas en `08-Ronda-de-Mejoras.md`)
+- Registro con **giro** entre inicio de sesión y registro (4 propuestas en el artefacto; recomendadas A en escritorio y D en móvil) y **correo de confirmación** (enlace de 24 h, un solo uso).
+- **Entrar con Google** (django-allauth; solo vincular si `email_verified`; las cuentas sin contraseña necesitan «Crear contraseña»). Depende del dominio.
+- Interruptor `ALLOW_SIGNUP` / invitaciones, Turnstile, cuotas por usuario, términos y privacidad, eliminar cuenta y exportar datos antes de abrir el registro.
+- **Confirmar el correo nuevo** al cambiarlo en Ajustes (hoy se aplica al instante).
+
 ## Documentos
 - Fecha de vencimiento por documento (el campo ya existe en el MVP): **recordatorios automáticos** (email/push) 30/15/7 días antes.
-- OCR para extraer texto y sugerir fecha de vencimiento automáticamente al subir.
+- ~~OCR para extraer texto y sugerir fecha de vencimiento~~ ❌ descartado por el dueño (2026-12-11).
 - Compartir un documento puntual vía link temporal firmado (para trámites con terceros).
 - Carpetas y subcarpetas para organizar documentos (hoy se organizan con categorías + etiquetas; decisión del 2026-11-24).
 - ~~Papelera con retención de 30 días~~ ✅ hecha el 2026-12-06 (spec 04).
@@ -27,8 +33,7 @@ Roadmap post-Fase 1, no bloqueante para el MVP.
 - Versionado de documentos (historial de reemplazos, no solo el último archivo).
 
 ## Multiusuario
-- Roles más granulares (admin / miembro) y posible compartición selectiva entre miembros de una misma familia/cuenta.
-- Compartir una carpeta/categoría específica con otro usuario (ej. documentos de los hijos visibles para ambos padres).
+- Decidido el 2026-12-11: **solo administrador y miembro**; el administrador gestiona cuentas y ve el registro de actividad (docs/08 §2.9). Espacios compartidos y compartir categorías entre cuentas: descartado por ahora.
 
 ## Idiomas
 - Añadir italiano y portugués (ya existen como ejemplo en Corpus App): basta crear `locale/<idioma>/LC_MESSAGES/*.po` y registrarlos en `LANGUAGES`.

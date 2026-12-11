@@ -67,6 +67,10 @@
 - Hecho el 2026-12-09 (spec 04, pasos 4.7 a 4.18): selección múltiple, copias de seguridad a R2, menú «⋯», aviso con «Deshacer», estados vacíos, progreso de subida, visor con zoom/giro, calendario propio, etiquetas sugeridas, validación en línea, Ajustes → Apariencia, restablecer contraseña por correo (Resend/SMTP).
 - Pendiente de esta fase: probar el correo real con Resend (dominio verificado), revisar la transición en Safari/Firefox.
 
+## Fase 4.6 — Ronda de mejoras de acceso, datos e interfaz (analizada el 2026-12-11)
+- Decisiones y lista de tareas en `08-Ronda-de-Mejoras.md`: registro abierto con `ALLOW_SIGNUP` y giro login/registro, correo de confirmación, términos y privacidad, anti-abuso, confirmar el correo nuevo, aviso de dispositivo nuevo, exportar ZIP, eliminar cuenta, enlace temporal, mejoras de UI, y para revisar: 2FA, carpetas, roles y cifrado propio. OCR descartado.
+- Hecho: panel lateral reducible. El resto se aplica **paso a paso cuando el dueño lo indique**. Tarea aparte: revisar el nombre «DocVault» (marcas) antes de comprar el dominio.
+
 ## Fase 5 — Capacitor / Mobile (pospuesta hasta cerrar las fases 0.5 a 4)
 - Crear la carpeta `mobile/` y envolver el frontend con Capacitor (versión estable vigente en ese momento).
 - Plugin Cámara para upload directo.

@@ -46,6 +46,7 @@ Technical Requirements Document · v2 (2026-11-18)
   - En producción/pruebas con R2: la vista responde con **redirección a una URL firmada de ~5 minutos**.
   - En desarrollo local sin S3: la vista **entrega el archivo en streaming** autenticado (`FileResponse`).
   - El bucket es siempre privado; nunca hay URL pública directa.
+  - **Única excepción a «archivos solo por vistas autenticadas»:** el enlace temporal (`/s/<token>`). El token es la credencial (solo se guarda su hash), el archivo sale por streaming de la app —nunca una URL de R2—, con `noindex`, `no-store` y `no-referrer`, y la página enseña el documento (foto con reverso, zoom y giro; PDF en la página; Word/Excel con su icono) por `/s/<token>/view` y `/back`, que **no cuentan como descarga**; solo `/s/<token>/file` descuenta del máximo, y un enlace sin descargas deja de servir también la vista. Con contraseña, nada se sirve hasta acertarla: queda una cookie firmada de 30 min (`dv_share`, HttpOnly, limitada a esa ruta y atada al enlace).
 
 ## 3. Estructura del repositorio
 
@@ -98,7 +99,7 @@ Regla: **cada app es dueña de sus traducciones** (`apps/<app>/locale/`), igual 
 - `ATOMIC_REQUESTS=True`.
 - Archivos: bucket privado, acceso solo según §2, validación según §5.
 - Secretos únicamente en variables de entorno / `.env` (ignorado por git). **Nunca** credenciales dentro de `docs/` ni en ningún archivo versionado.
-- Preparado para 2FA, cifrado de archivos en reposo y auditoría (ver `06-Futuras-Mejoras.md`) sin cambiar la arquitectura.
+- **2FA (TOTP) hecho:** el secreto se guarda en la tabla de usuarios, cifrado (Fernet con una llave derivada de `DJANGO_SECRET_KEY`: **cambiar la clave después de activar cuentas deja inservibles los 2FA ya creados**, así que se fija antes de abrir el registro); los códigos de respaldo solo como huella; ningún dato de 2FA va a R2. Preparado para el cifrado de archivos en reposo y auditoría (ver `06-Futuras-Mejoras.md`) sin cambiar la arquitectura.
 
 ### Restablecer la contraseña por correo (spec 04 4.18)
 - Token de Django (`default_token_generator`) en el enlace `/reset-password/<uid>/<token>`: **15 minutos** (`PASSWORD_RESET_TIMEOUT`) y **un solo uso** (depende del hash de la contraseña).

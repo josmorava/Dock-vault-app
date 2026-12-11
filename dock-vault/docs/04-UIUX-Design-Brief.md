@@ -158,10 +158,11 @@ Primario (amarillo), secundario (superficie) y destructivo (texto `danger`, nunc
 - `Reminders/Index`: título «Avisos» y cuatro secciones (solo las que tienen algo), cada una con su contador y una línea de ayuda. Cada fila: icono de nota o documento, título (enlace), tipo y fecha; a la derecha, la etiqueta de vencimiento y, en Recordatorios, «Entendido». En móvil la etiqueta y el botón bajan a su propia línea para no cortar el título. Estado vacío: «Estás al día.».
 - **Ajustes → Notificaciones**: una tarjeta con el estado de este dispositivo («Activadas» en `ok` / «Desactivadas»), «Activar» (primario) o «Enviar una prueba» + «Desactivar», y el número de dispositivos con avisos. Mensajes claros cuando el servidor no tiene claves, el navegador no es compatible, las bloqueó, o es un iPhone sin la app en la pantalla de inicio.
 - **Papelera** (spec 04): filas como las de Avisos (icono, título, «Documento · PNG · Identidad», «En la papelera desde… · Se elimina para siempre en N días», en rojo si quedan ≤ 3). «Restaurar» (secundario) y «Eliminar definitivamente» (peligro; en móvil «Eliminar»). Vacía: tarjeta centrada con la papelera grande.
-- **Ajustes → Actividad**: dos tarjetas (lado a lado en escritorio): dispositivos conectados (insignia «Este dispositivo», «Cerrar sesión» en los demás) e historial (acción + nombre enlazado si sigue existiendo; intento fallido en rojo). **Ajustes → Perfil** suma la tarjeta «Instalar la app». Toda acción que borra o cierra sesiones pide confirmación con `ConfirmDialog`.
+- **Ajustes → Actividad**: dos tarjetas (lado a lado en escritorio): dispositivos conectados (insignia «Este dispositivo», «Cerrar sesión» en los demás) e historial (acción + nombre enlazado si sigue existiendo; intento fallido en rojo). El historial va **paginado**: tantas filas como caben en la altura de la pantalla (5–12) con «Anterior · Página N de M · Siguiente», para que la página no se alargue. **Ajustes → Perfil** suma la tarjeta «Instalar la app». Toda acción que borra o cierra sesiones pide confirmación con `ConfirmDialog`.
 
 ### Navegación: BottomNav (móvil) / Sidebar (escritorio)
-- Documentos, Notas, Ajustes. Ítem activo = relleno `brand` con borde y sombra. Marca DocVault arriba con su cuadrito amarillo.
+- Documentos, Notas, Papelera, Ajustes. Ítem activo = relleno `brand` con borde y sombra. Marca DocVault arriba con su cuadrito amarillo.
+- **Panel lateral reducible (escritorio):** el botón «Reducir el menú» lo deja en una columna de iconos (4,5 rem) con `title` y `aria-label` en cada ítem; «Expandir el menú» lo abre. Se recuerda en este navegador (`docvault.sidebar.collapsed`); sin movimiento si el sistema pide menos animación. En móvil no existe (barra inferior).
 
 ### Controles
 - Checkbox cuadrado de 20 px con borde `edge`; marcado = relleno `ok`. Switch con la misma lógica (encendido = `brand`). Radio circular.
@@ -216,3 +217,8 @@ Primario (amarillo), secundario (superficie) y destructivo (texto `danger`, nunc
 - Funciones y marcas inexistentes en el PRD: "Enclave", "Zero-Knowledge", "Air-Gapped", "Quantum Guard", sincronización por Wi-Fi, hashes visibles, etc.
 - Etiquetas de 10 px en mayúsculas y el blanco sobre rosa (no cumplen contraste); gris `#8C9298` como texto.
 - Rotaciones de stickers y bordes de 3-4 px en todo: en este híbrido el borde grueso es de 2 px y solo en lo interactivo.
+
+### Formularios: campos que faltan y registro
+- Al enviar un formulario con un campo obligatorio vacío (o que no cumple sus reglas) se muestra el aviso «Este campo es obligatorio.» bajo el campo, el campo **tiembla una vez** (`dv-shake`, 0,45 s; sin movimiento con «reducir animaciones») y el foco va al primero. Lo hace un único oyente global (`formGuard.ts`), así que vale en **todos** los formularios; todo `<form>` lleva `novalidate` (una prueba lo vigila; las búsquedas llevan `role="search"`).
+- Los placeholders son ejemplos neutros, sin «Ej.», válidos en cualquier idioma y sin traducir: `Carla Gómez`, `carla@example.com`, `Blue#Vault47`.
+- Inicio de sesión / registro: panel de marca fijo (amarillo / violeta) + tarjeta que gira lateralmente (`rotateY`, ≈0,95 s, sin giro con «reducir animaciones») con selector Entrar / Crear cuenta; el selector y el registro solo existen si el registro está abierto. Las contraseñas nuevas muestran una barra de 5 tramos y la lista de requisitos (8+, número, mayúscula, minúscula, especial).
